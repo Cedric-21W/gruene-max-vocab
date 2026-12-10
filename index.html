@@ -878,6 +878,26 @@ function openSyncModal() {
 function closeSyncModal() {
   document.getElementById('syncModal').classList.remove('open');
 }
+
+const DEFAULT_FAMILY_CODE = "famille-weibel-2026";
+const DEFAULT_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCweVfxQfXZ9wIyl4LaQKO7Fwm3Ym3pOmQ",
+  authDomain: "junior-langues-famille.firebaseapp.com",
+  projectId: "junior-langues-famille",
+  storageBucket: "junior-langues-famille.firebasestorage.app",
+  messagingSenderId: "312576243906",
+  appId: "1:312576243906:web:1225834bef8a9a5606235b"
+};
+
+function ensureDefaultFirebaseConfig() {
+  if (!localStorage.getItem(FB_CFG_STORAGE)) {
+    localStorage.setItem(FB_CFG_STORAGE, JSON.stringify({
+      familyCode: DEFAULT_FAMILY_CODE,
+      config: DEFAULT_FIREBASE_CONFIG
+    }));
+  }
+}
+  
 function saveFirebaseConfig() {
   const familyCode = document.getElementById('familyCodeInput').value.trim();
   let cfgText = document.getElementById('firebaseCfgInput').value.trim();
