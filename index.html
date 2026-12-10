@@ -3,1429 +3,1529 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#16a34a">
+    <meta name="theme-color" content="#10b981">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <title>Der grüne Max - Vocabulaire 5P & 7P</title>
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Der Grüne Max - Vocabulaire 5P & 7P</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        /* Typographie ludique pour les titres et lisible pour le contenu */
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Nunito', sans-serif;
             background-color: #f0fdf4;
             background-image: radial-gradient(#bbf7d0 1.5px, transparent 1.5px);
             background-size: 24px 24px;
             -webkit-tap-highlight-color: transparent;
             user-select: none;
         }
-        h1, h2, h3, .font-fun {
-            font-family: 'Fredoka', sans-serif;
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        
+        @keyframes bounce-short {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
         }
-
-        /* Animations de retournement 3D pour les Flashcards */
-        .perspective-1000 {
-            perspective: 1000px;
-        }
-        .transform-style-3d {
-            transform-style: preserve-3d;
-            transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        .rotate-y-180 {
-            transform: rotateY(180deg);
-        }
-        .backface-hidden {
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-        }
-
-        /* Animations de feedback */
-        @keyframes bouncePop {
-            0% { transform: scale(0.95); }
-            50% { transform: scale(1.04); }
-            100% { transform: scale(1); }
-        }
-        .animate-pop {
-            animation: bouncePop 0.3s ease-out;
-        }
+        .animate-bounce-short { animation: bounce-short 0.4s ease-in-out; }
 
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-8px); }
-            75% { transform: translateX(8px); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
         }
-        .animate-shake {
-            animation: shake 0.35s ease-in-out;
-        }
+        .animate-shake { animation: shake 0.3s ease-in-out; }
 
-        /* Scrollbar douce */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
+        .btn-3d {
+            transition: all 0.1s ease;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.15);
         }
-        ::-webkit-scrollbar-track {
-            background: #dcfce7;
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #4ade80;
-            border-radius: 10px;
+        .btn-3d:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0,0,0,0.15);
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col text-slate-800 pb-8">
+<body class="text-slate-800 min-h-screen flex flex-col">
 
-    <!-- ==================== BARRE SUPÉRIEURE & PROFILS ==================== -->
-    <header class="bg-gradient-to-r from-green-600 via-emerald-600 to-teal-600 text-white shadow-lg sticky top-0 z-30">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-            
-            <!-- Logo / Mascotte Max -->
-            <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('home')">
-                <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-md transform -rotate-3 border-2 border-lime-300">
-                    <!-- Mascotte SVG inspirée de Max -->
-                    <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none">
-                        <circle cx="32" cy="34" r="24" fill="#22c55e"/>
-                        <path d="M18 16C22 8 42 8 46 16" stroke="#15803d" stroke-width="5" stroke-linecap="round"/>
-                        <circle cx="24" cy="28" r="4.5" fill="white"/>
-                        <circle cx="40" cy="28" r="4.5" fill="white"/>
-                        <circle cx="25" cy="28" r="2.2" fill="#0f172a"/>
-                        <circle cx="41" cy="28" r="2.2" fill="#0f172a"/>
-                        <path d="M22 40C25 46 39 46 42 40" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
-                        <path d="M32 6L35 13L29 13Z" fill="#facc15"/>
-                    </svg>
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-emerald-600 to-green-500 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+                <div class="bg-white text-emerald-600 w-11 h-11 rounded-2xl flex items-center justify-center text-2xl shadow-md font-black">
+                    🐛
                 </div>
                 <div>
-                    <h1 class="text-xl sm:text-2xl font-bold tracking-wide leading-tight">Der grüne Max</h1>
-                    <p class="text-xs text-green-100 font-medium">Entraîneur de vocabulaire • 5P & 7P</p>
+                    <h1 class="font-black text-xl sm:text-2xl tracking-tight leading-none">Der Grüne Max</h1>
+                    <p class="text-emerald-100 text-xs sm:text-sm font-semibold">Entraînement Vocabulaire • 5P & 7P</p>
                 </div>
             </div>
 
-            <!-- Sélecteur de Profil (Enfant 1: 5P / Enfant 2: 7P) -->
-            <div class="flex items-center bg-green-800/40 p-1.5 rounded-2xl border border-green-400/30 gap-1.5">
-                <button id="btn-profile-p1" onclick="selectProfile('p1')" class="px-3.5 py-2 rounded-xl font-fun font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
-                    <span class="text-lg">🦊</span>
-                    <span id="label-profile-p1">Enfant 1 (5P)</span>
-                </button>
-                <button id="btn-profile-p2" onclick="selectProfile('p2')" class="px-3.5 py-2 rounded-xl font-fun font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
-                    <span class="text-lg">🦉</span>
-                    <span id="label-profile-p2">Enfant 2 (7P)</span>
-                </button>
-            </div>
-
-            <!-- Statistiques rapides & Accès Parent -->
-            <div class="flex items-center gap-2.5">
-                <div class="bg-amber-400 text-amber-950 px-3.5 py-1.5 rounded-2xl font-fun font-bold flex items-center gap-1.5 shadow-sm">
-                    <span>⭐</span>
-                    <span id="header-stars">0</span>
+            <!-- Stats Badges -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="bg-emerald-800/40 backdrop-blur-sm px-3 py-1.5 rounded-xl flex items-center gap-1.5 border border-emerald-400/30" title="Série de bonnes réponses">
+                    <span class="text-lg">🔥</span>
+                    <span id="streak-display" class="font-extrabold text-sm sm:text-base">0</span>
                 </div>
-                <div class="bg-orange-500 text-white px-3 py-1.5 rounded-2xl font-fun font-bold flex items-center gap-1 shadow-sm" title="Série de bonnes réponses">
-                    <span>🔥</span>
-                    <span id="header-streak">0</span>
+                <div class="bg-amber-400 text-amber-950 px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-sm font-black" title="Points gagnés">
+                    <span class="text-lg">⭐</span>
+                    <span id="stars-display" class="text-sm sm:text-base">0</span>
                 </div>
-                <button onclick="openParentGate()" class="p-2.5 bg-white/15 hover:bg-white/25 rounded-2xl transition-colors" title="Espace Parents (Ajouter du vocabulaire)">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                    </svg>
-                </button>
             </div>
         </div>
     </header>
 
-    <!-- ==================== CONTENU PRINCIPAL ==================== -->
-    <main class="flex-1 max-w-5xl w-full mx-auto px-4 pt-6">
-
-        <!-- Sélecteur de Leçon / Unité (visible sur l'accueil et les jeux) -->
-        <div id="unit-filter-bar" class="bg-white rounded-3xl p-4 shadow-sm border border-green-100 mb-6 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3 flex-wrap">
-                <span class="font-fun font-semibold text-green-800 text-base flex items-center gap-1.5">
-                    📚 Leçon à réviser :
-                </span>
-                <select id="unit-selector" onchange="changeSelectedUnit()" class="bg-green-50 border-2 border-green-200 text-green-900 font-semibold rounded-2xl px-4 py-2.5 text-base focus:outline-none focus:border-green-500 cursor-pointer">
-                    <option value="ALL">Toutes les leçons</option>
+    <!-- Lesson Selector Bar -->
+    <div class="bg-white border-b border-emerald-100 shadow-sm sticky top-[68px] z-20">
+        <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-1 min-w-[240px]">
+                <span class="text-emerald-700 font-bold text-sm whitespace-nowrap">📚 Leçon :</span>
+                <select id="lesson-select" onchange="changeLesson(this.value)" class="w-full sm:w-auto flex-1 max-w-md bg-emerald-50 border-2 border-emerald-200 text-emerald-900 font-bold text-sm rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-500 cursor-pointer">
                 </select>
             </div>
-            <div class="flex items-center gap-4 text-sm font-medium text-slate-600">
-                <span id="words-count-badge" class="bg-slate-100 px-3 py-1.5 rounded-xl">0 mots</span>
-                <span id="mastered-count-badge" class="bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-xl">0 maîtrisés ✅</span>
+            
+            <div class="flex items-center gap-2 text-xs font-bold">
+                <button onclick="openProgressModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-600 px-3 py-1.5 rounded-lg transition cursor-pointer" title="Voir tous les mots de la leçon">
+                    <span id="lesson-count">0</span> mots
+                </button>
+                <button onclick="openProgressModal()" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1 shadow-xs" title="Cliquer pour voir les mots maîtrisés et à retravailler">
+                    <span id="mastered-count">0</span> maîtrisés ✅ ▾
+                </button>
             </div>
         </div>
+    </div>
 
-        <!-- ==================== VUE 1 : ACCUEIL (CHOIX DU JEU) ==================== -->
-        <section id="view-home" class="space-y-6">
-            <!-- Légende des couleurs des articles (Code standard Der grüne Max) -->
-            <div class="bg-white/90 rounded-3xl p-4 shadow-sm border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
-                <span class="text-sm font-semibold text-slate-600">🎨 Code couleur des noms allemands :</span>
-                <div class="flex flex-wrap items-center gap-3 text-sm font-bold">
-                    <span class="px-3 py-1 rounded-xl bg-blue-100 text-blue-700 border border-blue-200">der = masculin (bleu)</span>
-                    <span class="px-3 py-1 rounded-xl bg-red-100 text-red-700 border border-red-200">die = féminin (rouge)</span>
-                    <span class="px-3 py-1 rounded-xl bg-green-100 text-green-700 border border-green-200">das = neutre (vert)</span>
-                    <span class="px-3 py-1 rounded-xl bg-amber-100 text-amber-800 border border-amber-200">die (Pl.) = pluriel</span>
-                </div>
+    <!-- Main Container -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 flex flex-col">
+
+        <!-- HOME VIEW -->
+        <section id="view-home" class="space-y-6 my-auto">
+            <div class="text-center max-w-xl mx-auto space-y-2">
+                <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Choisis ton activité</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-800">Comment veux-tu t'entraîner ?</h2>
+                <p class="text-slate-500 font-medium text-sm sm:text-base">Écoute la prononciation, mémorise les articles (<span class="text-blue-600 font-bold">der</span>, <span class="text-rose-600 font-bold">die</span>, <span class="text-emerald-600 font-bold">das</span>) et deviens un champion !</p>
             </div>
 
-            <!-- Grille des 4 Modes de Jeu -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <!-- Mode 1 : Flashcards -->
-                <button onclick="startMode('flashcards')" class="group bg-white hover:bg-emerald-50/70 rounded-3xl p-6 shadow-md hover:shadow-xl border-2 border-emerald-200 transition-all text-left flex items-start gap-5 active:scale-98">
-                    <div class="w-16 h-16 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-3xl shrink-0 shadow-md group-hover:scale-110 transition-transform">
+            <!-- 4 Game Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 pt-2">
+                <!-- Mode 1: Flashcards -->
+                <button onclick="startMode('flashcards')" class="btn-3d bg-white hover:bg-amber-50/50 border-2 border-amber-200 rounded-3xl p-5 text-left flex items-start gap-4 group cursor-pointer">
+                    <div class="bg-amber-100 text-amber-600 w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shrink-0 group-hover:scale-110 transition-transform">
                         🗂️
                     </div>
                     <div>
-                        <h2 class="text-2xl font-bold text-slate-800 group-hover:text-emerald-700">Cartes Mémoire</h2>
-                        <p class="text-slate-600 mt-1 text-sm sm:text-base">Retourne les cartes, écoute la prononciation (normale ou lente 🐢) et mémorise les couleurs <b>der / die / das</b>.</p>
-                        <span class="inline-block mt-3 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Découvrir & Réviser</span>
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-black text-lg text-slate-800">Cartes Mémoires</h3>
+                            <span class="text-[10px] font-extrabold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">Découverte</span>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1 leading-snug">Retourne les cartes, écoute l'accent allemand et indique si tu connais le mot.</p>
                     </div>
                 </button>
 
-                <!-- Mode 2 : Quiz QCM -->
-                <button onclick="startMode('quiz')" class="group bg-white hover:bg-sky-50/70 rounded-3xl p-6 shadow-md hover:shadow-xl border-2 border-sky-200 transition-all text-left flex items-start gap-5 active:scale-98">
-                    <div class="w-16 h-16 rounded-2xl bg-sky-500 text-white flex items-center justify-center text-3xl shrink-0 shadow-md group-hover:scale-110 transition-transform">
+                <!-- Mode 2: Quiz -->
+                <button onclick="startMode('quiz')" class="btn-3d bg-white hover:bg-sky-50/50 border-2 border-sky-200 rounded-3xl p-5 text-left flex items-start gap-4 group cursor-pointer">
+                    <div class="bg-sky-100 text-sky-600 w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shrink-0 group-hover:scale-110 transition-transform">
                         🎯
                     </div>
                     <div>
-                        <h2 class="text-2xl font-bold text-slate-800 group-hover:text-sky-700">Défi Quiz</h2>
-                        <p class="text-slate-600 mt-1 text-sm sm:text-base">Choisis la bonne traduction parmi 4 propositions et gagne des étoiles à chaque bonne réponse !</p>
-                        <span class="inline-block mt-3 text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-100 px-3 py-1 rounded-full">+10 ⭐ par réponse</span>
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-black text-lg text-slate-800">Défi Quiz</h3>
+                            <span class="text-[10px] font-extrabold bg-sky-100 text-sky-800 px-2 py-0.5 rounded-full">2 sens</span>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1 leading-snug">Trouve la bonne traduction (Allemand ↔ Français) parmi 4 propositions.</p>
                     </div>
                 </button>
 
-                <!-- Mode 3 : Paires / Association -->
-                <button onclick="startMode('matching')" class="group bg-white hover:bg-amber-50/70 rounded-3xl p-6 shadow-md hover:shadow-xl border-2 border-amber-200 transition-all text-left flex items-start gap-5 active:scale-98">
-                    <div class="w-16 h-16 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-3xl shrink-0 shadow-md group-hover:scale-110 transition-transform">
-                        🧩
-                    </div>
-                    <div>
-                        <h2 class="text-2xl font-bold text-slate-800 group-hover:text-amber-700">Jeu des Paires</h2>
-                        <p class="text-slate-600 mt-1 text-sm sm:text-base">Relie chaque mot français à son équivalent allemand le plus vite possible !</p>
-                        <span class="inline-block mt-3 text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-3 py-1 rounded-full">Rapidité & Mémoire</span>
-                    </div>
-                </button>
-
-                <!-- Mode 4 : Dictée / Écriture -->
-                <button onclick="startMode('writing')" class="group bg-white hover:bg-purple-50/70 rounded-3xl p-6 shadow-md hover:shadow-xl border-2 border-purple-200 transition-all text-left flex items-start gap-5 active:scale-98">
-                    <div class="w-16 h-16 rounded-2xl bg-purple-500 text-white flex items-center justify-center text-3xl shrink-0 shadow-md group-hover:scale-110 transition-transform">
+                <!-- Mode 3: Writing / Spelling -->
+                <button onclick="startMode('write')" class="btn-3d bg-white hover:bg-purple-50/50 border-2 border-purple-200 rounded-3xl p-5 text-left flex items-start gap-4 group cursor-pointer">
+                    <div class="bg-purple-100 text-purple-600 w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shrink-0 group-hover:scale-110 transition-transform">
                         ✍️
                     </div>
                     <div>
-                        <h2 class="text-2xl font-bold text-slate-800 group-hover:text-purple-700">Atelier Écriture</h2>
-                        <p class="text-slate-600 mt-1 text-sm sm:text-base">Écris le mot en allemand sans faute d'orthographe avec les touches spéciales <b>ä, ö, ü, ß</b>.</p>
-                        <span class="inline-block mt-3 text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-100 px-3 py-1 rounded-full">+20 ⭐ Mode Champion</span>
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-black text-lg text-slate-800">Atelier Écriture</h3>
+                            <span class="text-[10px] font-extrabold bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full">Orthographe</span>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1 leading-snug">Écris le mot en allemand avec les touches spéciales (ä, ö, ü, ß) et les articles.</p>
+                    </div>
+                </button>
+
+                <!-- Mode 4: Matching Pairs -->
+                <button onclick="startMode('match')" class="btn-3d bg-white hover:bg-emerald-50/50 border-2 border-emerald-200 rounded-3xl p-5 text-left flex items-start gap-4 group cursor-pointer">
+                    <div class="bg-emerald-100 text-emerald-600 w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shrink-0 group-hover:scale-110 transition-transform">
+                        🧩
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-black text-lg text-slate-800">Jeu des Paires</h3>
+                            <span class="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Rapidité</span>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1 leading-snug">Relie chaque mot allemand à sa traduction française le plus vite possible.</p>
                     </div>
                 </button>
             </div>
 
-            <!-- Aperçu de la liste actuelle -->
-            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
-                <div class="flex items-center justify-between mb-4">
-                    <h3 class="text-xl font-bold text-slate-800">📖 Mots de la sélection actuelle</h3>
-                    <button onclick="openParentGate()" class="text-sm font-semibold text-green-700 hover:text-green-800 bg-green-100 hover:bg-green-200 px-4 py-2 rounded-xl transition-colors">
-                        + Ajouter / Modifier des mots
-                    </button>
-                </div>
-                <div id="home-word-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 max-h-72 overflow-y-auto pr-1">
-                    <!-- Rempli dynamiquement -->
-                </div>
+            <!-- Parent / Teacher Management Bar -->
+            <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
+                <button onclick="openManageModal()" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-2xl shadow-sm flex items-center gap-2 cursor-pointer">
+                    <span>⚙️</span> Gérer / Ajouter du vocabulaire (5P & 7P)
+                </button>
             </div>
         </section>
 
-        <!-- ==================== VUE 2 : CARTES MÉMOIRE (FLASHCARDS) ==================== -->
-        <section id="view-flashcards" class="hidden space-y-6">
-            <div class="flex items-center justify-between">
-                <button onclick="switchView('home')" class="bg-white hover:bg-slate-100 text-slate-700 font-bold px-4 py-2.5 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-2">
+        <!-- MODE 1: FLASHCARDS VIEW -->
+        <section id="view-flashcards" class="hidden flex-1 flex flex-col max-w-xl w-full mx-auto">
+            <div class="flex items-center justify-between mb-4">
+                <button onclick="goHome()" class="text-slate-500 hover:text-slate-800 font-bold text-sm flex items-center gap-1 bg-white px-3 py-1.5 rounded-xl shadow-xs border border-slate-200 cursor-pointer">
                     ← Accueil
                 </button>
-                <div class="flex items-center gap-2 bg-white px-4 py-2 rounded-2xl shadow-sm border border-slate-200">
-                    <span class="text-sm font-semibold text-slate-500">Sens :</span>
-                    <button id="fc-direction-btn" onclick="toggleFlashcardDirection()" class="text-sm font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-xl">
-                        Français ➔ Allemand
-                    </button>
-                </div>
-                <span id="fc-progress" class="font-fun font-bold text-lg text-slate-700 bg-white px-4 py-2 rounded-2xl shadow-sm">1 / 10</span>
+                <span id="fc-counter" class="font-extrabold text-sm text-amber-800 bg-amber-100 px-3 py-1 rounded-full">1 / 10</span>
+                <button onclick="restartFlashcards()" class="text-amber-700 hover:bg-amber-100 font-bold text-xs bg-white px-3 py-1.5 rounded-xl border border-amber-200 cursor-pointer">
+                    🔄 Recommencer
+                </button>
             </div>
 
-            <!-- Carte 3D interactive -->
-            <div class="perspective-1000 max-w-xl mx-auto">
-                <div id="flashcard-inner" onclick="flipFlashcard()" class="relative w-full h-80 sm:h-96 cursor-pointer transform-style-3d">
-                    
-                    <!-- Face Avant -->
-                    <div id="fc-front" class="absolute inset-0 bg-white rounded-3xl shadow-xl border-4 border-emerald-200 p-8 flex flex-col items-center justify-between backface-hidden">
-                        <span id="fc-front-unit" class="text-xs font-bold uppercase tracking-wider text-slate-400 bg-slate-100 px-3 py-1 rounded-full">Unité 1</span>
-                        <div class="text-center my-auto">
-                            <p id="fc-front-lang" class="text-sm font-semibold text-slate-400 mb-2">FRANÇAIS</p>
-                            <h3 id="fc-front-word" class="text-3xl sm:text-5xl font-bold text-slate-800">Bonjour</h3>
-                        </div>
-                        <p class="text-sm text-slate-400 flex items-center gap-1.5">👆 Touche la carte pour retourner</p>
-                    </div>
-
-                    <!-- Face Arrière -->
-                    <div id="fc-back" class="absolute inset-0 bg-white rounded-3xl shadow-xl border-4 border-emerald-400 p-8 flex flex-col items-center justify-between backface-hidden rotate-y-180">
-                        <div class="w-full flex justify-between items-center">
-                            <span id="fc-back-unit" class="text-xs font-bold uppercase tracking-wider text-slate-400 bg-slate-100 px-3 py-1 rounded-full">Unité 1</span>
-                            <div class="flex gap-2" onclick="event.stopPropagation()">
-                                <button onclick="speakCurrentFlashcard(1.0)" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-bold px-3.5 py-2 rounded-2xl flex items-center gap-1.5 shadow-sm active:scale-95" title="Écouter vitesse normale">
-                                    🔊 Écouter
-                                </button>
-                                <button onclick="speakCurrentFlashcard(0.65)" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold px-3 py-2 rounded-2xl flex items-center gap-1 shadow-sm active:scale-95" title="Écouter lentement">
-                                    🐢 Lent
+            <!-- Active Card Container -->
+            <div id="fc-active-area" class="flex-1 flex flex-col">
+                <div class="perspective-1000 flex-1 min-h-[280px] sm:min-h-[320px] flex items-center justify-center my-2">
+                    <div id="flashcard-inner" onclick="flipCard()" class="relative w-full h-full min-h-[280px] sm:min-h-[320px] transition-transform duration-500 transform-style-3d cursor-pointer">
+                        
+                        <!-- Front (German) -->
+                        <div class="absolute inset-0 backface-hidden bg-white rounded-3xl shadow-xl border-4 border-amber-200 p-6 flex flex-col items-center justify-between text-center">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 bg-amber-50 px-3 py-1 rounded-full">Allemand 🇩🇪</span>
+                            
+                            <div class="space-y-3 my-auto">
+                                <div id="fc-article-badge" class="inline-block text-xs font-black px-2.5 py-0.5 rounded-md hidden"></div>
+                                <h3 id="fc-german" class="text-3xl sm:text-4xl font-black text-slate-800 break-words">Hallo!</h3>
+                                <button onclick="event.stopPropagation(); speakCurrentFlashcard()" class="mt-2 inline-flex items-center gap-2 bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold px-4 py-2 rounded-2xl text-sm transition cursor-pointer">
+                                    <span>🔊</span> Écouter
                                 </button>
                             </div>
+
+                            <p class="text-slate-400 text-xs font-bold">👆 Touche la carte pour voir la traduction</p>
                         </div>
 
-                        <div class="text-center my-auto">
-                            <p id="fc-back-lang" class="text-sm font-semibold text-slate-400 mb-2">ALLEMAND</p>
-                            <div id="fc-back-word-container" class="text-3xl sm:text-5xl font-bold">
-                                <!-- Article coloré + Mot -->
+                        <!-- Back (French) -->
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-emerald-500 to-green-600 text-white rounded-3xl shadow-xl border-4 border-emerald-300 p-6 flex flex-col items-center justify-between text-center">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-900 bg-white/90 px-3 py-1 rounded-full">Français 🇫🇷</span>
+                            
+                            <div class="space-y-2 my-auto">
+                                <h3 id="fc-french" class="text-2xl sm:text-3xl font-black break-words">Salut !</h3>
+                                <p id="fc-note" class="text-emerald-100 text-sm font-semibold italic"></p>
                             </div>
-                            <p id="fc-back-plural" class="text-base sm:text-lg text-slate-500 font-medium mt-3"></p>
-                        </div>
 
-                        <p class="text-sm text-slate-400">👆 Touche pour revoir le recto</p>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- Contrôles d'évaluation enfant -->
-            <div class="max-w-xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-                <button onclick="markFlashcard(false)" class="w-full sm:w-1/2 bg-rose-100 hover:bg-rose-200 text-rose-800 border-2 border-rose-300 font-fun font-bold text-lg py-4 px-6 rounded-2xl shadow-sm transition-transform active:scale-95">
-                    🤔 À revoir encore
-                </button>
-                <button onclick="markFlashcard(true)" class="w-full sm:w-1/2 bg-emerald-500 hover:bg-emerald-600 text-white font-fun font-bold text-lg py-4 px-6 rounded-2xl shadow-md transition-transform active:scale-95">
-                    ✅ Je le connais ! (+5 ⭐)
-                </button>
-            </div>
-        </section>
-
-        <!-- ==================== VUE 3 : DÉFI QUIZ (QCM) ==================== -->
-        <section id="view-quiz" class="hidden space-y-6 max-w-2xl mx-auto">
-            <div class="flex items-center justify-between">
-                <button onclick="switchView('home')" class="bg-white hover:bg-slate-100 text-slate-700 font-bold px-4 py-2.5 rounded-2xl shadow-sm border border-slate-200">
-                    ← Accueil
-                </button>
-                <span id="quiz-score-badge" class="bg-sky-100 text-sky-800 font-fun font-bold px-4 py-2 rounded-2xl">Score : 0</span>
-            </div>
-
-            <div id="quiz-card" class="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border-2 border-sky-200 text-center space-y-6">
-                <div class="flex justify-center items-center gap-3">
-                    <span id="quiz-prompt-label" class="text-xs font-bold uppercase tracking-wider text-sky-600 bg-sky-50 px-3 py-1 rounded-full">Traduis en allemand</span>
-                    <button id="quiz-audio-btn" onclick="speakQuizWord()" class="bg-sky-100 hover:bg-sky-200 text-sky-800 px-3 py-1 rounded-full text-sm font-bold flex items-center gap-1">
-                        🔊 Écouter
-                    </button>
-                </div>
-
-                <h3 id="quiz-question" class="text-3xl sm:text-4xl font-bold text-slate-800 py-2">le chien</h3>
-
-                <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
-                    <!-- 4 boutons générés dynamiquement -->
-                </div>
-
-                <div id="quiz-feedback" class="hidden pt-2">
-                    <p id="quiz-feedback-text" class="font-fun font-bold text-xl mb-3"></p>
-                    <button onclick="nextQuizQuestion()" class="bg-sky-500 hover:bg-sky-600 text-white font-fun font-bold text-lg px-8 py-3 rounded-2xl shadow-md">
-                        Question suivante ➔
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== VUE 4 : JEU DES PAIRES (ASSOCIATION) ==================== -->
-        <section id="view-matching" class="hidden space-y-6 max-w-3xl mx-auto">
-            <div class="flex items-center justify-between">
-                <button onclick="switchView('home')" class="bg-white hover:bg-slate-100 text-slate-700 font-bold px-4 py-2.5 rounded-2xl shadow-sm border border-slate-200">
-                    ← Accueil
-                </button>
-                <div class="flex items-center gap-3">
-                    <span id="matching-pairs-left" class="bg-amber-100 text-amber-800 font-fun font-bold px-4 py-2 rounded-2xl">Paires : 0/6</span>
-                    <button onclick="initMatchingGame()" class="bg-white hover:bg-amber-50 text-amber-700 border border-amber-300 font-bold px-4 py-2 rounded-2xl">
-                        🔄 Rejouer
-                    </button>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-lg border-2 border-amber-200">
-                <p class="text-center text-slate-600 font-medium mb-4">Touche un mot français puis son correspondant en allemand !</p>
-                <div id="matching-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
-                    <!-- Cartes à associer -->
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== VUE 5 : ATELIER ÉCRITURE (DICTÉE) ==================== -->
-        <section id="view-writing" class="hidden space-y-6 max-w-2xl mx-auto">
-            <div class="flex items-center justify-between">
-                <button onclick="switchView('home')" class="bg-white hover:bg-slate-100 text-slate-700 font-bold px-4 py-2.5 rounded-2xl shadow-sm border border-slate-200">
-                    ← Accueil
-                </button>
-                <span class="bg-purple-100 text-purple-800 font-fun font-bold px-4 py-2 rounded-2xl">Mode Orthographe</span>
-            </div>
-
-            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border-2 border-purple-200 text-center space-y-5">
-                <div class="flex justify-center gap-2">
-                    <button onclick="speakWritingWord(1.0)" class="bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold px-4 py-2 rounded-2xl flex items-center gap-1.5">
-                        🔊 Écouter le mot
-                    </button>
-                    <button onclick="speakWritingWord(0.65)" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold px-3.5 py-2 rounded-2xl">
-                        🐢 Lent
-                    </button>
-                </div>
-
-                <div>
-                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Écris en allemand :</p>
-                    <h3 id="writing-french-word" class="text-3xl sm:text-4xl font-bold text-slate-800 mt-1">l'école</h3>
-                    <p id="writing-hint" class="text-sm text-purple-600 font-medium mt-1"></p>
-                </div>
-
-                <!-- Sélecteur d'article si c'est un nom -->
-                <div id="writing-article-picker" class="flex justify-center gap-2.5">
-                    <button type="button" onclick="selectWritingArticle('der')" data-art="der" class="art-btn px-5 py-2.5 rounded-2xl font-bold border-2 border-blue-200 text-blue-700 bg-blue-50 hover:bg-blue-100">der</button>
-                    <button type="button" onclick="selectWritingArticle('die')" data-art="die" class="art-btn px-5 py-2.5 rounded-2xl font-bold border-2 border-red-200 text-red-700 bg-red-50 hover:bg-red-100">die</button>
-                    <button type="button" onclick="selectWritingArticle('das')" data-art="das" class="art-btn px-5 py-2.5 rounded-2xl font-bold border-2 border-green-200 text-green-700 bg-green-50 hover:bg-green-100">das</button>
-                </div>
-
-                <!-- Champ de saisie -->
-                <div class="max-w-md mx-auto">
-                    <input type="text" id="writing-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-                        placeholder="Tape le mot allemand ici..."
-                        onkeydown="if(event.key==='Enter') checkWritingAnswer()"
-                        class="w-full text-center text-2xl font-bold px-4 py-3.5 rounded-2xl border-2 border-purple-300 focus:border-purple-600 focus:outline-none bg-purple-50/30">
-                </div>
-
-                <!-- Clavier virtuel caractères spéciaux allemands -->
-                <div class="flex justify-center gap-2.5">
-                    <button type="button" onclick="insertSpecialChar('ä')" class="w-12 h-12 bg-slate-100 hover:bg-slate-200 rounded-xl font-bold text-xl text-slate-800 shadow-sm active:scale-95">ä</button>
-                    <button type="button" onclick="insertSpecialChar('ö')" class="w-12 h-12 bg-slate-100 hover:bg-slate-200 rounded-xl font-bold text-xl text-slate-800 shadow-sm active:scale-95">ö</button>
-                    <button type="button" onclick="insertSpecialChar('ü')" class="w-12 h-12 bg-slate-100 hover:bg-slate-200 rounded-xl font-bold text-xl text-slate-800 shadow-sm active:scale-95">ü</button>
-                    <button type="button" onclick="insertSpecialChar('ß')" class="w-12 h-12 bg-slate-100 hover:bg-slate-200 rounded-xl font-bold text-xl text-slate-800 shadow-sm active:scale-95">ß</button>
-                    <button type="button" onclick="insertSpecialChar('Ä')" class="w-12 h-12 bg-slate-100 hover:bg-slate-200 rounded-xl font-bold text-xl text-slate-800 shadow-sm active:scale-95">Ä</button>
-                    <button type="button" onclick="insertSpecialChar('Ö')" class="w-12 h-12 bg-slate-100 hover:bg-slate-200 rounded-xl font-bold text-xl text-slate-800 shadow-sm active:scale-95">Ö</button>
-                    <button type="button" onclick="insertSpecialChar('Ü')" class="w-12 h-12 bg-slate-100 hover:bg-slate-200 rounded-xl font-bold text-xl text-slate-800 shadow-sm active:scale-95">Ü</button>
-                </div>
-
-                <div id="writing-actions" class="pt-2 flex justify-center gap-3">
-                    <button onclick="showWritingHint()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-5 py-3 rounded-2xl">
-                        💡 Indice
-                    </button>
-                    <button onclick="checkWritingAnswer()" class="bg-purple-600 hover:bg-purple-700 text-white font-fun font-bold text-lg px-8 py-3 rounded-2xl shadow-md">
-                        Vérifier ✓
-                    </button>
-                </div>
-
-                <div id="writing-feedback" class="hidden pt-2">
-                    <p id="writing-feedback-text" class="font-fun font-bold text-xl mb-3"></p>
-                    <button onclick="nextWritingWord()" class="bg-purple-600 hover:bg-purple-700 text-white font-fun font-bold text-lg px-8 py-3 rounded-2xl shadow-md">
-                        Mot suivant ➔
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== VUE 6 : ESPACE PARENTS ==================== -->
-        <section id="view-parent" class="hidden space-y-6">
-            <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-800 text-white p-5 rounded-3xl shadow-md">
-                <div>
-                    <h2 class="text-2xl font-bold flex items-center gap-2">🛠️ Espace Parents & Gestion</h2>
-                    <p class="text-slate-300 text-sm">Configure les prénoms et ajoute les listes de vocabulaire de Der grüne Max.</p>
-                </div>
-                <button onclick="switchView('home')" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-5 py-2.5 rounded-2xl shadow">
-                    ✓ Terminer et revenir aux jeux
-                </button>
-            </div>
-
-            <!-- Configuration des 2 profils enfants -->
-            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
-                <h3 class="text-lg font-bold text-slate-800 mb-4">👦👧 Personnalisation des profils</h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="p-4 rounded-2xl bg-green-50 border border-green-200">
-                        <label class="block text-xs font-bold uppercase text-green-800 mb-1">Profil 1 (Niveau 5P - 9 ans)</label>
-                        <div class="flex gap-2">
-                            <input type="text" id="parent-name-p1" class="flex-1 px-3.5 py-2 rounded-xl border border-green-300 font-semibold" placeholder="Prénom 5P">
-                            <button onclick="saveProfileNames()" class="bg-green-600 text-white font-bold px-4 py-2 rounded-xl">OK</button>
-                        </div>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-teal-50 border border-teal-200">
-                        <label class="block text-xs font-bold uppercase text-teal-800 mb-1">Profil 2 (Niveau 7P - 10 ans)</label>
-                        <div class="flex gap-2">
-                            <input type="text" id="parent-name-p2" class="flex-1 px-3.5 py-2 rounded-xl border border-teal-300 font-semibold" placeholder="Prénom 7P">
-                            <button onclick="saveProfileNames()" class="bg-teal-600 text-white font-bold px-4 py-2 rounded-xl">OK</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Onglets de gestion pour le profil actif -->
-            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-6">
-                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                    <h3 class="text-xl font-bold text-slate-800">
-                        📚 Vocabulaire de : <span id="parent-active-profile-name" class="text-emerald-600 underline"></span>
-                    </h3>
-                    <div class="flex gap-2">
-                        <button onclick="exportDataJSON()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold px-3.5 py-2 rounded-xl">
-                            ⬇️ Sauvegarder (JSON)
-                        </button>
-                        <label class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold px-3.5 py-2 rounded-xl cursor-pointer">
-                            ⬆️ Restaurer
-                            <input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden">
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Formulaire d'ajout unitaire -->
-                <form onsubmit="addSingleWord(event)" class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
-                    <h4 class="font-bold text-slate-700 text-sm uppercase tracking-wider">➕ Ajouter un mot</h4>
-                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                        <div class="sm:col-span-2">
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">Article</label>
-                            <select id="new-word-article" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-bold">
-                                <option value="">(aucun)</option>
-                                <option value="der">der (bleu)</option>
-                                <option value="die">die (rouge)</option>
-                                <option value="das">das (vert)</option>
-                            </select>
-                        </div>
-                        <div class="sm:col-span-3">
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">Mot allemand *</label>
-                            <input type="text" id="new-word-de" required placeholder="ex: Hund" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-semibold">
-                        </div>
-                        <div class="sm:col-span-2">
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">Pluriel (opt.)</label>
-                            <input type="text" id="new-word-plural" placeholder="ex: die Hunde" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white">
-                        </div>
-                        <div class="sm:col-span-3">
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">Traduction français *</label>
-                            <input type="text" id="new-word-fr" required placeholder="ex: le chien" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-semibold">
-                        </div>
-                        <div class="sm:col-span-2">
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">Leçon / Unité</label>
-                            <input type="text" id="new-word-unit" value="Unité 1" placeholder="Unité 2" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white">
-                        </div>
-                    </div>
-                    <div class="flex justify-end">
-                        <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl shadow-sm">
-                            Ajouter ce mot
-                        </button>
-                    </div>
-                </form>
-
-                <!-- Import rapide en masse (Copier-Coller) -->
-                <div class="bg-amber-50/70 p-4 rounded-2xl border border-amber-200 space-y-3">
-                    <h4 class="font-bold text-amber-900 text-sm uppercase tracking-wider">⚡ Import rapide d'une liste entière (Copier-Coller)</h4>
-                    <p class="text-xs text-amber-800">Colle tes mots ligne par ligne au format : <b>mot allemand ; traduction française</b> (ex: <code>der Apfel ; la pomme</code> ou <code>guten Tag ; bonjour</code>).</p>
-                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                        <div class="sm:col-span-3">
-                            <textarea id="bulk-import-text" rows="3" placeholder="der Bleistift ; le crayon&#10;die Schere ; les ciseaux&#10;das Heft ; le cahier&#10;spielen ; jouer" class="w-full p-3 rounded-xl border border-amber-300 bg-white text-sm font-mono"></textarea>
-                        </div>
-                        <div class="flex flex-col justify-between gap-2">
-                            <div>
-                                <label class="block text-xs font-semibold text-amber-900 mb-1">Nom de la leçon :</label>
-                                <input type="text" id="bulk-import-unit" value="Unité 2" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-sm font-bold">
-                            </div>
-                            <button onclick="processBulkImport()" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 px-4 rounded-xl shadow-sm">
-                                Importer la liste
+                            <button onclick="event.stopPropagation(); speakCurrentFlashcard()" class="inline-flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white font-bold px-4 py-1.5 rounded-xl text-xs transition cursor-pointer">
+                                <span>🔊</span> Réécouter l'allemand
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Tableau des mots enregistrés -->
+                <!-- Controls -->
+                <div class="grid grid-cols-2 gap-3 mt-4">
+                    <button onclick="nextFlashcard(false)" class="btn-3d bg-rose-100 hover:bg-rose-200 text-rose-800 border-2 border-rose-300 font-black py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer">
+                        <span>🤔</span> À revoir
+                    </button>
+                    <button onclick="nextFlashcard(true)" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white border-2 border-emerald-600 font-black py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer">
+                        <span>✅</span> Je sais !
+                    </button>
+                </div>
+            </div>
+
+            <!-- End of Series Summary -->
+            <div id="fc-complete-area" class="hidden my-auto bg-white rounded-3xl shadow-xl border-2 border-amber-200 p-6 sm:p-8 text-center space-y-5">
+                <div class="text-5xl">🎉</div>
+                <div class="space-y-1">
+                    <h3 class="text-2xl font-black text-slate-800">Série terminée !</h3>
+                    <p id="fc-complete-stats" class="text-slate-600 font-bold text-sm sm:text-base">Tu as passé en revue tous les mots de cette leçon.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+                    <button onclick="restartFlashcards()" class="btn-3d bg-amber-400 hover:bg-amber-500 text-amber-950 font-black px-6 py-3.5 rounded-2xl flex items-center justify-center gap-2 cursor-pointer">
+                        <span>🔄</span> Rejouer la série
+                    </button>
+                    <button onclick="goHome()" class="btn-3d bg-slate-100 hover:bg-slate-200 text-slate-700 font-black px-6 py-3.5 rounded-2xl cursor-pointer">
+                        Choisir un autre jeu
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODE 2: QUIZ VIEW -->
+        <section id="view-quiz" class="hidden flex-1 flex flex-col max-w-xl w-full mx-auto">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <button onclick="goHome()" class="text-slate-500 hover:text-slate-800 font-bold text-sm flex items-center gap-1 bg-white px-3 py-1.5 rounded-xl shadow-xs border border-slate-200 cursor-pointer">
+                    ← Accueil
+                </button>
+
+                <!-- Direction Toggle -->
+                <button id="quiz-dir-btn" onclick="toggleQuizDirection()" class="bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 font-extrabold text-xs px-3 py-1.5 rounded-xl flex items-center gap-1.5 cursor-pointer transition" title="Changer le sens de traduction">
+                    <span id="quiz-dir-label">🇩🇪 Allemand → 🇫🇷 Français</span>
+                    <span>⇄</span>
+                </button>
+
+                <span id="quiz-progress-badge" class="font-extrabold text-xs sm:text-sm text-sky-800 bg-sky-100 px-3 py-1 rounded-full">1 / 10</span>
+            </div>
+
+            <!-- Active Quiz Area -->
+            <div id="quiz-active-area" class="bg-white rounded-3xl shadow-lg border-2 border-sky-100 p-6 text-center space-y-5 my-auto">
                 <div>
-                    <div class="flex items-center justify-between mb-3">
-                        <h4 class="font-bold text-slate-700">Liste des mots enregistrés (<span id="parent-total-words">0</span>)</h4>
-                        <button onclick="resetProfileToDefaults()" class="text-xs text-rose-600 hover:underline font-semibold">
-                            Réinitialiser les mots d'exemple
+                    <span id="quiz-prompt-lang" class="text-xs font-extrabold uppercase tracking-wider text-sky-600 bg-sky-50 px-3 py-1 rounded-full">Traduis en français :</span>
+                    <h3 id="quiz-question" class="text-2xl sm:text-3xl font-black text-slate-800 mt-3">Wie geht's?</h3>
+                    
+                    <!-- Audio button: hidden until answered -->
+                    <div id="quiz-audio-wrapper" class="mt-3 hidden">
+                        <button onclick="speakCurrentQuiz()" class="inline-flex items-center gap-1.5 bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold px-3.5 py-1.5 rounded-xl text-xs cursor-pointer transition">
+                            <span>🔊</span> Écouter la prononciation allemande
                         </button>
                     </div>
-                    <div class="overflow-x-auto max-h-96 border border-slate-200 rounded-2xl">
-                        <table class="w-full text-left border-collapse">
-                            <thead class="bg-slate-100 text-slate-600 text-xs uppercase sticky top-0">
-                                <tr>
-                                    <th class="p-3">Leçon</th>
-                                    <th class="p-3">Allemand</th>
-                                    <th class="p-3">Pluriel</th>
-                                    <th class="p-3">Français</th>
-                                    <th class="p-3 text-right">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody id="parent-words-tbody" class="divide-y divide-slate-100 text-sm">
-                                <!-- Rempli dynamiquement -->
-                            </tbody>
-                        </table>
+                </div>
+
+                <div id="quiz-options" class="grid grid-cols-1 gap-3 pt-1">
+                </div>
+
+                <div id="quiz-feedback" class="hidden pt-2">
+                    <p id="quiz-feedback-text" class="font-extrabold text-base mb-3"></p>
+                    <button onclick="nextQuizQuestion()" class="btn-3d bg-sky-500 hover:bg-sky-600 text-white font-black px-6 py-3 rounded-2xl w-full sm:w-auto cursor-pointer">
+                        Question suivante →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Complete Summary -->
+            <div id="quiz-complete-area" class="hidden my-auto bg-white rounded-3xl shadow-xl border-2 border-sky-200 p-6 sm:p-8 text-center space-y-5">
+                <div class="text-5xl">🏆</div>
+                <div class="space-y-1">
+                    <h3 class="text-2xl font-black text-slate-800">Défi Quiz terminé !</h3>
+                    <p id="quiz-complete-stats" class="text-slate-600 font-bold text-base">Score : 8 / 10</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+                    <button onclick="restartQuiz()" class="btn-3d bg-sky-500 hover:bg-sky-600 text-white font-black px-6 py-3.5 rounded-2xl flex items-center justify-center gap-2 cursor-pointer">
+                        <span>🔄</span> Rejouer le quiz
+                    </button>
+                    <button onclick="goHome()" class="btn-3d bg-slate-100 hover:bg-slate-200 text-slate-700 font-black px-6 py-3.5 rounded-2xl cursor-pointer">
+                        Choisir un autre jeu
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODE 3: WRITING / SPELLING VIEW -->
+        <section id="view-write" class="hidden flex-1 flex flex-col max-w-xl w-full mx-auto">
+            <div class="flex items-center justify-between mb-4">
+                <button onclick="goHome()" class="text-slate-500 hover:text-slate-800 font-bold text-sm flex items-center gap-1 bg-white px-3 py-1.5 rounded-xl shadow-xs border border-slate-200 cursor-pointer">
+                    ← Accueil
+                </button>
+                <span id="write-progress-badge" class="font-extrabold text-xs sm:text-sm text-purple-800 bg-purple-100 px-3 py-1 rounded-full">1 / 10</span>
+                <button onclick="restartWrite()" class="text-purple-700 hover:bg-purple-100 font-bold text-xs bg-white px-3 py-1.5 rounded-xl border border-purple-200 cursor-pointer">
+                    🔄 Recommencer
+                </button>
+            </div>
+
+            <div id="write-active-area" class="bg-white rounded-3xl shadow-lg border-2 border-purple-100 p-6 text-center space-y-5 my-auto">
+                <div class="space-y-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-purple-600 bg-purple-50 px-3 py-1 rounded-full">Écris en allemand :</span>
+                    <h3 id="write-prompt" class="text-2xl sm:text-3xl font-black text-slate-800 pt-1">la chambre</h3>
+                    
+                    <!-- Audio Hint / Post-answer Audio -->
+                    <div class="flex items-center justify-center gap-2 pt-2">
+                        <button id="write-hint-audio-btn" onclick="speakCurrentWrite(false)" class="inline-flex items-center gap-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-3.5 py-1.5 rounded-xl text-xs cursor-pointer transition">
+                            <span>💡</span> Indice audio
+                        </button>
+                        <button id="write-slow-audio-btn" onclick="speakCurrentWrite(true)" class="hidden inline-flex items-center gap-1.5 bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold px-3.5 py-1.5 rounded-xl text-xs cursor-pointer transition">
+                            <span>🐢</span> Réécouter lentement
+                        </button>
                     </div>
+                </div>
+
+                <!-- Quick Article Helpers -->
+                <div id="write-article-helpers" class="flex justify-center gap-2">
+                    <button type="button" onclick="prependArticle('der')" class="bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-extrabold text-xs px-3 py-1.5 rounded-xl cursor-pointer">der</button>
+                    <button type="button" onclick="prependArticle('die')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-extrabold text-xs px-3 py-1.5 rounded-xl cursor-pointer">die</button>
+                    <button type="button" onclick="prependArticle('das')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-extrabold text-xs px-3 py-1.5 rounded-xl cursor-pointer">das</button>
+                </div>
+
+                <!-- Input Field -->
+                <div class="space-y-3">
+                    <input type="text" id="write-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                        placeholder="Tape ta réponse ici..."
+                        onkeydown="if(event.key === 'Enter') checkWrittenAnswer()"
+                        class="w-full text-center text-xl sm:text-2xl font-bold border-3 border-purple-200 focus:border-purple-500 rounded-2xl px-4 py-3.5 focus:outline-none bg-purple-50/30">
+                    
+                    <!-- Special German Characters Bar -->
+                    <div class="flex flex-wrap justify-center gap-2">
+                        <button type="button" onclick="insertChar('ä')" class="w-10 h-10 bg-slate-100 hover:bg-slate-200 font-black text-lg rounded-xl border border-slate-300 cursor-pointer">ä</button>
+                        <button type="button" onclick="insertChar('ö')" class="w-10 h-10 bg-slate-100 hover:bg-slate-200 font-black text-lg rounded-xl border border-slate-300 cursor-pointer">ö</button>
+                        <button type="button" onclick="insertChar('ü')" class="w-10 h-10 bg-slate-100 hover:bg-slate-200 font-black text-lg rounded-xl border border-slate-300 cursor-pointer">ü</button>
+                        <button type="button" onclick="insertChar('ß')" class="w-10 h-10 bg-slate-100 hover:bg-slate-200 font-black text-lg rounded-xl border border-slate-300 cursor-pointer">ß</button>
+                        <button type="button" onclick="insertChar('Ä')" class="w-10 h-10 bg-slate-100 hover:bg-slate-200 font-black text-lg rounded-xl border border-slate-300 cursor-pointer">Ä</button>
+                        <button type="button" onclick="insertChar('Ö')" class="w-10 h-10 bg-slate-100 hover:bg-slate-200 font-black text-lg rounded-xl border border-slate-300 cursor-pointer">Ö</button>
+                        <button type="button" onclick="insertChar('Ü')" class="w-10 h-10 bg-slate-100 hover:bg-slate-200 font-black text-lg rounded-xl border border-slate-300 cursor-pointer">Ü</button>
+                    </div>
+                </div>
+
+                <!-- Feedback & Submit -->
+                <div id="write-feedback" class="hidden p-3 rounded-2xl font-bold text-sm sm:text-base"></div>
+
+                <div class="flex gap-3">
+                    <button id="write-hint-btn" onclick="showWriteHint()" class="btn-3d bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3.5 px-4 rounded-2xl text-sm cursor-pointer">
+                        🔤 Lettre
+                    </button>
+                    <button id="write-submit-btn" onclick="checkWrittenAnswer()" class="btn-3d flex-1 bg-purple-600 hover:bg-purple-700 text-white font-black py-3.5 px-6 rounded-2xl text-base cursor-pointer">
+                        Vérifier ✓
+                    </button>
+                    <button id="write-next-btn" onclick="nextWriteWord()" class="hidden btn-3d flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-black py-3.5 px-6 rounded-2xl text-base cursor-pointer">
+                        Mot suivant →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Write Complete Summary -->
+            <div id="write-complete-area" class="hidden my-auto bg-white rounded-3xl shadow-xl border-2 border-purple-200 p-6 sm:p-8 text-center space-y-5">
+                <div class="text-5xl">✍️🌟</div>
+                <div class="space-y-1">
+                    <h3 class="text-2xl font-black text-slate-800">Atelier Écriture terminé !</h3>
+                    <p id="write-complete-stats" class="text-slate-600 font-bold text-base">Tu as terminé tous les mots de la leçon.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+                    <button onclick="restartWrite()" class="btn-3d bg-purple-600 hover:bg-purple-700 text-white font-black px-6 py-3.5 rounded-2xl flex items-center justify-center gap-2 cursor-pointer">
+                        <span>🔄</span> Rejouer la série
+                    </button>
+                    <button onclick="goHome()" class="btn-3d bg-slate-100 hover:bg-slate-200 text-slate-700 font-black px-6 py-3.5 rounded-2xl cursor-pointer">
+                        Choisir un autre jeu
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODE 4: MATCHING PAIRS VIEW -->
+        <section id="view-match" class="hidden flex-1 flex flex-col max-w-3xl w-full mx-auto">
+            <div class="flex items-center justify-between mb-4">
+                <button onclick="goHome()" class="text-slate-500 hover:text-slate-800 font-bold text-sm flex items-center gap-1 bg-white px-3 py-1.5 rounded-xl shadow-xs border border-slate-200 cursor-pointer">
+                    ← Accueil
+                </button>
+                <span class="font-extrabold text-sm text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full">🧩 Relie les paires</span>
+                <button onclick="initMatchGame()" class="text-emerald-700 hover:bg-emerald-100 font-bold text-xs bg-white px-3 py-1.5 rounded-xl border border-emerald-200 cursor-pointer">
+                    🔄 Rejouer
+                </button>
+            </div>
+
+            <div id="match-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 my-auto">
+            </div>
+
+            <div id="match-complete" class="hidden text-center bg-white rounded-3xl p-8 border-2 border-emerald-200 shadow-lg my-auto space-y-4">
+                <div class="text-5xl">🏆</div>
+                <h3 class="text-2xl font-black text-slate-800">Bravo ! Toutes les paires sont trouvées !</h3>
+                <p class="text-slate-500 font-semibold">Tu as gagné +20 étoiles ⭐</p>
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <button onclick="initMatchGame()" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-black px-6 py-3 rounded-2xl cursor-pointer">
+                        🔄 Rejouer
+                    </button>
+                    <button onclick="goHome()" class="btn-3d bg-slate-100 hover:bg-slate-200 text-slate-700 font-black px-6 py-3 rounded-2xl cursor-pointer">
+                        Accueil
+                    </button>
                 </div>
             </div>
         </section>
 
     </main>
 
-    <!-- ==================== MODALE CONTRÔLE PARENTAL ==================== -->
-    <div id="parent-gate-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4 animate-pop">
-            <div class="w-14 h-14 bg-slate-100 rounded-2xl flex items-center justify-center text-3xl mx-auto">🔒</div>
-            <h3 class="text-xl font-bold text-slate-800">Espace Parents</h3>
-            <p class="text-sm text-slate-600">Pour éviter que les enfants ne modifient les listes par erreur, résous ce petit calcul :</p>
-            <div class="bg-slate-100 py-3 rounded-2xl font-fun font-bold text-2xl text-slate-800" id="math-challenge-question">
-                7 × 8 = ?
+    <!-- PROGRESS / MASTERED WORDS MODAL -->
+    <div id="progress-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-emerald-50">
+                <div>
+                    <h3 id="progress-modal-title" class="font-black text-lg text-emerald-950">Suivi de la leçon</h3>
+                    <p class="text-xs text-emerald-700 font-semibold">Clique sur 🔊 pour écouter ou sur le statut pour réinitialiser un mot.</p>
+                </div>
+                <button onclick="closeProgressModal()" class="w-9 h-9 rounded-full bg-white hover:bg-slate-100 font-black text-slate-600 flex items-center justify-center cursor-pointer shadow-xs">✕</button>
             </div>
-            <input type="number" id="math-challenge-input" placeholder="Réponse" onkeydown="if(event.key==='Enter') verifyParentGate()"
-                class="w-full text-center text-xl font-bold py-2.5 rounded-2xl border-2 border-slate-300 focus:border-emerald-500 focus:outline-none">
-            <div class="flex gap-2 pt-2">
-                <button onclick="closeParentGate()" class="w-1/2 py-2.5 rounded-xl bg-slate-100 font-bold text-slate-600">Annuler</button>
-                <button onclick="verifyParentGate()" class="w-1/2 py-2.5 rounded-xl bg-emerald-600 font-bold text-white">Entrer</button>
+            
+            <div id="progress-modal-body" class="p-5 overflow-y-auto space-y-5 text-sm">
             </div>
         </div>
     </div>
 
-    <!-- ==================== NOTIFICATION TOAST ==================== -->
-    <div id="toast" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 bg-slate-900 text-white px-6 py-3 rounded-2xl shadow-xl font-fun font-semibold text-base z-50 transition-all opacity-0 pointer-events-none">
-        Message
+    <!-- MANAGE VOCABULARY MODAL (Parents / Teachers) -->
+    <div id="manage-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <div>
+                    <h3 class="font-black text-lg text-slate-800">Gestion des Listes (5P & 7P)</h3>
+                    <p class="text-xs text-slate-500">Ajoute des mots d'une fiche de devoirs ou importe un fichier.</p>
+                </div>
+                <button onclick="closeManageModal()" class="w-9 h-9 rounded-full bg-slate-200 hover:bg-slate-300 font-black text-slate-600 flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-6 text-sm">
+                <!-- Add New Word Form -->
+                <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 space-y-3">
+                    <h4 class="font-black text-emerald-900">➕ Ajouter un mot ou une phrase</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Leçon cible</label>
+                            <select id="add-lesson-target" class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 font-bold text-xs"></select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Ou créer une nouvelle leçon :</label>
+                            <input type="text" id="new-lesson-name" placeholder="Ex: 7P - Unité 3" class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs font-bold">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Allemand 🇩🇪 (avec article si nom)</label>
+                            <input type="text" id="add-de" placeholder="Ex: der Hund" class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Français 🇫🇷</label>
+                            <input type="text" id="add-fr" placeholder="Ex: le chien" class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 font-bold">
+                        </div>
+                    </div>
+                    <button onclick="addNewVocabItem()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black px-4 py-2 rounded-xl text-xs cursor-pointer">
+                        Enregistrer ce mot
+                    </button>
+                </div>
+
+                <!-- Bulk Import -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
+                    <h4 class="font-black text-slate-800">📋 Ajout rapide par liste (Copier-Coller)</h4>
+                    <p class="text-xs text-slate-500">Une ligne par mot au format : <code class="bg-slate-200 px-1 rounded">Allemand = Français</code></p>
+                    <textarea id="bulk-input" rows="3" placeholder="der Apfel = la pomme&#10;die Banane = la banane&#10;Ich habe Hunger = J'ai faim" class="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-xs font-mono"></textarea>
+                    <button onclick="importBulkList()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold px-4 py-2 rounded-xl text-xs cursor-pointer">
+                        Importer la liste dans la leçon sélectionnée
+                    </button>
+                </div>
+
+                <!-- Backup / Restore / Reset -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                    <div class="flex gap-2">
+                        <button onclick="exportData()" class="bg-sky-100 text-sky-800 font-bold px-3 py-2 rounded-xl text-xs cursor-pointer">💾 Sauvegarder (JSON)</button>
+                        <label class="bg-amber-100 text-amber-800 font-bold px-3 py-2 rounded-xl text-xs cursor-pointer">
+                            📂 Charger (JSON)
+                            <input type="file" accept=".json" onchange="importData(event)" class="hidden">
+                        </label>
+                    </div>
+                    <button onclick="resetDefaultData()" class="text-rose-600 hover:underline font-bold text-xs cursor-pointer">Réinitialiser par défaut</button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
-        /* ==========================================================================
-           1. DONNÉES INITIALES AUTHENTIQUES (MÉTHODE DER GRÜNE MAX 5P & 7P)
-           ========================================================================== */
-        const DEFAULT_DATA = {
-            activeProfile: 'p1',
-            profiles: {
-                p1: {
-                    name: 'Enfant 1 (5P)',
-                    stars: 0,
-                    streak: 0,
-                    words: [
-                        // Unité 1 : Hallo! Begrüssung & Vorstellen (Der grüne Max 5P)
-                        { id: '5p_1', article: '', de: 'Hallo!', plural: '', fr: 'Salut !', unit: 'Unité 1 - Hallo!', mastered: false },
-                        { id: '5p_2', article: '', de: 'Guten Tag!', plural: '', fr: 'Bonjour !', unit: 'Unité 1 - Hallo!', mastered: false },
-                        { id: '5p_3', article: '', de: 'Tschüs!', plural: '', fr: 'Salut ! (au revoir)', unit: 'Unité 1 - Hallo!', mastered: false },
-                        { id: '5p_4', article: '', de: 'Auf Wiedersehen!', plural: '', fr: 'Au revoir !', unit: 'Unité 1 - Hallo!', mastered: false },
-                        { id: '5p_5', article: '', de: 'Ich heisse...', plural: '', fr: 'Je m\'appelle...', unit: 'Unité 1 - Hallo!', mastered: false },
-                        { id: '5p_6', article: '', de: 'Wie heisst du?', plural: '', fr: 'Comment t\'appelles-tu ?', unit: 'Unité 1 - Hallo!', mastered: false },
-                        { id: '5p_7', article: '', de: 'Wie geht es dir?', plural: '', fr: 'Comment vas-tu ?', unit: 'Unité 1 - Hallo!', mastered: false },
-                        { id: '5p_8', article: '', de: 'Danke, gut!', plural: '', fr: 'Merci, bien !', unit: 'Unité 1 - Hallo!', mastered: false },
-                        // Unité 2 : In der Schule (Matériel scolaire - Code couleur der/die/das)
-                        { id: '5p_9', article: 'der', de: 'Bleistift', plural: 'die Bleistifte', fr: 'le crayon gris', unit: 'Unité 2 - Schule', mastered: false },
-                        { id: '5p_10', article: 'der', de: 'Radiergummi', plural: 'die Radiergummis', fr: 'la gomme', unit: 'Unité 2 - Schule', mastered: false },
-                        { id: '5p_11', article: 'die', de: 'Schere', plural: 'die Scheren', fr: 'les ciseaux', unit: 'Unité 2 - Schule', mastered: false },
-                        { id: '5p_12', article: 'die', de: 'Schultasche', plural: 'die Schultaschen', fr: 'le sac d\'école', unit: 'Unité 2 - Schule', mastered: false },
-                        { id: '5p_13', article: 'das', de: 'Heft', plural: 'die Hefte', fr: 'le cahier', unit: 'Unité 2 - Schule', mastered: false },
-                        { id: '5p_14', article: 'das', de: 'Buch', plural: 'die Bücher', fr: 'le livre', unit: 'Unité 2 - Schule', mastered: false },
-                        { id: '5p_15', article: 'das', de: 'Lineal', plural: 'die Lineale', fr: 'la règle', unit: 'Unité 2 - Schule', mastered: false }
-                    ]
-                },
-                p2: {
-                    name: 'Enfant 2 (7P)',
-                    stars: 0,
-                    streak: 0,
-                    words: [
-                        // Vocabulaire niveau 7P (Der grüne Max / Junior - Alltag, Freizeit, Haus)
-                        { id: '7p_1', article: 'das', de: 'Frühstück', plural: '', fr: 'le petit-déjeuner', unit: 'Unité 1 - Alltag', mastered: false },
-                        { id: '7p_2', article: 'die', de: 'Freizeit', plural: '', fr: 'le temps libre / les loisirs', unit: 'Unité 1 - Alltag', mastered: false },
-                        { id: '7p_3', article: 'das', de: 'Fahrrad', plural: 'die Fahrräder', fr: 'le vélo', unit: 'Unité 1 - Alltag', mastered: false },
-                        { id: '7p_4', article: '', de: 'schwimmen', plural: '', fr: 'nager', unit: 'Unité 1 - Alltag', mastered: false },
-                        { id: '7p_5', article: '', de: 'lesen', plural: '', fr: 'lire', unit: 'Unité 1 - Alltag', mastered: false },
-                        { id: '7p_6', article: '', de: 'manchmal', plural: '', fr: 'parfois', unit: 'Unité 1 - Alltag', mastered: false },
-                        { id: '7p_7', article: '', de: 'immer', plural: '', fr: 'toujours', unit: 'Unité 1 - Alltag', mastered: false },
-                        { id: '7p_8', article: 'das', de: 'Zimmer', plural: 'die Zimmer', fr: 'la chambre', unit: 'Unité 2 - Zu Hause', mastered: false },
-                        { id: '7p_9', article: 'die', de: 'Küche', plural: 'die Küchen', fr: 'la cuisine', unit: 'Unité 2 - Zu Hause', mastered: false },
-                        { id: '7p_10', article: 'der', de: 'Garten', plural: 'die Gärten', fr: 'le jardin', unit: 'Unité 2 - Zu Hause', mastered: false },
-                        { id: '7p_11', article: 'das', de: 'Wochenende', plural: 'die Wochenenden', fr: 'le week-end', unit: 'Unité 2 - Zu Hause', mastered: false },
-                        { id: '7p_12', article: '', de: 'helfen', plural: '', fr: 'aider', unit: 'Unité 2 - Zu Hause', mastered: false }
-                    ]
-                }
+        // ==========================================
+        // 1. DEFAULT VOCABULARY DATA (Der Grüne Max 5P complet + 7P)
+        // ==========================================
+        const DEFAULT_LESSONS = {
+            "5p_consignes": {
+                title: "5P - 📌 Consignes & Matériel (p. 3, 8-9)",
+                words: [
+                    { id: "c1", de: "das Kursbuch", fr: "le livre de l'élève", article: "das" },
+                    { id: "c2", de: "das Arbeitsbuch", fr: "le cahier d'activités", article: "das" },
+                    { id: "c3", de: "der Wort-Schatz", fr: "le fascicule de vocabulaire", article: "der" },
+                    { id: "c4", de: "die Aufgabe", fr: "l'activité / l'exercice", article: "die" },
+                    { id: "c5", de: "Ich höre.", fr: "J'entends / J'écoute." },
+                    { id: "c6", de: "Wir sprechen.", fr: "Nous parlons." },
+                    { id: "c7", de: "Ich lese.", fr: "Je lis." },
+                    { id: "c8", de: "Ich schreibe.", fr: "J'écris." },
+                    { id: "c9", de: "Wir spielen.", fr: "Nous jouons." },
+                    { id: "c10", de: "Wir singen.", fr: "Nous chantons." },
+                    { id: "c11", de: "Denk mal nach.", fr: "Réfléchis." },
+                    { id: "c12", de: "Lies laut.", fr: "Lis à haute voix." },
+                    { id: "c13", de: "Ergänze.", fr: "Complète." },
+                    { id: "c14", de: "Kreuze an.", fr: "Coche." },
+                    { id: "c15", de: "Arbeitet zu zweit.", fr: "Travaillez à deux." },
+                    { id: "c16", de: "Buchstabiere.", fr: "Épèle." },
+                    { id: "c17", de: "Finde...", fr: "Trouve..." },
+                    { id: "c18", de: "Hör zu und sprich nach.", fr: "Écoute et répète." },
+                    { id: "c19", de: "Kontrolliere.", fr: "Contrôle." },
+                    { id: "c20", de: "Mal die Bilder an.", fr: "Colorie les images." },
+                    { id: "c21", de: "Markiere.", fr: "Marque / Surligne." },
+                    { id: "c22", de: "Nummeriere.", fr: "Numérote." },
+                    { id: "c23", de: "Ordne zu.", fr: "Associe." },
+                    { id: "c24", de: "Streiche durch.", fr: "Raye / Biffe." },
+                    { id: "c25", de: "Verbinde.", fr: "Relie." },
+                    { id: "c26", de: "Was ist das?", fr: "Qu'est-ce que c'est ?" },
+                    { id: "c27", de: "Was passt?", fr: "Qu'est-ce qui convient ?" }
+                ]
+            },
+            "5p_u1": {
+                title: "5P - Einheit 1 : Das ist Deutsch",
+                words: [
+                    { id: "u1_1", de: "Ich möchte Tee bitte.", fr: "J'aimerais du thé s'il te / vous plaît." },
+                    { id: "u1_2", de: "Hier bitte.", fr: "Voilà, je t'en / vous en prie." },
+                    { id: "u1_3", de: "Bitte.", fr: "S'il te / vous plaît." },
+                    { id: "u1_4", de: "Danke!", fr: "Merci !" },
+                    { id: "u1_5", de: "die Schokolade", fr: "le chocolat", article: "die" },
+                    { id: "u1_6", de: "der Käse", fr: "le fromage", article: "der" },
+                    { id: "u1_7", de: "die Konfitüre", fr: "la confiture", article: "die" },
+                    { id: "u1_8", de: "der Orangensaft", fr: "le jus d'orange", article: "der" }
+                ]
+            },
+            "5p_u2": {
+                title: "5P - Einheit 2 : Guten Tag, wie geht's?",
+                words: [
+                    { id: "u2_1", de: "Guten Morgen!", fr: "Bonjour ! (le matin)" },
+                    { id: "u2_2", de: "Guten Tag, Herr Keller!", fr: "Bonjour, Monsieur Keller !" },
+                    { id: "u2_3", de: "Guten Abend, Frau Meier!", fr: "Bonsoir, Madame Meier !" },
+                    { id: "u2_4", de: "Hallo!", fr: "Salut ! / Bonjour !" },
+                    { id: "u2_5", de: "Wie geht's?", fr: "Comment ça va ?" },
+                    { id: "u2_6", de: "Danke, gut.", fr: "Bien, merci." },
+                    { id: "u2_7", de: "Tschüs!", fr: "Salut ! / Au revoir !" },
+                    { id: "u2_8", de: "Auf Wiedersehen!", fr: "Au revoir !" }
+                ]
+            },
+            "5p_u3": {
+                title: "5P - Einheit 3 : Ich heisse...",
+                words: [
+                    { id: "u3_1", de: "Hallo!", fr: "Salut !" },
+                    { id: "u3_2", de: "Hoi! / Salü!", fr: "Salut ! (suisse)" },
+                    { id: "u3_3", de: "Tschüs!", fr: "Au revoir !" },
+                    { id: "u3_4", de: "Ich heisse...", fr: "Je m'appelle..." },
+                    { id: "u3_5", de: "Und du?", fr: "Et toi ?" },
+                    { id: "u3_6", de: "Wie heisst du?", fr: "Comment t'appelles-tu ?" }
+                ]
+            },
+            "5p_u4": {
+                title: "5P - Einheit 4 : Vornamen und Geburtstage",
+                words: [
+                    { id: "u4_1", de: "Alles Gute!", fr: "Tout de bon !" },
+                    { id: "u4_2", de: "Alles Gute zum Geburtstag!", fr: "Joyeux anniversaire !" },
+                    { id: "u4_3", de: "Herzlichen Glückwunsch!", fr: "Meilleurs vœux !" },
+                    { id: "u4_4", de: "Liebe Mia", fr: "Chère Mia" },
+                    { id: "u4_5", de: "Lieber Leo", fr: "Cher Leo" }
+                ]
+            },
+            "5p_u5_6": {
+                title: "5P - Einheit 5 & 6 : ABC & Sprachdetektiv",
+                words: [
+                    { id: "u5_1", de: "das Alphabet", fr: "l'alphabet", article: "das" },
+                    { id: "u5_2", de: "die Musik", fr: "la musique", article: "die" },
+                    { id: "u5_3", de: "der Clown", fr: "le clown", article: "der" },
+                    { id: "u5_4", de: "die Butter", fr: "le beurre", article: "die" },
+                    { id: "u5_5", de: "die Milch", fr: "le lait", article: "die" },
+                    { id: "u5_6", de: "der Hund", fr: "le chien", article: "der" },
+                    { id: "u5_7", de: "das Wasser", fr: "l'eau", article: "das" }
+                ]
+            },
+            "5p_u7": {
+                title: "5P - Einheit 7 : Ich bin neun (Les nombres)",
+                words: [
+                    { id: "u7_0", de: "null", fr: "zéro (0)" },
+                    { id: "u7_1", de: "eins", fr: "un (1)" },
+                    { id: "u7_2", de: "zwei", fr: "deux (2)" },
+                    { id: "u7_3", de: "drei", fr: "trois (3)" },
+                    { id: "u7_4", de: "vier", fr: "quatre (4)" },
+                    { id: "u7_5", de: "fünf", fr: "cinq (5)" },
+                    { id: "u7_6", de: "sechs", fr: "six (6)" },
+                    { id: "u7_7", de: "sieben", fr: "sept (7)" },
+                    { id: "u7_8", de: "acht", fr: "huit (8)" },
+                    { id: "u7_9", de: "neun", fr: "neuf (9)" },
+                    { id: "u7_10", de: "zehn", fr: "dix (10)" },
+                    { id: "u7_11", de: "elf", fr: "onze (11)" },
+                    { id: "u7_12", de: "zwölf", fr: "douze (12)" },
+                    { id: "u7_13", de: "Wie alt bist du?", fr: "Quel âge as-tu ?" },
+                    { id: "u7_14", de: "Ich bin...", fr: "J'ai... (âge)" },
+                    { id: "u7_15", de: "Wie alt ist Louis?", fr: "Quel âge a Louis ?" },
+                    { id: "u7_16", de: "Er ist neun Jahre alt.", fr: "Il a neuf ans." },
+                    { id: "u7_17", de: "Wie alt ist Sarah?", fr: "Quel âge a Sarah ?" },
+                    { id: "u7_18", de: "Sie ist acht Jahre alt.", fr: "Elle a huit ans." }
+                ]
+            },
+            "5p_u8": {
+                title: "5P - Einheit 8 : Deutsch, Englisch",
+                words: [
+                    { id: "u8_1", de: "Deutsch", fr: "l'allemand" },
+                    { id: "u8_2", de: "Französisch", fr: "le français" },
+                    { id: "u8_3", de: "Italienisch", fr: "l'italien" },
+                    { id: "u8_4", de: "Englisch", fr: "l'anglais" },
+                    { id: "u8_5", de: "Spanisch", fr: "l'espagnol" },
+                    { id: "u8_6", de: "Welche Sprachen sprichst du?", fr: "Quelles langues parles-tu ?" },
+                    { id: "u8_7", de: "Ich spreche...", fr: "Je parle..." },
+                    { id: "u8_8", de: "Sprichst du...?", fr: "Parles-tu... ?" },
+                    { id: "u8_9", de: "ja", fr: "oui" },
+                    { id: "u8_10", de: "nein", fr: "non" }
+                ]
+            },
+            "5p_u9": {
+                title: "5P - Einheit 9 : Aus der Schweiz",
+                words: [
+                    { id: "u9_1", de: "Woher kommst du?", fr: "D'où viens-tu ?" },
+                    { id: "u9_2", de: "Ich komme aus der Schweiz.", fr: "Je viens de Suisse." },
+                    { id: "u9_3", de: "Aus Portugal.", fr: "Du Portugal." },
+                    { id: "u9_4", de: "Wo wohnst du?", fr: "Où habites-tu ?" },
+                    { id: "u9_5", de: "Ich wohne in Lausanne.", fr: "J'habite à Lausanne." },
+                    { id: "u9_6", de: "In Basel.", fr: "À Bâle." }
+                ]
+            },
+            "5p_u10": {
+                title: "5P - Einheit 10 : Meine Familie",
+                words: [
+                    { id: "u10_1", de: "meine Mutter", fr: "ma mère" },
+                    { id: "u10_2", de: "meine Mama", fr: "ma maman" },
+                    { id: "u10_3", de: "mein Vater", fr: "mon père" },
+                    { id: "u10_4", de: "mein Papa", fr: "mon papa" },
+                    { id: "u10_5", de: "meine Schwester", fr: "ma sœur" },
+                    { id: "u10_6", de: "mein Bruder", fr: "mon frère" },
+                    { id: "u10_7", de: "meine Oma", fr: "ma grand-maman / mamie" },
+                    { id: "u10_8", de: "mein Opa", fr: "mon grand-papa / papi" },
+                    { id: "u10_9", de: "meine Tante", fr: "ma tante" },
+                    { id: "u10_10", de: "mein Onkel", fr: "mon oncle" },
+                    { id: "u10_11", de: "Wie heisst dein Vater?", fr: "Comment s'appelle ton père ?" },
+                    { id: "u10_12", de: "Mein Vater heisst Benno.", fr: "Mon père s'appelle Benno." },
+                    { id: "u10_13", de: "Wie heisst deine Mutter?", fr: "Comment s'appelle ta mère ?" },
+                    { id: "u10_14", de: "Meine Mutter heisst Laura.", fr: "Ma mère s'appelle Laura." }
+                ]
+            },
+            "5p_u11": {
+                title: "5P - Einheit 11 : Ich habe einen Bruder",
+                words: [
+                    { id: "u11_1", de: "Das ist mein Bruder.", fr: "C'est mon frère." },
+                    { id: "u11_2", de: "Das ist meine Schwester.", fr: "C'est ma sœur." },
+                    { id: "u11_3", de: "Hast du einen Bruder?", fr: "As-tu un frère ?" },
+                    { id: "u11_4", de: "Hast du eine Schwester?", fr: "As-tu une sœur ?" },
+                    { id: "u11_5", de: "Ich habe einen Bruder.", fr: "J'ai un frère." },
+                    { id: "u11_6", de: "Ich habe keinen Bruder.", fr: "Je n'ai pas de frère." },
+                    { id: "u11_7", de: "Ich habe eine Schwester.", fr: "J'ai une sœur." },
+                    { id: "u11_8", de: "Ich habe keine Schwester.", fr: "Je n'ai pas de sœur." },
+                    { id: "u11_9", de: "Ich habe keine Geschwister.", fr: "Je n'ai pas de frères et sœurs." },
+                    { id: "u11_10", de: "Ich habe eine Katze.", fr: "J'ai un chat." },
+                    { id: "u11_11", de: "Ich habe keine Katze.", fr: "Je n'ai pas de chat." },
+                    { id: "u11_12", de: "Ich habe einen Hund.", fr: "J'ai un chien." },
+                    { id: "u11_13", de: "Ich habe keinen Hund.", fr: "Je n'ai pas de chien." }
+                ]
+            },
+            "5p_u12": {
+                title: "5P - Einheit 12 : Familie, Herkunft",
+                words: [
+                    { id: "u12_1", de: "Meine Mutter heisst Laura.", fr: "Ma mère s'appelle Laura." },
+                    { id: "u12_2", de: "Sie kommt aus Frankreich.", fr: "Elle vient de France." },
+                    { id: "u12_3", de: "Mein Vater heisst Leo.", fr: "Mon père s'appelle Leo." },
+                    { id: "u12_4", de: "Er kommt aus der Schweiz.", fr: "Il vient de Suisse." },
+                    { id: "u12_5", de: "Sie ist 43 Jahre alt.", fr: "Elle a 43 ans." },
+                    { id: "u12_6", de: "Er ist 43 Jahre alt.", fr: "Il a 43 ans." },
+                    { id: "u12_7", de: "Sie spricht Französisch.", fr: "Elle parle le français." }
+                ]
+            },
+            "7p_u1": {
+                title: "7P - Unité 1 : Freizeit & Hobbys (Exemple)",
+                words: [
+                    { id: "7u1_1", de: "der Sport", fr: "le sport", article: "der" },
+                    { id: "7u1_2", de: "das Eishockey", fr: "le hockey sur glace", article: "das" },
+                    { id: "7u1_3", de: "die Musik", fr: "la musique", article: "die" },
+                    { id: "7u1_4", de: "das Fahrrad", fr: "le vélo", article: "das" },
+                    { id: "7u1_5", de: "schwimmen", fr: "nager" },
+                    { id: "7u1_6", de: "lesen", fr: "lire" },
+                    { id: "7u1_7", de: "spielen", fr: "jouer" },
+                    { id: "7u1_8", de: "am Wochenende", fr: "le week-end" }
+                ]
             }
         };
 
-        /* ==========================================================================
-           2. GESTION DE L'ÉTAT & STOCKAGE LOCAL (LOCALSTORAGE)
-           ========================================================================== */
-        const STORAGE_KEY = 'der_gruene_max_vocab_v1';
-        let appState = loadAppState();
-        let selectedUnit = 'ALL';
+        // ==========================================
+        // 2. STATE & STORAGE
+        // ==========================================
+        const STORAGE_KEY = "gruene_max_vocab_v3";
+        let appState = {
+            lessons: JSON.parse(JSON.stringify(DEFAULT_LESSONS)),
+            currentLessonId: "5p_u2",
+            stars: 0,
+            streak: 0,
+            masteredIds: {}
+        };
 
-        function loadAppState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    return JSON.parse(raw);
+        function loadState() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    appState = { ...appState, ...parsed };
+                    if (!appState.lessons[appState.currentLessonId]) {
+                        appState.currentLessonId = Object.keys(appState.lessons)[0];
+                    }
+                } catch (e) {
+                    console.error("Erreur lecture sauvegarde", e);
                 }
-            } catch (e) {
-                console.error('Erreur lecture localStorage:', e);
-            }
-            return JSON.parse(JSON.stringify(DEFAULT_DATA));
-        }
-
-        function saveAppState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-            } catch (e) {
-                console.error('Erreur sauvegarde localStorage:', e);
             }
         }
 
-        function getCurrentProfile() {
-            return appState.profiles[appState.activeProfile];
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            updateTopStats();
         }
 
-        function getFilteredWords() {
-            const words = getCurrentProfile().words;
-            if (selectedUnit === 'ALL') return words;
-            return words.filter(w => w.unit === selectedUnit);
-        }
-
-        /* ==========================================================================
-           3. SYNTHÈSE VOCALE ALLEMANDE (WEB SPEECH API) & EFFETS SONORES
-           ========================================================================== */
-        function speakGerman(text, rate = 1.0) {
-            if (!('speechSynthesis' in window)) {
-                showToast('Audio non supporté sur ce navigateur.');
-                return;
-            }
-            window.speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = 'de-DE';
-            utterance.rate = rate;
-            utterance.pitch = 1.05;
-
-            // Sélection d'une voix allemande naturelle si disponible
+        // ==========================================
+        // 3. GERMAN SPEECH SYNTHESIS (TTS)
+        // ==========================================
+        let germanVoice = null;
+        function initVoices() {
             const voices = window.speechSynthesis.getVoices();
-            const deVoice = voices.find(v => v.lang.startsWith('de'));
-            if (deVoice) utterance.voice = deVoice;
+            germanVoice = voices.find(v => v.lang === 'de-DE' && (v.name.includes('Google') || v.name.includes('Anna') || v.name.includes('Natural')))
+                       || voices.find(v => v.lang.startsWith('de'));
+        }
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = initVoices;
+            initVoices();
+        }
 
+        function speakGerman(text, slow = false) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const cleanText = text.replace(/\(.*?\)/g, '').replace(/\.\.\./g, '').trim();
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.lang = 'de-DE';
+            if (germanVoice) utterance.voice = germanVoice;
+            utterance.rate = slow ? 0.65 : 0.92;
             window.speechSynthesis.speak(utterance);
         }
 
-        // Petit son de réussite généré via Web Audio API (fonctionne hors-ligne)
-        function playSuccessSound() {
-            try {
-                const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(523.25, ctx.currentTime); // Do5
-                osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1); // Mi5
-                osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.2); // Sol5
-                gain.gain.setValueAtTime(0.15, ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start();
-                osc.stop(ctx.currentTime + 0.45);
-            } catch (e) {}
-        }
+        // ==========================================
+        // 4. UI & NAVIGATION
+        // ==========================================
+        function populateLessonDropdowns() {
+            const mainSelect = document.getElementById('lesson-select');
+            const modalSelect = document.getElementById('add-lesson-target');
+            mainSelect.innerHTML = '';
+            modalSelect.innerHTML = '';
 
-        /* ==========================================================================
-           4. NAVIGATION, PROFILS & AFFICHAGE DES COULEURS DER / DIE / DAS
-           ========================================================================== */
-        function formatGermanHTML(wordObj, large = false) {
-            const sizeClass = large ? 'text-3xl sm:text-5xl' : 'text-base';
-            if (!wordObj.article) {
-                return `<span class="text-slate-800 ${sizeClass}">${escapeHTML(wordObj.de)}</span>`;
-            }
-            let colorClass = 'text-slate-800';
-            if (wordObj.article === 'der') colorClass = 'text-blue-600';
-            if (wordObj.article === 'die') colorClass = 'text-red-600';
-            if (wordObj.article === 'das') colorClass = 'text-green-600';
+            Object.entries(appState.lessons).forEach(([id, lesson]) => {
+                const opt1 = document.createElement('option');
+                opt1.value = id;
+                opt1.textContent = `${lesson.title} (${lesson.words.length})`;
+                if (id === appState.currentLessonId) opt1.selected = true;
+                mainSelect.appendChild(opt1);
 
-            return `<span class="${colorClass} ${sizeClass}"><span class="font-extrabold underline decoration-2 underline-offset-4">${wordObj.article}</span> ${escapeHTML(wordObj.de)}</span>`;
-        }
-
-        function getFullGermanText(wordObj) {
-            return wordObj.article ? `${wordObj.article} ${wordObj.de}` : wordObj.de;
-        }
-
-        function selectProfile(profileKey) {
-            appState.activeProfile = profileKey;
-            selectedUnit = 'ALL';
-            saveAppState();
-            updateHeaderAndUnits();
-            switchView('home');
-            showToast(`Profil actif : ${getCurrentProfile().name}`);
-        }
-
-        function updateHeaderAndUnits() {
-            const p1 = appState.profiles.p1;
-            const p2 = appState.profiles.p2;
-            const current = getCurrentProfile();
-
-            document.getElementById('label-profile-p1').textContent = p1.name;
-            document.getElementById('label-profile-p2').textContent = p2.name;
-
-            const btnP1 = document.getElementById('btn-profile-p1');
-            const btnP2 = document.getElementById('btn-profile-p2');
-
-            if (appState.activeProfile === 'p1') {
-                btnP1.className = 'px-3.5 py-2 rounded-xl font-fun font-bold text-sm sm:text-base transition-all flex items-center gap-2 bg-white text-green-800 shadow-md';
-                btnP2.className = 'px-3.5 py-2 rounded-xl font-fun font-semibold text-sm sm:text-base transition-all flex items-center gap-2 text-green-100 hover:bg-white/10';
-            } else {
-                btnP2.className = 'px-3.5 py-2 rounded-xl font-fun font-bold text-sm sm:text-base transition-all flex items-center gap-2 bg-white text-green-800 shadow-md';
-                btnP1.className = 'px-3.5 py-2 rounded-xl font-fun font-semibold text-sm sm:text-base transition-all flex items-center gap-2 text-green-100 hover:bg-white/10';
-            }
-
-            document.getElementById('header-stars').textContent = current.stars;
-            document.getElementById('header-streak').textContent = current.streak;
-
-            // Mise à jour du sélecteur d'unités
-            const units = [...new Set(current.words.map(w => w.unit))];
-            const selector = document.getElementById('unit-selector');
-            selector.innerHTML = `<option value="ALL">Toutes les leçons (${current.words.length} mots)</option>`;
-            units.forEach(u => {
-                const count = current.words.filter(w => w.unit === u).length;
-                const opt = document.createElement('option');
-                opt.value = u;
-                opt.textContent = `${u} (${count})`;
-                if (u === selectedUnit) opt.selected = true;
-                selector.appendChild(opt);
+                const opt2 = document.createElement('option');
+                opt2.value = id;
+                opt2.textContent = lesson.title;
+                if (id === appState.currentLessonId) opt2.selected = true;
+                modalSelect.appendChild(opt2);
             });
-
-            const filtered = getFilteredWords();
-            const masteredCount = filtered.filter(w => w.mastered).length;
-            document.getElementById('words-count-badge').textContent = `${filtered.length} mots`;
-            document.getElementById('mastered-count-badge').textContent = `${masteredCount} maîtrisés ✅`;
-
-            renderHomeWordList();
+            updateTopStats();
         }
 
-        function changeSelectedUnit() {
-            selectedUnit = document.getElementById('unit-selector').value;
-            updateHeaderAndUnits();
-            // Si on est déjà dans un mode de jeu, on le relance avec la nouvelle leçon
-            if (!document.getElementById('view-flashcards').classList.contains('hidden')) initFlashcards();
-            if (!document.getElementById('view-quiz').classList.contains('hidden')) initQuiz();
-            if (!document.getElementById('view-matching').classList.contains('hidden')) initMatchingGame();
-            if (!document.getElementById('view-writing').classList.contains('hidden')) initWritingMode();
+        function changeLesson(lessonId) {
+            appState.currentLessonId = lessonId;
+            saveState();
+            const activeView = ['flashcards', 'quiz', 'write', 'match'].find(v => !document.getElementById(`view-${v}`).classList.contains('hidden'));
+            if (activeView) startMode(activeView);
         }
 
-        function renderHomeWordList() {
-            const container = document.getElementById('home-word-list');
-            const words = getFilteredWords();
-            if (words.length === 0) {
-                container.innerHTML = `<p class="text-slate-500 col-span-full text-center py-6">Aucun mot dans cette leçon. Clique sur "+ Ajouter / Modifier des mots" pour en ajouter !</p>`;
-                return;
-            }
-            container.innerHTML = words.map(w => `
-                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
-                    <div class="min-w-0">
-                        <div class="font-bold truncate">${formatGermanHTML(w, false)}</div>
-                        <div class="text-xs text-slate-500 truncate">${escapeHTML(w.fr)}</div>
-                    </div>
-                    <button onclick="speakGerman('${escapeQuotes(getFullGermanText(w))}', 1.0)" class="w-9 h-9 rounded-xl bg-white hover:bg-emerald-100 text-emerald-700 border border-slate-200 flex items-center justify-center shrink-0 shadow-xs active:scale-90" title="Écouter">
-                        🔊
-                    </button>
-                </div>
-            `).join('');
+        function updateTopStats() {
+            document.getElementById('stars-display').textContent = appState.stars;
+            document.getElementById('streak-display').textContent = appState.streak;
+            const currentWords = getCurrentWords();
+            document.getElementById('lesson-count').textContent = currentWords.length;
+            const mastered = currentWords.filter(w => appState.masteredIds[w.id]).length;
+            document.getElementById('mastered-count').textContent = mastered;
         }
 
-        function switchView(viewName) {
-            const views = ['home', 'flashcards', 'quiz', 'matching', 'writing', 'parent'];
-            views.forEach(v => {
+        function getCurrentWords() {
+            return appState.lessons[appState.currentLessonId]?.words || [];
+        }
+
+        function goHome() {
+            ['home', 'flashcards', 'quiz', 'write', 'match'].forEach(v => {
                 document.getElementById(`view-${v}`).classList.add('hidden');
             });
-            document.getElementById(`view-${viewName}`).classList.remove('hidden');
-
-            // Masquer la barre de filtre sur l'espace parents
-            const filterBar = document.getElementById('unit-filter-bar');
-            if (viewName === 'parent') {
-                filterBar.classList.add('hidden');
-                renderParentView();
-            } else {
-                filterBar.classList.remove('hidden');
-                updateHeaderAndUnits();
-            }
+            document.getElementById('view-home').classList.remove('hidden');
+            updateTopStats();
         }
 
         function startMode(mode) {
-            const words = getFilteredWords();
-            if (words.length < 2) {
-                showToast('Ajoute au moins 2 mots dans cette leçon pour jouer !');
+            const words = getCurrentWords();
+            if (words.length === 0) {
+                alert("Cette leçon est vide ! Ajoute d'abord quelques mots.");
                 return;
             }
-            switchView(mode);
+            ['home', 'flashcards', 'quiz', 'write', 'match'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+            });
+            document.getElementById(`view-${mode}`).classList.remove('hidden');
+
             if (mode === 'flashcards') initFlashcards();
             if (mode === 'quiz') initQuiz();
-            if (mode === 'matching') initMatchingGame();
-            if (mode === 'writing') initWritingMode();
+            if (mode === 'write') initWrite();
+            if (mode === 'match') initMatchGame();
         }
 
-        function addStars(amount, incrementStreak = true) {
-            const p = getCurrentProfile();
-            p.stars += amount;
-            if (incrementStreak) p.streak += 1;
-            saveAppState();
-            document.getElementById('header-stars').textContent = p.stars;
-            document.getElementById('header-streak').textContent = p.streak;
+        function addPoints(pts) {
+            appState.stars += pts;
+            appState.streak += 1;
+            saveState();
         }
 
         function resetStreak() {
-            const p = getCurrentProfile();
-            p.streak = 0;
-            saveAppState();
-            document.getElementById('header-streak').textContent = 0;
+            appState.streak = 0;
+            saveState();
         }
 
-        /* ==========================================================================
-           5. MODE 1 : CARTES MÉMOIRE (FLASHCARDS)
-           ========================================================================== */
+        // ==========================================
+        // 5. MODE 1: FLASHCARDS
+        // ==========================================
         let fcDeck = [];
         let fcIndex = 0;
-        let fcFlipped = false;
-        let fcFrToDe = true;
+        let fcKnownCount = 0;
+        let isFlipped = false;
 
         function initFlashcards() {
-            fcDeck = shuffleArray([...getFilteredWords()]);
+            fcDeck = [...getCurrentWords()].sort(() => Math.random() - 0.5);
             fcIndex = 0;
-            fcFlipped = false;
+            fcKnownCount = 0;
+            document.getElementById('fc-active-area').classList.remove('hidden');
+            document.getElementById('fc-complete-area').classList.add('hidden');
             renderFlashcard();
         }
 
-        function toggleFlashcardDirection() {
-            fcFrToDe = !fcFrToDe;
-            document.getElementById('fc-direction-btn').textContent = fcFrToDe ? 'Français ➔ Allemand' : 'Allemand ➔ Français';
-            fcFlipped = false;
-            renderFlashcard();
+        function restartFlashcards() {
+            initFlashcards();
         }
 
         function renderFlashcard() {
-            if (fcDeck.length === 0) return;
-            const word = fcDeck[fcIndex];
-            const inner = document.getElementById('flashcard-inner');
-            inner.classList.remove('rotate-y-180');
-            fcFlipped = false;
-
-            document.getElementById('fc-progress').textContent = `${fcIndex + 1} / ${fcDeck.length}`;
-            document.getElementById('fc-front-unit').textContent = word.unit;
-            document.getElementById('fc-back-unit').textContent = word.unit;
-
-            if (fcFrToDe) {
-                document.getElementById('fc-front-lang').textContent = 'FRANÇAIS';
-                document.getElementById('fc-front-word').innerHTML = escapeHTML(word.fr);
-
-                document.getElementById('fc-back-lang').textContent = 'ALLEMAND';
-                document.getElementById('fc-back-word-container').innerHTML = formatGermanHTML(word, true);
-                document.getElementById('fc-back-plural').textContent = word.plural ? `Pluriel : ${word.plural}` : '';
-            } else {
-                document.getElementById('fc-front-lang').textContent = 'ALLEMAND';
-                document.getElementById('fc-front-word').innerHTML = formatGermanHTML(word, true);
-
-                document.getElementById('fc-back-lang').textContent = 'FRANÇAIS';
-                document.getElementById('fc-back-word-container').innerHTML = `<span class="text-slate-800">${escapeHTML(word.fr)}</span>`;
-                document.getElementById('fc-back-plural').textContent = word.plural ? `Pluriel : ${word.plural}` : '';
+            if (fcIndex >= fcDeck.length) {
+                document.getElementById('fc-active-area').classList.add('hidden');
+                document.getElementById('fc-complete-area').classList.remove('hidden');
+                document.getElementById('fc-counter').textContent = `${fcDeck.length} / ${fcDeck.length}`;
+                document.getElementById('fc-complete-stats').textContent = 
+                    `Tu as su ${fcKnownCount} mot(s) sur ${fcDeck.length} dans cette série !`;
+                return;
             }
-        }
 
-        function flipFlashcard() {
-            const inner = document.getElementById('flashcard-inner');
-            fcFlipped = !fcFlipped;
-            if (fcFlipped) {
-                inner.classList.add('rotate-y-180');
-                speakCurrentFlashcard(1.0);
-            } else {
-                inner.classList.remove('rotate-y-180');
-            }
-        }
-
-        function speakCurrentFlashcard(rate) {
             const word = fcDeck[fcIndex];
-            if (word) speakGerman(getFullGermanText(word), rate);
+            isFlipped = false;
+            document.getElementById('flashcard-inner').classList.remove('rotate-y-180');
+            document.getElementById('fc-counter').textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+            document.getElementById('fc-german').textContent = word.de;
+            document.getElementById('fc-french').textContent = word.fr;
+
+            const badge = document.getElementById('fc-article-badge');
+            if (word.article) {
+                badge.classList.remove('hidden', 'bg-blue-100', 'text-blue-700', 'bg-rose-100', 'text-rose-700', 'bg-emerald-100', 'text-emerald-700');
+                if (word.article === 'der') badge.classList.add('bg-blue-100', 'text-blue-700');
+                if (word.article === 'die') badge.classList.add('bg-rose-100', 'text-rose-700');
+                if (word.article === 'das') badge.classList.add('bg-emerald-100', 'text-emerald-700');
+                badge.textContent = `Article : ${word.article}`;
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            setTimeout(() => speakGerman(word.de), 250);
         }
 
-        function markFlashcard(known) {
+        function flipCard() {
+            isFlipped = !isFlipped;
+            const inner = document.getElementById('flashcard-inner');
+            if (isFlipped) inner.classList.add('rotate-y-180');
+            else inner.classList.remove('rotate-y-180');
+        }
+
+        function speakCurrentFlashcard() {
+            if (fcDeck[fcIndex]) speakGerman(fcDeck[fcIndex].de);
+        }
+
+        function nextFlashcard(known) {
             const word = fcDeck[fcIndex];
             if (known) {
-                word.mastered = true;
-                addStars(5, true);
-                playSuccessSound();
-                showToast('Bravo ! +5 ⭐');
+                fcKnownCount++;
+                appState.masteredIds[word.id] = true;
+                addPoints(5);
             } else {
-                word.mastered = false;
-                // Remettre la carte plus loin dans le paquet
-                fcDeck.push(word);
+                delete appState.masteredIds[word.id];
+                resetStreak();
             }
-            saveAppState();
-            fcIndex = (fcIndex + 1) % fcDeck.length;
+            saveState();
+            fcIndex++;
             renderFlashcard();
         }
 
-        /* ==========================================================================
-           6. MODE 2 : DÉFI QUIZ (QCM)
-           ========================================================================== */
-        let quizCurrentWord = null;
-        let quizSessionScore = 0;
+        // ==========================================
+        // 6. MODE 2: QUIZ (2 directions, audio after answer, end screen)
+        // ==========================================
+        let quizDeck = [];
+        let quizIndex = 0;
+        let quizScore = 0;
+        let quizDirection = 'de-to-fr';
+        let currentQuizWord = null;
         let quizAnswered = false;
 
+        function toggleQuizDirection() {
+            quizDirection = quizDirection === 'de-to-fr' ? 'fr-to-de' : 'de-to-fr';
+            document.getElementById('quiz-dir-label').textContent = 
+                quizDirection === 'de-to-fr' ? '🇩🇪 Allemand → 🇫🇷 Français' : '🇫🇷 Français → 🇩🇪 Allemand';
+            initQuiz();
+        }
+
         function initQuiz() {
-            quizSessionScore = 0;
-            document.getElementById('quiz-score-badge').textContent = 'Score : 0';
+            quizDeck = [...getCurrentWords()].sort(() => Math.random() - 0.5);
+            quizIndex = 0;
+            quizScore = 0;
+            document.getElementById('quiz-active-area').classList.remove('hidden');
+            document.getElementById('quiz-complete-area').classList.add('hidden');
             nextQuizQuestion();
         }
 
+        function restartQuiz() {
+            initQuiz();
+        }
+
         function nextQuizQuestion() {
-            const words = getFilteredWords();
+            if (quizIndex >= quizDeck.length) {
+                document.getElementById('quiz-active-area').classList.add('hidden');
+                document.getElementById('quiz-complete-area').classList.remove('hidden');
+                document.getElementById('quiz-progress-badge').textContent = `${quizDeck.length} / ${quizDeck.length}`;
+                document.getElementById('quiz-complete-stats').textContent = 
+                    `Tu as réussi ${quizScore} bonne(s) réponse(s) sur ${quizDeck.length} !`;
+                return;
+            }
+
             quizAnswered = false;
             document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-audio-wrapper').classList.add('hidden');
+            document.getElementById('quiz-progress-badge').textContent = `${quizIndex + 1} / ${quizDeck.length}`;
 
-            quizCurrentWord = words[Math.floor(Math.random() * words.length)];
-            document.getElementById('quiz-question').textContent = quizCurrentWord.fr;
+            const allLessonWords = getCurrentWords();
+            currentQuizWord = quizDeck[quizIndex];
 
-            // Générer 3 leurres + la bonne réponse
-            let distractors = words.filter(w => w.id !== quizCurrentWord.id);
-            // Si la leçon a moins de 4 mots, piocher dans tout le profil
-            if (distractors.length < 3) {
-                const allOther = getCurrentProfile().words.filter(w => w.id !== quizCurrentWord.id);
-                distractors = [...new Set([...distractors, ...allOther])];
+            const isDeToFr = quizDirection === 'de-to-fr';
+            document.getElementById('quiz-prompt-lang').textContent = isDeToFr ? "Traduis en français :" : "Traduis en allemand :";
+            document.getElementById('quiz-question').textContent = isDeToFr ? currentQuizWord.de : currentQuizWord.fr;
+
+            let pool = allLessonWords.filter(w => w.id !== currentQuizWord.id);
+            if (pool.length < 3) {
+                Object.values(appState.lessons).forEach(l => {
+                    l.words.forEach(w => {
+                        if (w.id !== currentQuizWord.id && !pool.some(p => p.id === w.id)) pool.push(w);
+                    });
+                });
             }
-            distractors = shuffleArray(distractors).slice(0, 3);
-            const choices = shuffleArray([quizCurrentWord, ...distractors]);
+            const distractors = pool.sort(() => Math.random() - 0.5).slice(0, 3);
+            const choices = [currentQuizWord, ...distractors].sort(() => Math.random() - 0.5);
 
             const optionsDiv = document.getElementById('quiz-options');
             optionsDiv.innerHTML = '';
 
             choices.forEach(choice => {
                 const btn = document.createElement('button');
-                btn.className = 'p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-sky-50 hover:border-sky-300 font-bold text-lg sm:text-xl transition-all active:scale-95';
-                btn.innerHTML = formatGermanHTML(choice, false);
-                btn.onclick = () => handleQuizChoice(btn, choice);
+                btn.className = "btn-3d w-full bg-slate-50 hover:bg-sky-50 border-2 border-slate-200 text-slate-800 font-bold py-3.5 px-4 rounded-2xl text-left transition flex items-center justify-between cursor-pointer";
+                btn.innerHTML = `<span>${isDeToFr ? choice.fr : choice.de}</span>`;
+                btn.onclick = () => selectQuizOption(btn, choice);
                 optionsDiv.appendChild(btn);
             });
         }
 
-        function speakQuizWord() {
-            if (quizCurrentWord) speakGerman(getFullGermanText(quizCurrentWord), 1.0);
-        }
-
-        function handleQuizChoice(btnElement, chosenWord) {
+        function selectQuizOption(btnElement, selectedWord) {
             if (quizAnswered) return;
             quizAnswered = true;
 
-            const isCorrect = chosenWord.id === quizCurrentWord.id;
+            const isDeToFr = quizDirection === 'de-to-fr';
+            const isCorrect = selectedWord.id === currentQuizWord.id;
             const feedbackDiv = document.getElementById('quiz-feedback');
             const feedbackText = document.getElementById('quiz-feedback-text');
+            
+            document.getElementById('quiz-audio-wrapper').classList.remove('hidden');
+            feedbackDiv.classList.remove('hidden');
 
-            speakGerman(getFullGermanText(quizCurrentWord), 1.0);
+            const allButtons = document.getElementById('quiz-options').querySelectorAll('button');
+            allButtons.forEach(b => {
+                b.disabled = true;
+                const expectedText = isDeToFr ? currentQuizWord.fr : currentQuizWord.de;
+                if (b.textContent.trim() === expectedText.trim()) {
+                    b.classList.remove('bg-slate-50', 'border-slate-200');
+                    b.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+                }
+            });
 
             if (isCorrect) {
-                btnElement.className = 'p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-100 text-emerald-900 font-bold text-lg sm:text-xl animate-pop';
-                quizSessionScore += 1;
-                document.getElementById('quiz-score-badge').textContent = `Score : ${quizSessionScore}`;
-                addStars(10, true);
-                playSuccessSound();
-                feedbackText.textContent = '🎉 Super ! Bonne réponse (+10 ⭐)';
-                feedbackText.className = 'font-fun font-bold text-xl mb-3 text-emerald-600';
+                quizScore++;
+                feedbackText.textContent = "🎉 Super ! C'est la bonne réponse (+10 ⭐)";
+                feedbackText.className = "font-extrabold text-base mb-3 text-emerald-600";
+                appState.masteredIds[currentQuizWord.id] = true;
+                addPoints(10);
+                speakGerman(currentQuizWord.de);
             } else {
-                btnElement.className = 'p-4 rounded-2xl border-2 border-rose-500 bg-rose-100 text-rose-900 font-bold text-lg sm:text-xl animate-shake';
+                btnElement.classList.remove('bg-slate-50', 'border-slate-200');
+                btnElement.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900', 'animate-shake');
+                const rightAnswer = isDeToFr ? currentQuizWord.fr : currentQuizWord.de;
+                feedbackText.textContent = `Oups ! La bonne réponse était : "${rightAnswer}"`;
+                feedbackText.className = "font-extrabold text-base mb-3 text-rose-600";
                 resetStreak();
-                feedbackText.innerHTML = `Oups ! La bonne réponse était : ${formatGermanHTML(quizCurrentWord, false)}`;
-                feedbackText.className = 'font-fun font-bold text-xl mb-3 text-rose-600';
             }
 
-            feedbackDiv.classList.remove('hidden');
+            quizIndex++;
         }
 
-        /* ==========================================================================
-           7. MODE 3 : JEU DES PAIRES (ASSOCIATION)
-           ========================================================================== */
-        let matchSelectedCard = null;
-        let matchPairsFound = 0;
-        let matchTotalPairs = 0;
-
-        function initMatchingGame() {
-            const words = shuffleArray([...getFilteredWords()]).slice(0, 6);
-            matchTotalPairs = words.length;
-            matchPairsFound = 0;
-            matchSelectedCard = null;
-            document.getElementById('matching-pairs-left').textContent = `Paires : 0/${matchTotalPairs}`;
-
-            let cards = [];
-            words.forEach(w => {
-                cards.push({ pairId: w.id, lang: 'fr', text: escapeHTML(w.fr), rawDe: getFullGermanText(w) });
-                cards.push({ pairId: w.id, lang: 'de', text: formatGermanHTML(w, false), rawDe: getFullGermanText(w) });
-            });
-            cards = shuffleArray(cards);
-
-            const grid = document.getElementById('matching-grid');
-            grid.innerHTML = '';
-
-            cards.forEach(card => {
-                const btn = document.createElement('button');
-                btn.className = 'h-24 sm:h-28 p-3 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-amber-50 font-bold text-base sm:text-lg flex items-center justify-center text-center shadow-xs transition-all active:scale-95';
-                btn.innerHTML = card.text;
-                btn.dataset.pairId = card.pairId;
-                btn.dataset.lang = card.lang;
-                btn.dataset.rawDe = card.rawDe;
-                btn.onclick = () => handleMatchCardClick(btn);
-                grid.appendChild(btn);
-            });
+        function speakCurrentQuiz() {
+            if (currentQuizWord) speakGerman(currentQuizWord.de);
         }
 
-        function handleMatchCardClick(btn) {
-            if (btn.disabled) return;
+        // ==========================================
+        // 7. MODE 3: WRITING / SPELLING (No auto-audio before answer + space/article fix)
+        // ==========================================
+        let writeDeck = [];
+        let writeIndex = 0;
+        let writeScore = 0;
+        let currentWriteWord = null;
+        let writeHintLevel = 0;
 
-            if (btn.dataset.lang === 'de') {
-                speakGerman(btn.dataset.rawDe, 1.0);
-            }
+        function initWrite() {
+            writeDeck = [...getCurrentWords()].sort(() => Math.random() - 0.5);
+            writeIndex = 0;
+            writeScore = 0;
+            document.getElementById('write-active-area').classList.remove('hidden');
+            document.getElementById('write-complete-area').classList.add('hidden');
+            nextWriteWord();
+        }
 
-            if (!matchSelectedCard) {
-                matchSelectedCard = btn;
-                btn.classList.add('border-amber-500', 'bg-amber-100', 'scale-105');
+        function restartWrite() {
+            initWrite();
+        }
+
+        function nextWriteWord() {
+            if (writeIndex >= writeDeck.length) {
+                document.getElementById('write-active-area').classList.add('hidden');
+                document.getElementById('write-complete-area').classList.remove('hidden');
+                document.getElementById('write-progress-badge').textContent = `${writeDeck.length} / ${writeDeck.length}`;
+                document.getElementById('write-complete-stats').textContent = 
+                    `Tu as écrit correctement ${writeScore} mot(s) sur ${writeDeck.length} !`;
                 return;
             }
 
-            if (matchSelectedCard === btn) {
-                btn.classList.remove('border-amber-500', 'bg-amber-100', 'scale-105');
-                matchSelectedCard = null;
-                return;
-            }
+            writeHintLevel = 0;
+            currentWriteWord = writeDeck[writeIndex];
 
-            const first = matchSelectedCard;
-            const second = btn;
-            matchSelectedCard = null;
+            document.getElementById('write-progress-badge').textContent = `${writeIndex + 1} / ${writeDeck.length}`;
+            document.getElementById('write-prompt').textContent = currentWriteWord.fr;
+            const input = document.getElementById('write-input');
+            input.value = '';
+            input.disabled = false;
+            input.className = "w-full text-center text-xl sm:text-2xl font-bold border-3 border-purple-200 focus:border-purple-500 rounded-2xl px-4 py-3.5 focus:outline-none bg-purple-50/30";
+            input.focus();
 
-            if (first.dataset.pairId === second.dataset.pairId && first.dataset.lang !== second.dataset.lang) {
-                // Paire trouvée !
-                first.disabled = true;
-                second.disabled = true;
-                first.className = 'h-24 sm:h-28 p-3 rounded-2xl border-2 border-emerald-400 bg-emerald-100 text-emerald-900 font-bold text-base sm:text-lg flex items-center justify-center text-center opacity-60 scale-95 transition-all';
-                second.className = 'h-24 sm:h-28 p-3 rounded-2xl border-2 border-emerald-400 bg-emerald-100 text-emerald-900 font-bold text-base sm:text-lg flex items-center justify-center text-center opacity-60 scale-95 transition-all';
+            document.getElementById('write-feedback').classList.add('hidden');
+            document.getElementById('write-submit-btn').classList.remove('hidden');
+            document.getElementById('write-hint-btn').classList.remove('hidden');
+            document.getElementById('write-next-btn').classList.add('hidden');
 
-                matchPairsFound++;
-                document.getElementById('matching-pairs-left').textContent = `Paires : ${matchPairsFound}/${matchTotalPairs}`;
-                playSuccessSound();
+            document.getElementById('write-hint-audio-btn').classList.remove('hidden');
+            document.getElementById('write-slow-audio-btn').classList.add('hidden');
 
-                if (matchPairsFound === matchTotalPairs) {
-                    addStars(15, true);
-                    showToast('🏆 Bravo ! Toutes les paires trouvées (+15 ⭐)');
-                }
-            } else {
-                // Erreur
-                first.classList.add('border-rose-400', 'bg-rose-100', 'animate-shake');
-                second.classList.add('border-rose-400', 'bg-rose-100', 'animate-shake');
-                setTimeout(() => {
-                    first.classList.remove('border-amber-500', 'bg-amber-100', 'scale-105', 'border-rose-400', 'bg-rose-100', 'animate-shake');
-                    second.classList.remove('border-rose-400', 'bg-rose-100', 'animate-shake');
-                }, 450);
-            }
+            const hasArticle = /^(der|die|das)\s+/i.test(currentWriteWord.de.trim());
+            document.getElementById('write-article-helpers').style.display = hasArticle ? 'flex' : 'none';
         }
 
-        /* ==========================================================================
-           8. MODE 4 : ATELIER ÉCRITURE (DICTÉE)
-           ========================================================================== */
-        let writingCurrentWord = null;
-        let writingSelectedArticle = '';
-
-        function initWritingMode() {
-            nextWritingWord();
+        function speakCurrentWrite(slow = false) {
+            if (currentWriteWord) speakGerman(currentWriteWord.de, slow);
         }
 
-        function nextWritingWord() {
-            const words = getFilteredWords();
-            writingCurrentWord = words[Math.floor(Math.random() * words.length)];
-            writingSelectedArticle = '';
-
-            document.getElementById('writing-french-word').textContent = writingCurrentWord.fr;
-            document.getElementById('writing-hint').textContent = '';
-            document.getElementById('writing-input').value = '';
-            document.getElementById('writing-feedback').classList.add('hidden');
-            document.getElementById('writing-actions').classList.remove('hidden');
-
-            // Afficher le sélecteur d'article uniquement si le mot a un article
-            const artPicker = document.getElementById('writing-article-picker');
-            if (writingCurrentWord.article) {
-                artPicker.classList.remove('hidden');
-                document.querySelectorAll('.art-btn').forEach(b => {
-                    b.classList.remove('ring-4', 'ring-offset-1', 'ring-purple-400', 'scale-105');
-                });
-            } else {
-                artPicker.classList.add('hidden');
-            }
-
-            speakWritingWord(1.0);
-            document.getElementById('writing-input').focus();
+        function prependArticle(art) {
+            const input = document.getElementById('write-input');
+            const current = input.value.replace(/^(der|die|das)\s*/i, '').trimStart();
+            input.value = `${art} ${current}`;
+            input.focus();
         }
 
-        function selectWritingArticle(art) {
-            writingSelectedArticle = art;
-            document.querySelectorAll('.art-btn').forEach(b => {
-                if (b.dataset.art === art) {
-                    b.classList.add('ring-4', 'ring-offset-1', 'ring-purple-400', 'scale-105');
-                } else {
-                    b.classList.remove('ring-4', 'ring-offset-1', 'ring-purple-400', 'scale-105');
-                }
-            });
-        }
-
-        function insertSpecialChar(char) {
-            const input = document.getElementById('writing-input');
+        function insertChar(char) {
+            const input = document.getElementById('write-input');
             const start = input.selectionStart;
             const end = input.selectionEnd;
-            const text = input.value;
-            input.value = text.substring(0, start) + char + text.substring(end);
+            const val = input.value;
+            input.value = val.substring(0, start) + char + val.substring(end);
             input.focus();
             input.setSelectionRange(start + 1, start + 1);
         }
 
-        function speakWritingWord(rate) {
-            if (writingCurrentWord) speakGerman(getFullGermanText(writingCurrentWord), rate);
+        function showWriteHint() {
+            writeHintLevel++;
+            const target = currentWriteWord.de.trim();
+            const input = document.getElementById('write-input');
+            input.value = target.substring(0, Math.min(writeHintLevel * 2, target.length));
+            input.focus();
         }
 
-        function showWritingHint() {
-            const target = writingCurrentWord.de;
-            const masked = target[0] + ' _ '.repeat(Math.max(1, target.length - 2)) + (target.length > 1 ? target[target.length - 1] : '');
-            document.getElementById('writing-hint').textContent = `Indice : ${masked} (${target.length} lettres)`;
+        function normalizeGermanAnswer(str) {
+            let clean = str
+                .replace(/[ ​-‍﻿]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+            clean = clean.replace(/[.!?]+$/, '').trim();
+            clean = clean.replace(/^(der|die|das)/i, m => m.toLowerCase());
+            return clean;
         }
 
-        function checkWritingAnswer() {
-            const userInput = document.getElementById('writing-input').value.trim();
-            if (!userInput) return;
+        function checkWrittenAnswer() {
+            const input = document.getElementById('write-input');
+            const userRaw = input.value;
+            if (!userRaw.trim()) return;
 
-            // Normalisation souple de la ponctuation finale (! ? .)
-            const clean = str => str.replace(/[.!?]+$/g, '').trim();
-            const expectedWord = clean(writingCurrentWord.de);
-            const givenWord = clean(userInput);
+            const userNorm = normalizeGermanAnswer(userRaw);
+            const targetNorm = normalizeGermanAnswer(currentWriteWord.de);
+            const feedback = document.getElementById('write-feedback');
 
-            const wordMatch = givenWord.toLowerCase() === expectedWord.toLowerCase();
-            const articleMatch = !writingCurrentWord.article || (writingSelectedArticle === writingCurrentWord.article);
+            feedback.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800', 'bg-amber-100', 'text-amber-800');
 
-            const feedbackDiv = document.getElementById('writing-feedback');
-            const feedbackText = document.getElementById('writing-feedback-text');
-            document.getElementById('writing-actions').classList.add('hidden');
-            feedbackDiv.classList.remove('hidden');
+            if (userNorm === targetNorm) {
+                writeScore++;
+                feedback.classList.add('bg-emerald-100', 'text-emerald-800');
+                feedback.innerHTML = `🌟 Parfait ! <strong>${currentWriteWord.de.trim()}</strong> (+15 ⭐)`;
+                input.disabled = true;
+                input.classList.add('border-emerald-500', 'bg-emerald-50');
+                document.getElementById('write-submit-btn').classList.add('hidden');
+                document.getElementById('write-hint-btn').classList.add('hidden');
+                document.getElementById('write-next-btn').classList.remove('hidden');
+                
+                document.getElementById('write-hint-audio-btn').classList.add('hidden');
+                document.getElementById('write-slow-audio-btn').classList.remove('hidden');
 
-            if (wordMatch && articleMatch) {
-                addStars(20, true);
-                playSuccessSound();
-                feedbackText.innerHTML = `🌟 Parfait ! <span class="underline">${getFullGermanText(writingCurrentWord)}</span> (+20 ⭐)`;
-                feedbackText.className = 'font-fun font-bold text-xl mb-3 text-emerald-600';
+                appState.masteredIds[currentWriteWord.id] = true;
+                addPoints(15);
+                speakGerman(currentWriteWord.de);
+                writeIndex++;
+            } else if (userNorm.toLowerCase() === targetNorm.toLowerCase()) {
+                feedback.classList.add('bg-amber-100', 'text-amber-900');
+                feedback.innerHTML = `⚠️ Presque ! N'oublie pas la <strong>majuscule</strong> aux noms en allemand : <u>${currentWriteWord.de.trim()}</u>`;
+                input.classList.add('animate-shake');
+                setTimeout(() => input.classList.remove('animate-shake'), 350);
             } else {
+                feedback.classList.add('bg-rose-100', 'text-rose-800');
+                feedback.innerHTML = `❌ Pas tout à fait. La bonne orthographe est : <strong class="underline">${currentWriteWord.de.trim()}</strong>`;
+                input.disabled = true;
+                document.getElementById('write-submit-btn').classList.add('hidden');
+                document.getElementById('write-hint-btn').classList.add('hidden');
+                document.getElementById('write-next-btn').classList.remove('hidden');
+
+                document.getElementById('write-hint-audio-btn').classList.add('hidden');
+                document.getElementById('write-slow-audio-btn').classList.remove('hidden');
+
                 resetStreak();
-                feedbackText.innerHTML = `Presque ! Il fallait écrire : ${formatGermanHTML(writingCurrentWord, false)}`;
-                feedbackText.className = 'font-fun font-bold text-xl mb-3 text-rose-600';
+                speakGerman(currentWriteWord.de);
+                writeIndex++;
             }
         }
 
-        /* ==========================================================================
-           9. ESPACE PARENTS & GESTION DU VOCABULAIRE
-           ========================================================================== */
-        let mathExpectedAnswer = 56;
+        // ==========================================
+        // 8. MODE 4: MATCHING PAIRS
+        // ==========================================
+        let selectedTile = null;
+        let matchedCount = 0;
+        let totalPairs = 0;
 
-        function openParentGate() {
-            const a = Math.floor(Math.random() * 6) + 4; // 4 à 9
-            const b = Math.floor(Math.random() * 6) + 4; // 4 à 9
-            mathExpectedAnswer = a * b;
-            document.getElementById('math-challenge-question').textContent = `${a} × ${b} = ?`;
-            document.getElementById('math-challenge-input').value = '';
-            document.getElementById('parent-gate-modal').classList.remove('hidden');
-            setTimeout(() => document.getElementById('math-challenge-input').focus(), 100);
+        function initMatchGame() {
+            const words = [...getCurrentWords()].sort(() => Math.random() - 0.5).slice(0, 6);
+            totalPairs = words.length;
+            matchedCount = 0;
+            selectedTile = null;
+
+            document.getElementById('match-complete').classList.add('hidden');
+            const grid = document.getElementById('match-grid');
+            grid.classList.remove('hidden');
+            grid.innerHTML = '';
+
+            let tiles = [];
+            words.forEach(w => {
+                tiles.push({ pairId: w.id, text: w.de, lang: 'de' });
+                tiles.push({ pairId: w.id, text: w.fr, lang: 'fr' });
+            });
+            tiles.sort(() => Math.random() - 0.5);
+
+            tiles.forEach(tile => {
+                const btn = document.createElement('button');
+                btn.className = "btn-3d bg-white hover:bg-emerald-50 border-2 border-slate-200 rounded-2xl p-4 min-h-[84px] flex items-center justify-center text-center font-extrabold text-sm sm:text-base text-slate-800 transition cursor-pointer";
+                btn.textContent = tile.text;
+                btn.dataset.pairId = tile.pairId;
+                btn.dataset.lang = tile.lang;
+                btn.onclick = () => handleTileClick(btn);
+                grid.appendChild(btn);
+            });
         }
 
-        function closeParentGate() {
-            document.getElementById('parent-gate-modal').classList.add('hidden');
-        }
+        function handleTileClick(btn) {
+            if (btn.disabled) return;
+            if (btn.dataset.lang === 'de') speakGerman(btn.textContent);
 
-        function verifyParentGate() {
-            const val = parseInt(document.getElementById('math-challenge-input').value, 10);
-            if (val === mathExpectedAnswer) {
-                closeParentGate();
-                switchView('parent');
+            if (!selectedTile) {
+                selectedTile = btn;
+                btn.classList.remove('bg-white', 'border-slate-200');
+                btn.classList.add('bg-amber-100', 'border-amber-400', 'scale-105');
+                return;
+            }
+
+            if (selectedTile === btn) {
+                btn.classList.remove('bg-amber-100', 'border-amber-400', 'scale-105');
+                btn.classList.add('bg-white', 'border-slate-200');
+                selectedTile = null;
+                return;
+            }
+
+            if (selectedTile.dataset.pairId === btn.dataset.pairId && selectedTile.dataset.lang !== btn.dataset.lang) {
+                const first = selectedTile;
+                selectedTile = null;
+                [first, btn].forEach(el => {
+                    el.disabled = true;
+                    el.classList.remove('bg-amber-100', 'border-amber-400', 'scale-105', 'bg-white', 'border-slate-200');
+                    el.classList.add('bg-emerald-100', 'border-emerald-400', 'text-emerald-800', 'opacity-50');
+                });
+                matchedCount++;
+                addPoints(5);
+
+                if (matchedCount === totalPairs) {
+                    setTimeout(() => {
+                        document.getElementById('match-grid').classList.add('hidden');
+                        document.getElementById('match-complete').classList.remove('hidden');
+                        addPoints(20);
+                    }, 500);
+                }
             } else {
-                showToast('Mauvaise réponse, réessaie !');
+                const first = selectedTile;
+                selectedTile = null;
+                [first, btn].forEach(el => {
+                    el.classList.add('bg-rose-100', 'border-rose-400', 'animate-shake');
+                });
+                resetStreak();
+                setTimeout(() => {
+                    [first, btn].forEach(el => {
+                        el.classList.remove('bg-amber-100', 'border-amber-400', 'scale-105', 'bg-rose-100', 'border-rose-400', 'animate-shake');
+                        el.classList.add('bg-white', 'border-slate-200');
+                    });
+                }, 450);
             }
         }
 
-        function renderParentView() {
-            document.getElementById('parent-name-p1').value = appState.profiles.p1.name;
-            document.getElementById('parent-name-p2').value = appState.profiles.p2.name;
+        // ==========================================
+        // 9. PROGRESS MODAL (Click on "X maîtrisés ✅")
+        // ==========================================
+        function openProgressModal() {
+            const lesson = appState.lessons[appState.currentLessonId];
+            if (!lesson) return;
 
-            const current = getCurrentProfile();
-            document.getElementById('parent-active-profile-name').textContent = current.name;
-            document.getElementById('parent-total-words').textContent = current.words.length;
+            document.getElementById('progress-modal-title').textContent = lesson.title;
+            renderProgressModalBody();
+            document.getElementById('progress-modal').classList.remove('hidden');
+        }
 
-            const tbody = document.getElementById('parent-words-tbody');
-            tbody.innerHTML = current.words.map((w, idx) => `
-                <tr class="hover:bg-slate-50">
-                    <td class="p-3 text-xs font-semibold text-slate-500">${escapeHTML(w.unit)}</td>
-                    <td class="p-3 font-bold">${formatGermanHTML(w, false)}</td>
-                    <td class="p-3 text-slate-500">${escapeHTML(w.plural || '-')}</td>
-                    <td class="p-3 font-medium text-slate-700">${escapeHTML(w.fr)}</td>
-                    <td class="p-3 text-right">
-                        <button onclick="deleteWord(${idx})" class="text-rose-600 hover:bg-rose-100 px-2.5 py-1 rounded-lg font-bold text-xs">
-                            Supprimer
+        function closeProgressModal() {
+            document.getElementById('progress-modal').classList.add('hidden');
+        }
+
+        function toggleWordMastery(wordId) {
+            if (appState.masteredIds[wordId]) {
+                delete appState.masteredIds[wordId];
+            } else {
+                appState.masteredIds[wordId] = true;
+            }
+            saveState();
+            renderProgressModalBody();
+        }
+
+        function renderProgressModalBody() {
+            const words = getCurrentWords();
+            const mastered = words.filter(w => appState.masteredIds[w.id]);
+            const toWork = words.filter(w => !appState.masteredIds[w.id]);
+
+            const body = document.getElementById('progress-modal-body');
+            body.innerHTML = '';
+
+            const toWorkSection = document.createElement('div');
+            toWorkSection.className = "space-y-2";
+            toWorkSection.innerHTML = `
+                <h4 class="font-black text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center justify-between">
+                    <span>⏳ À retravailler (${toWork.length})</span>
+                </h4>
+            `;
+            if (toWork.length === 0) {
+                toWorkSection.innerHTML += `<p class="text-slate-400 italic text-xs px-2 py-2">Bravo ! Aucun mot à retravailler dans cette leçon.</p>`;
+            } else {
+                const list = document.createElement('div');
+                list.className = "divide-y divide-slate-100 border border-slate-100 rounded-2xl overflow-hidden";
+                toWork.forEach(w => {
+                    const row = document.createElement('div');
+                    row.className = "flex items-center justify-between gap-2 p-3 bg-white hover:bg-slate-50";
+                    row.innerHTML = `
+                        <div class="flex items-center gap-2.5">
+                            <button onclick="speakGerman('${w.de.replace(/'/g, "\'")}')" class="w-8 h-8 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 flex items-center justify-center shrink-0 cursor-pointer" title="Écouter">🔊</button>
+                            <div>
+                                <div class="font-black text-slate-800">${w.de}</div>
+                                <div class="text-xs text-slate-500 font-semibold">${w.fr}</div>
+                            </div>
+                        </div>
+                        <button onclick="toggleWordMastery('${w.id}')" class="text-xs font-bold bg-slate-100 hover:bg-emerald-100 text-slate-600 hover:text-emerald-800 px-2.5 py-1.5 rounded-lg transition cursor-pointer shrink-0">
+                            Marquer acquis ✓
                         </button>
-                    </td>
-                </tr>
-            `).join('');
+                    `;
+                    list.appendChild(row);
+                });
+                toWorkSection.appendChild(list);
+            }
+            body.appendChild(toWorkSection);
+
+            const masteredSection = document.createElement('div');
+            masteredSection.className = "space-y-2";
+            masteredSection.innerHTML = `
+                <h4 class="font-black text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl flex items-center justify-between">
+                    <span>✅ Mots maîtrisés (${mastered.length})</span>
+                </h4>
+            `;
+            if (mastered.length === 0) {
+                masteredSection.innerHTML += `<p class="text-slate-400 italic text-xs px-2 py-2">Aucun mot maîtrisé pour l'instant. Lance un jeu pour commencer !</p>`;
+            } else {
+                const list = document.createElement('div');
+                list.className = "divide-y divide-emerald-100/60 border border-emerald-100 rounded-2xl overflow-hidden";
+                mastered.forEach(w => {
+                    const row = document.createElement('div');
+                    row.className = "flex items-center justify-between gap-2 p-3 bg-emerald-50/30 hover:bg-emerald-50/70";
+                    row.innerHTML = `
+                        <div class="flex items-center gap-2.5">
+                            <button onclick="speakGerman('${w.de.replace(/'/g, "\'")}')" class="w-8 h-8 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 flex items-center justify-center shrink-0 cursor-pointer" title="Écouter">🔊</button>
+                            <div>
+                                <div class="font-black text-emerald-950">${w.de}</div>
+                                <div class="text-xs text-emerald-700 font-semibold">${w.fr}</div>
+                            </div>
+                        </div>
+                        <button onclick="toggleWordMastery('${w.id}')" class="text-xs font-bold bg-white hover:bg-amber-100 text-slate-500 hover:text-amber-800 border border-slate-200 px-2.5 py-1.5 rounded-lg transition cursor-pointer shrink-0">
+                            À revoir ↺
+                        </button>
+                    `;
+                    list.appendChild(row);
+                });
+                masteredSection.appendChild(list);
+            }
+            body.appendChild(masteredSection);
         }
 
-        function saveProfileNames() {
-            const n1 = document.getElementById('parent-name-p1').value.trim();
-            const n2 = document.getElementById('parent-name-p2').value.trim();
-            if (n1) appState.profiles.p1.name = n1;
-            if (n2) appState.profiles.p2.name = n2;
-            saveAppState();
-            updateHeaderAndUnits();
-            renderParentView();
-            showToast('Prénoms enregistrés !');
+        // ==========================================
+        // 10. MANAGEMENT MODAL (Parents / Teachers)
+        // ==========================================
+        function openManageModal() {
+            populateLessonDropdowns();
+            document.getElementById('manage-modal').classList.remove('hidden');
         }
 
-        function addSingleWord(event) {
-            event.preventDefault();
-            const article = document.getElementById('new-word-article').value;
-            const de = document.getElementById('new-word-de').value.trim();
-            const plural = document.getElementById('new-word-plural').value.trim();
-            const fr = document.getElementById('new-word-fr').value.trim();
-            const unit = document.getElementById('new-word-unit').value.trim() || 'Unité 1';
+        function closeManageModal() {
+            document.getElementById('manage-modal').classList.add('hidden');
+        }
 
-            if (!de || !fr) return;
+        function detectArticle(de) {
+            const match = de.trim().match(/^(der|die|das)\s+/i);
+            return match ? match[1].toLowerCase() : null;
+        }
 
-            getCurrentProfile().words.unshift({
-                id: 'w_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
-                article,
-                de,
-                plural,
-                fr,
-                unit,
-                mastered: false
+        function addNewVocabItem() {
+            const newLessonName = document.getElementById('new-lesson-name').value.trim();
+            let targetLessonId = document.getElementById('add-lesson-target').value;
+            const de = document.getElementById('add-de').value.trim();
+            const fr = document.getElementById('add-fr').value.trim();
+
+            if (!de || !fr) {
+                alert("Merci de remplir le mot en allemand et sa traduction en français.");
+                return;
+            }
+
+            if (newLessonName) {
+                targetLessonId = "custom_" + Date.now();
+                appState.lessons[targetLessonId] = { title: newLessonName, words: [] };
+                appState.currentLessonId = targetLessonId;
+                document.getElementById('new-lesson-name').value = '';
+            }
+
+            appState.lessons[targetLessonId].words.push({
+                id: "w_" + Date.now() + Math.random().toString(36).slice(2, 6),
+                de: de,
+                fr: fr,
+                article: detectArticle(de)
             });
 
-            saveAppState();
-            document.getElementById('new-word-de').value = '';
-            document.getElementById('new-word-plural').value = '';
-            document.getElementById('new-word-fr').value = '';
-            renderParentView();
-            showToast(`Mot "${de}" ajouté !`);
+            document.getElementById('add-de').value = '';
+            document.getElementById('add-fr').value = '';
+            saveState();
+            populateLessonDropdowns();
+            alert(`✅ "${de}" a été ajouté !`);
         }
 
-        function processBulkImport() {
-            const raw = document.getElementById('bulk-import-text').value.trim();
-            const unit = document.getElementById('bulk-import-unit').value.trim() || 'Nouvelle leçon';
+        function importBulkList() {
+            const raw = document.getElementById('bulk-input').value.trim();
             if (!raw) return;
 
+            const newLessonName = document.getElementById('new-lesson-name').value.trim();
+            let targetLessonId = document.getElementById('add-lesson-target').value;
+
+            if (newLessonName) {
+                targetLessonId = "custom_" + Date.now();
+                appState.lessons[targetLessonId] = { title: newLessonName, words: [] };
+                appState.currentLessonId = targetLessonId;
+                document.getElementById('new-lesson-name').value = '';
+            }
+
             const lines = raw.split('\n');
-            let addedCount = 0;
-
+            let added = 0;
             lines.forEach(line => {
-                const parts = line.split(/[;=]/);
+                const parts = line.split('=');
                 if (parts.length >= 2) {
-                    let dePart = parts[0].trim();
-                    const frPart = parts[1].trim();
-                    let article = '';
-
-                    // Détection automatique de l'article der/die/das au début
-                    const match = dePart.match(/^(der|die|das)\s+(.+)$/i);
-                    if (match) {
-                        article = match[1].toLowerCase();
-                        dePart = match[2].trim();
-                    }
-
-                    if (dePart && frPart) {
-                        getCurrentProfile().words.unshift({
-                            id: 'w_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
-                            article,
-                            de: dePart,
-                            plural: '',
-                            fr: frPart,
-                            unit,
-                            mastered: false
+                    const de = parts[0].trim();
+                    const fr = parts.slice(1).join('=').trim();
+                    if (de && fr) {
+                        appState.lessons[targetLessonId].words.push({
+                            id: "w_" + Date.now() + "_" + added,
+                            de: de,
+                            fr: fr,
+                            article: detectArticle(de)
                         });
-                        addedCount++;
+                        added++;
                     }
                 }
             });
 
-            if (addedCount > 0) {
-                saveAppState();
-                document.getElementById('bulk-import-text').value = '';
-                renderParentView();
-                showToast(`✅ ${addedCount} mots importés dans "${unit}" !`);
-            } else {
-                showToast('Format non reconnu. Utilise : allemand ; français');
-            }
+            document.getElementById('bulk-input').value = '';
+            saveState();
+            populateLessonDropdowns();
+            alert(`✅ ${added} mots importés avec succès !`);
         }
 
-        function deleteWord(index) {
-            getCurrentProfile().words.splice(index, 1);
-            saveAppState();
-            renderParentView();
-            showToast('Mot supprimé.');
-        }
-
-        function resetProfileToDefaults() {
-            const key = appState.activeProfile;
-            appState.profiles[key].words = JSON.parse(JSON.stringify(DEFAULT_DATA.profiles[key].words));
-            saveAppState();
-            renderParentView();
-            showToast('Liste d\'exemple restaurée.');
-        }
-
-        function exportDataJSON() {
+        function exportData() {
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState, null, 2));
             const dlAnchor = document.createElement('a');
             dlAnchor.setAttribute("href", dataStr);
-            dlAnchor.setAttribute("download", "DerGrueneMax_Sauvegarde.json");
+            dlAnchor.setAttribute("download", "gruene-max-vocab-sauvegarde.json");
             document.body.appendChild(dlAnchor);
             dlAnchor.click();
             dlAnchor.remove();
         }
 
-        function importDataJSON(event) {
+        function importData(event) {
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
             reader.onload = function(e) {
                 try {
                     const parsed = JSON.parse(e.target.result);
-                    if (parsed.profiles && parsed.profiles.p1 && parsed.profiles.p2) {
+                    if (parsed.lessons) {
                         appState = parsed;
-                        saveAppState();
-                        renderParentView();
-                        updateHeaderAndUnits();
-                        showToast('✅ Sauvegarde restaurée avec succès !');
-                    } else {
-                        showToast('Fichier invalide.');
+                        saveState();
+                        populateLessonDropdowns();
+                        alert("✅ Sauvegarde restaurée !");
                     }
                 } catch (err) {
-                    showToast('Erreur lors de la lecture du fichier.');
+                    alert("Fichier invalide.");
                 }
             };
             reader.readAsText(file);
         }
 
-        /* ==========================================================================
-           10. UTILITAIRES
-           ========================================================================== */
-        function shuffleArray(array) {
-            for (let i = array.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [array[i], array[j]] = [array[j], array[i]];
+        function resetDefaultData() {
+            if (confirm("Voulez-vous vraiment réinitialiser toutes les leçons par défaut (tout le livre 5P) ?")) {
+                localStorage.removeItem(STORAGE_KEY);
+                appState = {
+                    lessons: JSON.parse(JSON.stringify(DEFAULT_LESSONS)),
+                    currentLessonId: "5p_u2",
+                    stars: 0,
+                    streak: 0,
+                    masteredIds: {}
+                };
+                saveState();
+                populateLessonDropdowns();
+                closeManageModal();
             }
-            return array;
         }
 
-        function escapeHTML(str) {
-            if (!str) return '';
-            return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-        }
-
-        function escapeQuotes(str) {
-            return str.replace(/'/g, "\\'").replace(/"/g, '&quot;');
-        }
-
-        let toastTimer = null;
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            toast.textContent = msg;
-            toast.classList.remove('opacity-0');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.add('opacity-0');
-            }, 2600);
-        }
-
-        // Initialisation au chargement
-        window.onload = function() {
-            // Préchargement des voix de synthèse vocale
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.getVoices();
-            }
-            updateHeaderAndUnits();
-        };
+        // Init App
+        loadState();
+        populateLessonDropdowns();
     </script>
 </body>
 </html>
