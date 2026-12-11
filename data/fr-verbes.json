@@ -1,0 +1,402 @@
+{
+  "tenses": [
+    { "name": "Présent", "grades": ["5P", "7P"] },
+    { "name": "Futur simple", "grades": ["7P"] },
+    { "name": "Passé composé", "grades": ["7P"] },
+    { "name": "Indicatif imparfait", "grades": ["7P"] },
+    { "name": "Conditionnel présent", "grades": ["7P"] },
+    { "name": "Impératif présent", "grades": ["7P"] }
+  ],
+  "verbs": [
+    {
+      "infinitive": "être",
+      "grades": ["5P", "7P"],
+      "items": [
+        {
+          "tense": "Présent",
+          "pronoun": "nous",
+          "answer": "sommes",
+          "subjectText": "nous",
+          "timeClueText": "Aujourd'hui",
+          "beforeBlank": "Aujourd'hui, nous ",
+          "afterBlank": " très contents de jouer au hockey."
+        },
+        {
+          "tense": "Présent",
+          "pronoun": "ils",
+          "answer": "sont",
+          "subjectText": "les joueurs",
+          "timeClueText": "Maintenant",
+          "beforeBlank": "Maintenant, les joueurs ",
+          "afterBlank": " prêts sur la glace."
+        },
+        {
+          "tense": "Futur simple",
+          "pronoun": "tu",
+          "answer": "seras",
+          "subjectText": "tu",
+          "timeClueText": "Demain",
+          "beforeBlank": "Demain, tu ",
+          "afterBlank": " le gardien de l'équipe."
+        },
+        {
+          "tense": "Futur simple",
+          "pronoun": "nous",
+          "answer": "serons",
+          "subjectText": "nous",
+          "timeClueText": "partirons",
+          "beforeBlank": "Dès que nous ",
+          "afterBlank": " prêts, nous partirons pour la patinoire."
+        },
+        {
+          "tense": "Passé composé",
+          "pronoun": "il",
+          "answer": "a été",
+          "subjectText": "il",
+          "timeClueText": "Hier",
+          "beforeBlank": "Hier, il ",
+          "afterBlank": " malade toute la journée."
+        },
+        {
+          "tense": "Indicatif imparfait",
+          "pronoun": "nous",
+          "answer": "étions",
+          "subjectText": "nous",
+          "timeClueText": "L'année dernière",
+          "beforeBlank": "L'année dernière, nous ",
+          "afterBlank": " dans la même classe."
+        },
+        {
+          "tense": "Conditionnel présent",
+          "pronoun": "je",
+          "answer": "serais",
+          "subjectText": "je",
+          "timeClueText": "gagnais",
+          "beforeBlank": "Si je gagnais ce match, je ",
+          "afterBlank": " vraiment heureux."
+        },
+        {
+          "tense": "Impératif présent",
+          "pronoun": "tu (impératif)",
+          "answer": "sois",
+          "subjectText": "impératif (tu)",
+          "timeClueText": "Tout de suite",
+          "beforeBlank": "Tout de suite, ",
+          "afterBlank": " prudent en traversant la route !"
+        }
+      ]
+    },
+    {
+      "infinitive": "avoir",
+      "grades": ["5P", "7P"],
+      "items": [
+        {
+          "tense": "Présent",
+          "pronoun": "vous",
+          "answer": "avez",
+          "subjectText": "vous",
+          "timeClueText": "En ce moment",
+          "beforeBlank": "En ce moment, vous ",
+          "afterBlank": " beaucoup de devoirs."
+        },
+        {
+          "tense": "Présent",
+          "pronoun": "elle",
+          "answer": "a",
+          "subjectText": "elle",
+          "timeClueText": "Chaque matin",
+          "beforeBlank": "Chaque matin, elle ",
+          "afterBlank": " un grand sourire."
+        },
+        {
+          "tense": "Futur simple",
+          "pronoun": "nous",
+          "answer": "aurons",
+          "subjectText": "nous",
+          "timeClueText": "La semaine prochaine",
+          "beforeBlank": "La semaine prochaine, nous ",
+          "afterBlank": " un tournoi à Thônex."
+        },
+        {
+          "tense": "Futur simple",
+          "pronoun": "tu",
+          "answer": "auras",
+          "subjectText": "tu",
+          "timeClueText": "pourras",
+          "beforeBlank": "Quand tu ",
+          "afterBlank": " ton équipement complet, tu pourras monter sur la glace."
+        },
+        {
+          "tense": "Passé composé",
+          "pronoun": "tu",
+          "answer": "as eu",
+          "subjectText": "tu",
+          "timeClueText": "Hier soir",
+          "beforeBlank": "Hier soir, tu ",
+          "afterBlank": " une excellente note."
+        },
+        {
+          "tense": "Indicatif imparfait",
+          "pronoun": "ils",
+          "answer": "avaient",
+          "subjectText": "ils",
+          "timeClueText": "Autrefois",
+          "beforeBlank": "Autrefois, ils ",
+          "afterBlank": " un petit chien noir."
+        },
+        {
+          "tense": "Conditionnel présent",
+          "pronoun": "nous",
+          "answer": "aurions",
+          "subjectText": "nous",
+          "timeClueText": "partions",
+          "beforeBlank": "Si nous partions plus tôt, nous ",
+          "afterBlank": " le temps de goûter."
+        },
+        {
+          "tense": "Impératif présent",
+          "pronoun": "vous (impératif)",
+          "answer": "ayez",
+          "subjectText": "impératif (vous)",
+          "timeClueText": "Toujours",
+          "beforeBlank": "Toujours, ",
+          "afterBlank": " confiance en vos capacités !"
+        }
+      ]
+    },
+    {
+      "infinitive": "chanter",
+      "grades": ["5P", "7P"],
+      "items": [
+        {
+          "tense": "Présent",
+          "pronoun": "tu",
+          "answer": "chantes",
+          "subjectText": "tu",
+          "timeClueText": "Maintenant",
+          "beforeBlank": "Maintenant, tu ",
+          "afterBlank": " une chanson très connue."
+        },
+        {
+          "tense": "Présent",
+          "pronoun": "nous",
+          "answer": "chantons",
+          "subjectText": "nous",
+          "timeClueText": "Chaque vendredi",
+          "beforeBlank": "Chaque vendredi, nous ",
+          "afterBlank": " en cours de musique."
+        },
+        {
+          "tense": "Futur simple",
+          "pronoun": "elle",
+          "answer": "chantera",
+          "subjectText": "elle",
+          "timeClueText": "Demain soir",
+          "beforeBlank": "Demain soir, elle ",
+          "afterBlank": " devant toute l'école."
+        },
+        {
+          "tense": "Futur simple",
+          "pronoun": "ils",
+          "answer": "chanteront",
+          "subjectText": "ils",
+          "timeClueText": "applaudirons",
+          "beforeBlank": "Ils ",
+          "afterBlank": " sur scène, et nous applaudirons très fort."
+        },
+        {
+          "tense": "Passé composé",
+          "pronoun": "ils",
+          "answer": "ont chanté",
+          "subjectText": "ils",
+          "timeClueText": "Hier",
+          "beforeBlank": "Hier, ils ",
+          "afterBlank": " pour l'anniversaire de leur ami."
+        },
+        {
+          "tense": "Indicatif imparfait",
+          "pronoun": "je",
+          "answer": "chantais",
+          "subjectText": "je",
+          "timeClueText": "Quand j'étais petit",
+          "beforeBlank": "Quand j'étais petit, je ",
+          "afterBlank": " sous la douche."
+        },
+        {
+          "tense": "Conditionnel présent",
+          "pronoun": "vous",
+          "answer": "chanteriez",
+          "subjectText": "vous",
+          "timeClueText": "connaissiez",
+          "beforeBlank": "Si vous connaissiez les paroles, vous ",
+          "afterBlank": " avec nous."
+        },
+        {
+          "tense": "Impératif présent",
+          "pronoun": "nous (impératif)",
+          "answer": "chantons",
+          "subjectText": "impératif (nous)",
+          "timeClueText": "Ensemble",
+          "beforeBlank": "Ensemble, ",
+          "afterBlank": " plus fort pour encourager l'équipe !"
+        }
+      ]
+    },
+    {
+      "infinitive": "aller",
+      "grades": ["5P", "7P"],
+      "items": [
+        {
+          "tense": "Présent",
+          "pronoun": "je",
+          "answer": "vais",
+          "subjectText": "je",
+          "timeClueText": "Aujourd'hui",
+          "beforeBlank": "Aujourd'hui, je ",
+          "afterBlank": " à l'entraînement en vélo."
+        },
+        {
+          "tense": "Présent",
+          "pronoun": "ils",
+          "answer": "vont",
+          "subjectText": "ils",
+          "timeClueText": "Chaque mercredi",
+          "beforeBlank": "Chaque mercredi, ils ",
+          "afterBlank": " à la piscine."
+        },
+        {
+          "tense": "Futur simple",
+          "pronoun": "tu",
+          "answer": "iras",
+          "subjectText": "tu",
+          "timeClueText": "mangerons",
+          "beforeBlank": "Quand tu ",
+          "afterBlank": " mieux, nous mangerons tous ensemble."
+        },
+        {
+          "tense": "Futur simple",
+          "pronoun": "nous",
+          "answer": "irons",
+          "subjectText": "nous",
+          "timeClueText": "Demain",
+          "beforeBlank": "Demain, nous ",
+          "afterBlank": " à la montagne avec nos skis."
+        },
+        {
+          "tense": "Passé composé",
+          "pronoun": "nous",
+          "answer": "sommes allés",
+          "subjectText": "nous",
+          "timeClueText": "Dimanche passé",
+          "beforeBlank": "Dimanche passé, nous ",
+          "afterBlank": " voir un match à Genève."
+        },
+        {
+          "tense": "Indicatif imparfait",
+          "pronoun": "il",
+          "answer": "allait",
+          "subjectText": "il",
+          "timeClueText": "Autrefois",
+          "beforeBlank": "Autrefois, il ",
+          "afterBlank": " souvent chez ses grands-parents."
+        },
+        {
+          "tense": "Conditionnel présent",
+          "pronoun": "elle",
+          "answer": "irait",
+          "subjectText": "elle",
+          "timeClueText": "faisait",
+          "beforeBlank": "S'il faisait beau, elle ",
+          "afterBlank": " se promener en forêt."
+        },
+        {
+          "tense": "Impératif présent",
+          "pronoun": "tu (impératif)",
+          "answer": "va",
+          "subjectText": "impératif (tu)",
+          "timeClueText": "Vite",
+          "beforeBlank": "Vite, ",
+          "afterBlank": " chercher tes patins dans le sac !"
+        }
+      ]
+    },
+    {
+      "infinitive": "finir",
+      "grades": ["5P", "7P"],
+      "items": [
+        {
+          "tense": "Présent",
+          "pronoun": "ils",
+          "answer": "finissent",
+          "subjectText": "ils",
+          "timeClueText": "Chaque soir",
+          "beforeBlank": "Chaque soir, ils ",
+          "afterBlank": " leurs devoirs avant le souper."
+        },
+        {
+          "tense": "Présent",
+          "pronoun": "tu",
+          "answer": "finis",
+          "subjectText": "tu",
+          "timeClueText": "Maintenant",
+          "beforeBlank": "Maintenant, tu ",
+          "afterBlank": " ton bol de céréales."
+        },
+        {
+          "tense": "Futur simple",
+          "pronoun": "il",
+          "answer": "finira",
+          "subjectText": "Il",
+          "timeClueText": "irons",
+          "beforeBlank": "Il ",
+          "afterBlank": " son exercice, puis nous irons jouer dehors."
+        },
+        {
+          "tense": "Futur simple",
+          "pronoun": "vous",
+          "answer": "finirez",
+          "subjectText": "vous",
+          "timeClueText": "pourrez",
+          "beforeBlank": "Lorsque vous ",
+          "afterBlank": " votre lecture, vous pourrez fermer le livre."
+        },
+        {
+          "tense": "Passé composé",
+          "pronoun": "j'",
+          "answer": "ai fini",
+          "subjectText": "j'",
+          "timeClueText": "Il y a cinq minutes",
+          "beforeBlank": "Il y a cinq minutes, j'",
+          "afterBlank": " de ranger ma chambre."
+        },
+        {
+          "tense": "Indicatif imparfait",
+          "pronoun": "vous",
+          "answer": "finissiez",
+          "subjectText": "vous",
+          "timeClueText": "À l'époque",
+          "beforeBlank": "À l'époque, vous ",
+          "afterBlank": " toujours l'école à seize heures."
+        },
+        {
+          "tense": "Conditionnel présent",
+          "pronoun": "ils",
+          "answer": "finiraient",
+          "subjectText": "ils",
+          "timeClueText": "travaillaient",
+          "beforeBlank": "S'ils travaillaient ensemble, ils ",
+          "afterBlank": " beaucoup plus vite."
+        },
+        {
+          "tense": "Impératif présent",
+          "pronoun": "vous (impératif)",
+          "answer": "finissez",
+          "subjectText": "impératif (vous)",
+          "timeClueText": "D'abord",
+          "beforeBlank": "D'abord, ",
+          "afterBlank": " votre assiette avant le dessert !"
+        }
+      ]
+    }
+  ]
+}

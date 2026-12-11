@@ -1,0 +1,8 @@
+[
+  { "fr": "le patin à glace", "target": "ice skate", "hint": "Équipement hockey", "langCode": "en-GB" },
+  { "fr": "ensemble", "target": "together", "hint": "Adverbe", "langCode": "en-GB" },
+  { "fr": "aujourd'hui", "target": "today", "hint": "Moment présent", "langCode": "en-GB" },
+  { "fr": "la bibliothèque", "target": "library", "hint": "Lieu de lecture", "langCode": "en-GB" },
+  { "fr": "heureux", "target": "happy", "hint": "Émotion", "langCode": "en-GB" },
+  { "fr": "apprendre", "target": "learn", "hint": "Action à l'école", "langCode": "en-GB" }
+]
