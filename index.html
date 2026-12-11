@@ -950,4 +950,1190 @@
         firebase.initializeApp(cfg);
       }
       db = firebase.firestore();
-      cloudConnected = true
+      cloudConnected = true;
+      updateCloudBadge(true);
+      listenCloudState();
+    } catch (e) {
+      console.warn("Erreur Firestore :", e);
+      updateCloudBadge(false);
+    }
+  }
+
+  function updateCloudBadge(isOnline) {
+    const dot = document.getElementById("cloudDot");
+    const txt = document.getElementById("cloudText");
+    if (isOnline) {
+      dot.classList.remove("local");
+      txt.textContent = "Cloud OK";
+    } else {
+      dot.classList.add("local");
+      txt.textContent = "Local";
+    }
+  }
+
+  function openCloudSetupModal() {
+    document.getElementById("cloudModalMsg").style.color = "var(--muted)";
+    document.getElementById("cloudModalMsg").textContent = cloudConnected
+      ? "✅ Synchronisation active sur famille-weibel-2026."
+      : "Mode local uniquement (colle ta configuration puis clique sur Connecter).";
+    document.getElementById("cloudModal").classList.add("open");
+  }
+
+  function closeCloudSetupModal() {
+    document.getElementById("cloudModal").classList.remove("open");
+  }
+
+  function saveCloudConfigFromModal() {
+    const raw = document.getElementById("cloudConfigInput").value.trim();
+    if (!raw) return;
+    try {
+      const cleaned = raw
+        .replace(/^[^{]*\{/, "{")
+        .replace(/\}[^}]*$/, "}")
+        .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+        .replace(/'/g, '"');
+      const parsed = JSON.parse(cleaned);
+      if (!parsed.apiKey || !parsed.projectId) throw new Error("Clés manquantes");
+      localStorage.setItem("weibel_firebase_cfg", JSON.stringify(parsed));
+      loadFirebaseSdkAndConnect();
+      closeCloudSetupModal();
+    } catch (e) {
+      document.getElementById("cloudModalMsg").style.color = "var(--danger)";
+      document.getElementById("cloudModalMsg").textContent = "Format non reconnu. Colle l'objet { apiKey: ..., projectId: ... }.";
+    }
+  }
+
+  async function loadModularDataSafe() {
+    try {
+      const res = await fetch("data/catalog.json", { cache: "no-cache" });
+      if (res.ok) {
+        const cat = await res.json();
+        if (cat && Array.isArray(cat.lessons)) {
+          appData.catalog = cat;
+        }
+      }
+    } catch (e) {
+      console.warn("Catalogue interne utilisé :", e);
+    }
+
+    for (const lesson of appData.catalog.lessons) {
+      try {
+        const res = await fetch(lesson.file, { cache: "no-cache" });
+        if (res.ok) {
+          const parsed = await res.json();
+          if (parsed) {
+            appData.loadedFiles[lesson.id] = parsed;
+          }
+        }
+      } catch (e) {
+        console.warn("Fichier interne utilisé pour " + lesson.id, e);
+      }
+    }
+  }
+
+  function loadLocalState() {
+    try {
+      const saved = localStorage.getItem("weibel_vocab_v2");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed.users) && parsed.users.length > 0) {
+          appData.users = parsed.users;
+        }
+      }
+    } catch (e) {}
+  }
+
+  async function saveState() {
+    try {
+      localStorage.setItem("weibel_vocab_v2", JSON.stringify({ users: appData.users }));
+    } catch (_) {}
+    if (cloudConnected && db) {
+      try {
+        await db.collection("family_apps").doc(FAMILY_DOC_ID).set({
+          users: appData.users,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+      } catch (e) {
+        console.warn("Erreur sauvegarde Firestore :", e);
+      }
+    }
+  }
+
+  function listenCloudState() {
+    if (!db) return;
+    db.collection("family_apps").doc(FAMILY_DOC_ID).onSnapshot((doc) => {
+      if (doc.exists) {
+        const data = doc.data();
+        if (Array.isArray(data.users) && data.users.length > 0) {
+          appData.users = data.users;
+          try {
+            localStorage.setItem("weibel_vocab_v2", JSON.stringify({ users: appData.users }));
+          } catch (_) {}
+          renderProfiles();
+          if (state.currentUser) {
+            const refreshed = appData.users.find(u => u.id === state.currentUser.id);
+            if (refreshed) {
+              state.currentUser = refreshed;
+              document.getElementById("dashUserPoints").textContent = `${Math.round(refreshed.points)} pts`;
+            }
+          }
+        }
+      } else {
+        saveState();
+      }
+    });
+  }
+
+  let pinQueue = [];
+  let pinCallback = null;
+
+  function requestPins(usersList, onSuccess) {
+    pinQueue = [...usersList];
+    pinCallback = onSuccess;
+    showNextPinPrompt();
+  }
+
+  function showNextPinPrompt() {
+    if (pinQueue.length === 0) {
+      closePinModal();
+      if (pinCallback) pinCallback();
+      return;
+    }
+    const targetUser = pinQueue[0];
+    if (!targetUser || !targetUser.pin) {
+      pinQueue.shift();
+      showNextPinPrompt();
+      return;
+    }
+    document.getElementById("pinModalTitle").textContent = `Code PIN — ${targetUser.name}`;
+    document.getElementById("pinModalDesc").textContent = `Entre le code PIN de ${targetUser.name} pour continuer.`;
+    const inp = document.getElementById("pinInputField");
+    inp.value = "";
+    document.getElementById("pinErrorMsg").textContent = "";
+    document.getElementById("pinModal").classList.add("open");
+    setTimeout(() => inp.focus(), 60);
+  }
+
+  function submitPinModal() {
+    const targetUser = pinQueue[0];
+    const entered = document.getElementById("pinInputField").value.trim();
+    if (entered === String(targetUser.pin)) {
+      pinQueue.shift();
+      showNextPinPrompt();
+    } else {
+      document.getElementById("pinErrorMsg").textContent = "Code PIN incorrect. Réessaie.";
+      document.getElementById("pinInputField").value = "";
+      document.getElementById("pinInputField").focus();
+    }
+  }
+
+  function closePinModal() {
+    document.getElementById("pinModal").classList.remove("open");
+    pinQueue = [];
+  }
+
+  function renderProfiles() {
+    const grid = document.getElementById("profilesGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    appData.users.forEach(user => {
+      const btn = document.createElement("div");
+      btn.className = "profile-btn";
+      btn.innerHTML = `
+        <div class="profile-avatar">${user.avatar || "👤"}</div>
+        <div class="profile-name">${user.name}</div>
+        <div class="profile-meta">${user.grade} • Coeff ${Math.round(user.multiplierCurrentYear * 100)}%</div>
+        <div class="profile-score">${Math.round(user.points)} pts</div>
+      `;
+      btn.onclick = () => {
+        requestPins([user], () => loginUser(user.id));
+      };
+      grid.appendChild(btn);
+    });
+  }
+
+  function loginUser(userId) {
+    state.currentUser = appData.users.find(u => u.id === userId);
+    state.selectedLessons = [];
+    hideAllScreens();
+    document.getElementById("screenDashboard").classList.remove("hidden");
+    document.getElementById("dashUserName").textContent = `${state.currentUser.avatar} ${state.currentUser.name}`;
+    document.getElementById("dashUserMeta").textContent = `Degré ${state.currentUser.grade} • Coeff année : ${Math.round(state.currentUser.multiplierCurrentYear * 100)}%`;
+    document.getElementById("dashUserPoints").textContent = `${Math.round(state.currentUser.points)} pts`;
+    renderDashboardLessons();
+  }
+
+  function logoutUser() {
+    state.currentUser = null;
+    hideAllScreens();
+    document.getElementById("screenProfiles").classList.remove("hidden");
+    renderProfiles();
+  }
+
+  function hideAllScreens() {
+    ["screenProfiles", "screenDashboard", "screenVerbsSetup", "screenDuelSetup", "screenGame", "screenAlphabet", "screenMemory", "screenAdmin"]
+      .forEach(id => document.getElementById(id).classList.add("hidden"));
+  }
+
+  function backToDashboard() {
+    if (!state.currentUser) {
+      logoutUser();
+      return;
+    }
+    hideAllScreens();
+    document.getElementById("screenDashboard").classList.remove("hidden");
+    document.getElementById("dashUserPoints").textContent = `${Math.round(state.currentUser.points)} pts`;
+    renderDashboardLessons();
+  }
+
+  function getActiveLangFilter(selectedIds) {
+    if (selectedIds.length === 0) return null;
+    const first = appData.catalog.lessons.find(l => l.id === selectedIds[0]);
+    return first ? first.lang : null;
+  }
+
+  function renderDashboardLessons() {
+    const container = document.getElementById("dashboardLessonList");
+    container.innerHTML = "";
+    const vocabLessons = appData.catalog.lessons.filter(l => l.lang !== "fr");
+    const lockedLang = getActiveLangFilter(state.selectedLessons);
+
+    vocabLessons.forEach(lesson => {
+      const isAllowed = state.currentUser.allowedLessons.includes(lesson.id);
+      if (!isAllowed) return;
+
+      const isSelected = state.selectedLessons.includes(lesson.id);
+      const wrongLang = lockedLang && lesson.lang !== lockedLang;
+
+      const div = document.createElement("div");
+      div.className = `lesson-item ${isSelected ? "selected" : ""} ${wrongLang ? "disabled" : ""}`;
+      div.innerHTML = `
+        <div>
+          <div style="font-weight:700;">${lesson.title}</div>
+          <div class="text-muted">Degré ${lesson.grade}</div>
+        </div>
+        <span class="badge ${lesson.lang === "de" ? "badge-de" : "badge-en"}">${lesson.langLabel} • ${lesson.grade}</span>
+      `;
+      if (!wrongLang) {
+        div.onclick = () => {
+          if (isSelected) {
+            state.selectedLessons = state.selectedLessons.filter(id => id !== lesson.id);
+          } else {
+            state.selectedLessons.push(lesson.id);
+          }
+          renderDashboardLessons();
+        };
+      }
+      container.appendChild(div);
+    });
+  }
+
+  function clearLessonSelection() {
+    state.selectedLessons = [];
+    renderDashboardLessons();
+  }
+
+  function selectMode(mode) {
+    if (mode === "verbs") {
+      openVerbsSetup();
+    } else if (mode === "alphabet") {
+      openAlphabetGame();
+    } else {
+      startVocabGame(mode);
+    }
+  }
+
+  function computePointsEarned(user, lessonGrade, basePoints) {
+    let mult = user.multiplierOther;
+    if (user.grade === "Parent" || lessonGrade === user.grade || lessonGrade === "5P-7P") {
+      mult = user.multiplierCurrentYear;
+    }
+    return Math.max(1, Math.round(basePoints * mult));
+  }
+
+  function startVocabGame(mode) {
+    if (state.selectedLessons.length === 0) {
+      alert("Sélectionne au moins une leçon ci-dessous avant de démarrer.");
+      return;
+    }
+    let pool = [];
+    state.selectedLessons.forEach(lessonId => {
+      const meta = appData.catalog.lessons.find(l => l.id === lessonId);
+      const items = appData.loadedFiles[lessonId] || [];
+      items.forEach(item => {
+        pool.push({
+          ...item,
+          lessonTitle: meta.title,
+          lessonGrade: meta.grade,
+          langLabel: meta.langLabel
+        });
+      });
+    });
+
+    if (pool.length === 0) return;
+
+    state.gameMode = mode;
+    state.questions = shuffleArray(pool);
+    state.qIndex = 0;
+
+    hideAllScreens();
+    document.getElementById("screenGame").classList.remove("hidden");
+    document.getElementById("duelScoreBar").classList.add("hidden");
+    renderCurrentQuestion();
+  }
+
+  function renderCurrentQuestion() {
+    const q = state.questions[state.qIndex];
+    state.answered = false;
+    state.hintUsed = false;
+    state.fcFlipped = false;
+
+    document.getElementById("gameLangBadge").textContent = `${q.langLabel || "Français"} • ${q.lessonGrade || ""}`;
+    document.getElementById("gameProgressText").textContent = `Question ${state.qIndex + 1} / ${state.questions.length}`;
+
+    if (state.gameMode === "duel") {
+      const p1 = state.duelP1;
+      const p2 = state.duelP2;
+      document.getElementById("duelScoreBar").classList.remove("hidden");
+      document.getElementById("duelP1ScoreLabel").textContent = `${p1.name} : ${state.duelScores[0]} pts`;
+      document.getElementById("duelP2ScoreLabel").textContent = `${p2.name} : ${state.duelScores[1]} pts`;
+      const activePlayer = state.duelTurn === 0 ? p1 : p2;
+      document.getElementById("duelTurnBadge").textContent = `Tour de ${activePlayer.name}`;
+    } else {
+      document.getElementById("duelScoreBar").classList.add("hidden");
+    }
+
+    if (state.gameMode === "flashcards") {
+      document.getElementById("playFlashcardArea").classList.remove("hidden");
+      document.getElementById("playInputArea").classList.add("hidden");
+
+      document.getElementById("fcMainText").textContent = q.fr;
+      document.getElementById("fcPromptHint").textContent = "Clique sur la carte pour révéler et écouter";
+      document.getElementById("fcExtraText").textContent = "";
+      document.getElementById("fcFeedback").classList.add("hidden");
+      document.getElementById("fcNextRow").classList.add("hidden");
+      document.getElementById("btnFcWrong").disabled = false;
+      document.getElementById("btnFcRight").disabled = false;
+    } else {
+      document.getElementById("playFlashcardArea").classList.add("hidden");
+      document.getElementById("playInputArea").classList.remove("hidden");
+
+      const inp = document.getElementById("userAnswerInput");
+      inp.value = "";
+      inp.disabled = false;
+
+      document.getElementById("inputHintDisplay").textContent = "";
+      document.getElementById("inputFeedback").classList.add("hidden");
+      document.getElementById("inputNextRow").classList.add("hidden");
+      document.getElementById("btnValidateInput").disabled = false;
+      document.getElementById("btnHint").disabled = false;
+
+      if (state.gameMode === "verbs") {
+        document.getElementById("btnSpeakInput").classList.add("hidden");
+        renderVerbQuestion(q);
+      } else {
+        document.getElementById("btnSpeakInput").classList.remove("hidden");
+        document.getElementById("inputInstruction").textContent = `Traduis en ${q.langLabel} (${q.lessonTitle}) :`;
+        document.getElementById("inputPromptText").textContent = q.fr;
+      }
+      setTimeout(() => inp.focus(), 50);
+    }
+  }
+
+  function flipFlashcard() {
+    const q = state.questions[state.qIndex];
+    state.fcFlipped = !state.fcFlipped;
+    if (state.fcFlipped) {
+      document.getElementById("fcMainText").textContent = q.target;
+      document.getElementById("fcPromptHint").textContent = q.fr;
+      document.getElementById("fcExtraText").textContent = q.hint || "";
+      speakText(q.target, q.langCode);
+    } else {
+      document.getElementById("fcMainText").textContent = q.fr;
+      document.getElementById("fcPromptHint").textContent = "Clique sur la carte pour révéler";
+      document.getElementById("fcExtraText").textContent = "";
+    }
+  }
+
+  function answerFlashcard(knewIt) {
+    if (state.answered) return;
+    state.answered = true;
+    const q = state.questions[state.qIndex];
+
+    document.getElementById("fcMainText").textContent = q.target;
+    document.getElementById("fcPromptHint").textContent = q.fr;
+    document.getElementById("btnFcWrong").disabled = true;
+    document.getElementById("btnFcRight").disabled = true;
+
+    const fb = document.getElementById("fcFeedback");
+    fb.classList.remove("hidden", "feedback-ok", "feedback-ko");
+
+    if (knewIt) {
+      const pts = computePointsEarned(state.currentUser, q.lessonGrade, 2);
+      state.currentUser.points += pts;
+      saveState();
+      fb.classList.add("feedback-ok");
+      fb.innerHTML = `✅ Bravo ! <strong>${q.fr}</strong> = <strong>${q.target}</strong> (+${pts} pts)`;
+    } else {
+      fb.classList.add("feedback-ko");
+      fb.innerHTML = `❌ À retenir : <strong>${q.fr}</strong> se dit <strong>${q.target}</strong>.`;
+    }
+    document.getElementById("fcNextRow").classList.remove("hidden");
+  }
+
+  function useHint() {
+    if (state.answered || state.hintUsed) return;
+    state.hintUsed = true;
+    document.getElementById("btnHint").disabled = true;
+    const q = state.questions[state.qIndex];
+
+    if (state.gameMode === "verbs") {
+      document.getElementById("inputHintDisplay").textContent =
+        `Indice : Verbe « ${q.infinitive} » (${q.tense}) — commence par « ${q.answer.slice(0, 2)}... »`;
+    } else {
+      document.getElementById("inputHintDisplay").textContent =
+        `Indice : ${q.hint || ""} (commence par « ${q.target.slice(0, 2)}... »)`;
+    }
+  }
+
+  function checkTextAnswer() {
+    if (state.answered) return;
+    const inp = document.getElementById("userAnswerInput");
+    const rawUser = inp.value.trim();
+    if (!rawUser) {
+      inp.focus();
+      return;
+    }
+
+    state.answered = true;
+    inp.disabled = true;
+    document.getElementById("btnValidateInput").disabled = true;
+    document.getElementById("btnHint").disabled = true;
+
+    const q = state.questions[state.qIndex];
+    const fb = document.getElementById("inputFeedback");
+    fb.classList.remove("hidden", "feedback-ok", "feedback-ko");
+
+    if (state.gameMode === "verbs") {
+      evaluateVerbAnswer(q, rawUser, fb);
+    } else {
+      const expected = q.target.trim();
+      const isRight = normalizeStr(rawUser) === normalizeStr(expected);
+      speakText(expected, q.langCode);
+
+      const activePlayer = state.gameMode === "duel"
+        ? (state.duelTurn === 0 ? state.duelP1 : state.duelP2)
+        : state.currentUser;
+
+      if (isRight) {
+        const base = state.hintUsed ? 1 : 3;
+        const pts = computePointsEarned(activePlayer, q.lessonGrade, base);
+        activePlayer.points += pts;
+        if (state.gameMode === "duel") {
+          state.duelScores[state.duelTurn] += pts;
+        }
+        saveState();
+        fb.classList.add("feedback-ok");
+        fb.innerHTML = `✅ Exact ! Ta réponse : <strong>${escapeHtml(rawUser)}</strong> (+${pts} pts)`;
+      } else {
+        fb.classList.add("feedback-ko");
+        fb.innerHTML = `
+          ❌ Ce n'est pas tout à fait juste.<br>
+          Ta réponse : <strong>${escapeHtml(rawUser)}</strong><br>
+          Bonne réponse : <strong>${escapeHtml(expected)}</strong>
+        `;
+      }
+    }
+
+    document.getElementById("inputNextRow").classList.remove("hidden");
+  }
+
+  function nextQuestion() {
+    if (state.gameMode === "duel") {
+      state.duelTurn = state.duelTurn === 0 ? 1 : 0;
+    }
+    state.qIndex++;
+    if (state.qIndex >= state.questions.length) {
+      finishGameSummary();
+    } else {
+      renderCurrentQuestion();
+    }
+  }
+
+  function finishGameSummary() {
+    if (state.gameMode === "duel") {
+      const p1 = state.duelP1;
+      const p2 = state.duelP2;
+      alert(`Fin du Duel !\n${p1.name} : ${state.duelScores[0]} pts\n${p2.name} : ${state.duelScores[1]} pts`);
+      logoutUser();
+    } else {
+      alert(`Série terminée ! Ton total est maintenant de ${Math.round(state.currentUser.points)} pts.`);
+      backToDashboard();
+    }
+  }
+
+  function exitGame() {
+    if (state.currentUser) {
+      backToDashboard();
+    } else {
+      logoutUser();
+    }
+  }
+
+  function openVerbsSetup() {
+    hideAllScreens();
+    document.getElementById("screenVerbsSetup").classList.remove("hidden");
+
+    const verbData = appData.loadedFiles["fr-verbes"] || FALLBACK_DATA["fr-verbes"];
+    const userGrade = state.currentUser.grade;
+
+    const availableVerbs = verbData.verbs.filter(v =>
+      userGrade === "Parent" || !v.grades || v.grades.includes(userGrade)
+    );
+
+    const availableTenses = verbData.tenses
+      .filter(t => {
+        if (typeof t === "string") return true;
+        return userGrade === "Parent" || !t.grades || t.grades.includes(userGrade);
+      })
+      .map(t => (typeof t === "string" ? t : t.name));
+
+    state.selectedTenses = state.selectedTenses.filter(t => availableTenses.includes(t));
+    if (state.selectedTenses.length === 0 && availableTenses.length > 0) {
+      state.selectedTenses = [availableTenses[0]];
+    }
+
+    if (state.selectedVerbs.length === 0 && availableVerbs.length > 0) {
+      state.selectedVerbs = [availableVerbs[0].infinitive];
+    }
+
+    const vContainer = document.getElementById("verbSelectorChips");
+    vContainer.innerHTML = "";
+    availableVerbs.forEach(v => {
+      const chip = document.createElement("div");
+      const active = state.selectedVerbs.includes(v.infinitive);
+      chip.className = `chip ${active ? "active" : ""}`;
+      chip.textContent = v.infinitive;
+      chip.onclick = () => {
+        if (state.selectedVerbs.includes(v.infinitive)) {
+          state.selectedVerbs = state.selectedVerbs.filter(x => x !== v.infinitive);
+        } else {
+          state.selectedVerbs.push(v.infinitive);
+        }
+        openVerbsSetup();
+      };
+      vContainer.appendChild(chip);
+    });
+
+    const tContainer = document.getElementById("tenseSelectorChips");
+    tContainer.innerHTML = "";
+    availableTenses.forEach(t => {
+      const chip = document.createElement("div");
+      const active = state.selectedTenses.includes(t);
+      chip.className = `chip ${active ? "active" : ""}`;
+      chip.textContent = t;
+      chip.onclick = () => {
+        if (state.selectedTenses.includes(t)) {
+          state.selectedTenses = state.selectedTenses.filter(x => x !== t);
+        } else {
+          state.selectedTenses.push(t);
+        }
+        openVerbsSetup();
+      };
+      tContainer.appendChild(chip);
+    });
+  }
+
+  function toggleAllVerbs(selectAll) {
+    const verbData = appData.loadedFiles["fr-verbes"] || FALLBACK_DATA["fr-verbes"];
+    const userGrade = state.currentUser.grade;
+    const availableVerbs = verbData.verbs.filter(v =>
+      userGrade === "Parent" || !v.grades || v.grades.includes(userGrade)
+    );
+    state.selectedVerbs = selectAll ? availableVerbs.map(v => v.infinitive) : [];
+    openVerbsSetup();
+  }
+
+  function setVerbDifficulty(diff) {
+    state.verbDifficulty = diff;
+    document.querySelectorAll("#verbDifficultyChips .chip").forEach(el => {
+      el.classList.toggle("active", el.dataset.diff === diff);
+    });
+  }
+
+  function startVerbsExercise() {
+    if (state.selectedVerbs.length === 0 || state.selectedTenses.length === 0) {
+      alert("Choisis au moins un verbe et un temps.");
+      return;
+    }
+    const verbData = appData.loadedFiles["fr-verbes"] || FALLBACK_DATA["fr-verbes"];
+    let pool = [];
+
+    verbData.verbs.forEach(v => {
+      if (!state.selectedVerbs.includes(v.infinitive)) return;
+      v.items.forEach(item => {
+        if (state.selectedTenses.includes(item.tense)) {
+          pool.push({
+            ...item,
+            infinitive: v.infinitive,
+            langLabel: "Français",
+            lessonGrade: state.currentUser.grade
+          });
+        }
+      });
+    });
+
+    if (pool.length === 0) {
+      alert("Aucune phrase disponible pour cette combinaison verbe / temps.");
+      return;
+    }
+
+    state.gameMode = "verbs";
+    state.questions = shuffleArray(pool);
+    state.qIndex = 0;
+
+    hideAllScreens();
+    document.getElementById("screenGame").classList.remove("hidden");
+    renderCurrentQuestion();
+  }
+
+  function renderVerbQuestion(q) {
+    const diff = state.verbDifficulty;
+    let promptHelper = "";
+    if (diff === "easy") {
+      document.getElementById("inputInstruction").textContent = "Niveau Facile — Conjugue le verbe au temps indiqué :";
+      promptHelper = `(${q.infinitive}, ${q.tense})`;
+    } else if (diff === "medium") {
+      document.getElementById("inputInstruction").textContent = "Niveau Médium — Trouve le temps grâce à la phrase :";
+      promptHelper = `(${q.infinitive})`;
+    } else {
+      document.getElementById("inputInstruction").textContent = "Niveau Hard — Trouve le verbe et le bon temps :";
+      promptHelper = `( ? )`;
+    }
+
+    document.getElementById("inputPromptText").innerHTML =
+      `${escapeHtml(q.beforeBlank)}<span style="border-bottom:2.5px solid var(--primary); padding:0 14px; color:var(--primary); font-weight:700;">______ ${escapeHtml(promptHelper)}</span>${escapeHtml(q.afterBlank)}`;
+  }
+
+  function formatHighlightedSentence(q) {
+    let full = `${q.beforeBlank}[[VERB]]${q.afterBlank}`;
+    if (q.subjectText && !q.subjectText.startsWith("impératif")) {
+      const reSubj = new RegExp(`\\b(${escapeRegExp(q.subjectText)})\\b`, "i");
+      full = full.replace(reSubj, `<span class="hl-sujet" title="Sujet">$1</span>`);
+    }
+    if (q.timeClueText) {
+      const reTime = new RegExp(`\\b(${escapeRegExp(q.timeClueText)})\\b`, "i");
+      full = full.replace(reTime, `<span class="hl-temps" title="Indice de temps">$1</span>`);
+    }
+    full = full.replace("[[VERB]]", `<span class="hl-verbe-ok">${escapeHtml(q.answer)}</span>`);
+    return full;
+  }
+
+  function evaluateVerbAnswer(q, rawUser, fb) {
+    const isRight = normalizeStr(rawUser) === normalizeStr(q.answer);
+    const basePts = state.verbDifficulty === "hard" ? 5 : (state.verbDifficulty === "medium" ? 4 : 3);
+    const finalBase = state.hintUsed ? Math.max(1, basePts - 1) : basePts;
+    const highlighted = formatHighlightedSentence(q);
+
+    if (isRight) {
+      const pts = computePointsEarned(state.currentUser, q.lessonGrade, finalBase);
+      state.currentUser.points += pts;
+      saveState();
+      fb.classList.add("feedback-ok");
+      fb.innerHTML = `
+        ✅ Bravo ! (+${pts} pts)<br>
+        <div style="margin-top:8px; font-size:1.05rem;">${highlighted}</div>
+        <div style="margin-top:6px; font-size:0.84rem;">
+          <span class="hl-sujet">Sujet (${escapeHtml(q.subjectText)})</span> • <span class="hl-temps">Indice de temps (${q.tense})</span> • Verbe : <strong>${q.infinitive}</strong>
+        </div>
+      `;
+    } else {
+      fb.classList.add("feedback-ko");
+      fb.innerHTML = `
+        ❌ Incorrect.<br>
+        Ta réponse : <strong>${escapeHtml(rawUser)}</strong><br>
+        Bonne réponse : <strong>${escapeHtml(q.answer)}</strong> (verbe <strong>${q.infinitive}</strong>, ${q.tense})<br>
+        <div style="margin-top:8px; font-size:1.05rem; color:var(--text);">${highlighted}</div>
+        <div style="margin-top:6px; font-size:0.84rem; color:var(--text);">
+          <span class="hl-sujet">Sujet (${escapeHtml(q.subjectText)})</span> • <span class="hl-temps">Indice qui donne le temps</span>
+        </div>
+      `;
+    }
+  }
+
+  const ALPHABET_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+  function openAlphabetGame() {
+    hideAllScreens();
+    document.getElementById("screenAlphabet").classList.remove("hidden");
+    renderAlphaGrid();
+    nextAlphaRound();
+  }
+
+  function setAlphaLang(langCode) {
+    state.alphaLang = langCode;
+    document.getElementById("alphaLangDe").classList.toggle("active", langCode === "de-DE");
+    document.getElementById("alphaLangEn").classList.toggle("active", langCode === "en-GB");
+    nextAlphaRound();
+  }
+
+  function renderAlphaGrid() {
+    const grid = document.getElementById("alphaGrid");
+    grid.innerHTML = "";
+    ALPHABET_LETTERS.forEach(letter => {
+      const tile = document.createElement("div");
+      tile.className = "alpha-tile";
+      tile.textContent = letter;
+      tile.onclick = () => checkAlphaChoice(letter);
+      grid.appendChild(tile);
+    });
+  }
+
+  function nextAlphaRound() {
+    state.alphaTarget = ALPHABET_LETTERS[Math.floor(Math.random() * ALPHABET_LETTERS.length)];
+    state.alphaAnswered = false;
+    document.getElementById("btnNextAlpha").classList.add("hidden");
+
+    const bubble = document.getElementById("alphaFeedbackBubble");
+    bubble.className = "feedback-box feedback-info";
+    bubble.innerHTML = `🔊 Écoute bien la lettre prononcée en <strong>${state.alphaLang === "de-DE" ? "Allemand" : "Anglais"}</strong> et clique sur la lettre correspondante.`;
+
+    playAlphaTarget();
+  }
+
+  function playAlphaTarget() {
+    speakText(state.alphaTarget.toLowerCase(), state.alphaLang);
+  }
+
+  function checkAlphaChoice(chosenLetter) {
+    if (state.alphaAnswered) return;
+    state.alphaAnswered = true;
+    const bubble = document.getElementById("alphaFeedbackBubble");
+    bubble.classList.remove("feedback-info", "feedback-ok", "feedback-ko");
+
+    if (chosenLetter === state.alphaTarget) {
+      const pts = computePointsEarned(state.currentUser, state.currentUser.grade, 1);
+      state.currentUser.points += pts;
+      saveState();
+      bubble.classList.add("feedback-ok");
+      bubble.innerHTML = `✅ <strong>Juste !</strong> La lettre entendue était bien le <strong>${state.alphaTarget}</strong> (+${pts} pt).`;
+    } else {
+      bubble.classList.add("feedback-ko");
+      bubble.innerHTML = `❌ <strong>Faux !</strong> Tu as cliqué sur <strong>${chosenLetter}</strong>, mais la lettre entendue était le <strong>${state.alphaTarget}</strong>.`;
+    }
+    document.getElementById("btnNextAlpha").classList.remove("hidden");
+  }
+
+  let duelSelectedLessons = [];
+
+  function openDuelSetup(mode) {
+    state.duelSetupMode = mode;
+    duelSelectedLessons = [];
+    hideAllScreens();
+    document.getElementById("screenDuelSetup").classList.remove("hidden");
+
+    const isMem = mode === "memory";
+    document.getElementById("duelSetupTitle").textContent = isMem ? "🧠 Configuration Memory" : "⚔️ Configuration Duel";
+    document.getElementById("duelModeTypeRow").classList.toggle("hidden", !isMem);
+
+    if (isMem) {
+      setMemoryPlayers(1);
+    } else {
+      document.getElementById("duelP2Wrapper").classList.remove("hidden");
+    }
+
+    const s1 = document.getElementById("duelP1Select");
+    const s2 = document.getElementById("duelP2Select");
+    s1.innerHTML = "";
+    s2.innerHTML = "";
+
+    appData.users.forEach((u, idx) => {
+      s1.add(new Option(`${u.name} (${u.grade})`, u.id));
+      s2.add(new Option(`${u.name} (${u.grade})`, u.id));
+      if (state.currentUser && u.id === state.currentUser.id) {
+        s1.selectedIndex = idx;
+      }
+    });
+    if (s2.options.length > 1 && s2.selectedIndex === s1.selectedIndex) {
+      s2.selectedIndex = s1.selectedIndex === 0 ? 1 : 0;
+    }
+
+    renderDuelLessons();
+  }
+
+  function setMemoryPlayers(count) {
+    state.memoryPlayersCount = count;
+    document.getElementById("chipMemSolo").classList.toggle("active", count === 1);
+    document.getElementById("chipMemDuel").classList.toggle("active", count === 2);
+    document.getElementById("duelP2Wrapper").classList.toggle("hidden", count === 1);
+    renderDuelLessons();
+  }
+
+  function cancelDuelSetup() {
+    if (state.currentUser) backToDashboard();
+    else logoutUser();
+  }
+
+  function renderDuelLessons() {
+    const p1 = appData.users.find(u => u.id === document.getElementById("duelP1Select").value);
+    const isTwoPlayers = state.duelSetupMode === "duel" || state.memoryPlayersCount === 2;
+    const p2 = isTwoPlayers ? appData.users.find(u => u.id === document.getElementById("duelP2Select").value) : null;
+
+    const notice = document.getElementById("duelFilterNotice");
+    if (isTwoPlayers && p1 && p2) {
+      const weakest = p1.levelRank <= p2.levelRank ? p1 : p2;
+      notice.textContent = `Filtrage automatique selon le niveau de ${weakest.name} (${weakest.grade}) pour un duel équitable.`;
+    } else if (p1) {
+      notice.textContent = `Leçons disponibles pour ${p1.name} (${p1.grade}).`;
+    }
+
+    const container = document.getElementById("duelLessonList");
+    container.innerHTML = "";
+    const vocabLessons = appData.catalog.lessons.filter(l => l.lang !== "fr");
+    const lockedLang = getActiveLangFilter(duelSelectedLessons);
+
+    vocabLessons.forEach(lesson => {
+      const okP1 = p1 && p1.allowedLessons.includes(lesson.id);
+      const okP2 = !isTwoPlayers || (p2 && p2.allowedLessons.includes(lesson.id));
+      if (!okP1 || !okP2) return;
+
+      const isSelected = duelSelectedLessons.includes(lesson.id);
+      const wrongLang = lockedLang && lesson.lang !== lockedLang;
+
+      const div = document.createElement("div");
+      div.className = `lesson-item ${isSelected ? "selected" : ""} ${wrongLang ? "disabled" : ""}`;
+      div.innerHTML = `
+        <div>
+          <div style="font-weight:700;">${lesson.title}</div>
+          <div class="text-muted">Degré ${lesson.grade}</div>
+        </div>
+        <span class="badge ${lesson.lang === "de" ? "badge-de" : "badge-en"}">${lesson.langLabel} • ${lesson.grade}</span>
+      `;
+      if (!wrongLang) {
+        div.onclick = () => {
+          if (isSelected) {
+            duelSelectedLessons = duelSelectedLessons.filter(id => id !== lesson.id);
+          } else {
+            duelSelectedLessons.push(lesson.id);
+          }
+          renderDuelLessons();
+        };
+      }
+      container.appendChild(div);
+    });
+  }
+
+  function validateAndLaunchDuel() {
+    if (duelSelectedLessons.length === 0) {
+      alert("Choisis au moins une leçon pour la partie.");
+      return;
+    }
+    const p1 = appData.users.find(u => u.id === document.getElementById("duelP1Select").value);
+    const isTwoPlayers = state.duelSetupMode === "duel" || state.memoryPlayersCount === 2;
+    const p2 = isTwoPlayers ? appData.users.find(u => u.id === document.getElementById("duelP2Select").value) : null;
+
+    if (isTwoPlayers && p1.id === p2.id) {
+      alert("Choisis deux joueurs différents pour un duel.");
+      return;
+    }
+
+    const playersToAuth = isTwoPlayers ? [p1, p2] : [p1];
+    requestPins(playersToAuth, () => {
+      let pool = [];
+      duelSelectedLessons.forEach(id => {
+        const meta = appData.catalog.lessons.find(l => l.id === id);
+        (appData.loadedFiles[id] || []).forEach(item => {
+          pool.push({
+            ...item,
+            lessonTitle: meta.title,
+            lessonGrade: meta.grade,
+            langLabel: meta.langLabel
+          });
+        });
+      });
+
+      if (state.duelSetupMode === "duel") {
+        state.gameMode = "duel";
+        state.duelP1 = p1;
+        state.duelP2 = p2;
+        state.duelScores = [0, 0];
+        state.duelTurn = 0;
+        state.questions = shuffleArray(pool).slice(0, 10);
+        state.qIndex = 0;
+
+        hideAllScreens();
+        document.getElementById("screenGame").classList.remove("hidden");
+        renderCurrentQuestion();
+      } else {
+        startMemoryGame(p1, isTwoPlayers ? p2 : null, pool);
+      }
+    });
+  }
+
+  function startMemoryGame(p1, p2, pool) {
+    const selectedPairs = shuffleArray(pool).slice(0, 6);
+    let cards = [];
+    selectedPairs.forEach((pair, idx) => {
+      cards.push({ pairId: idx, text: pair.fr, side: "fr", langCode: "fr-FR", revealed: false, matched: false });
+      cards.push({ pairId: idx, text: pair.target, side: "target", langCode: pair.langCode, revealed: false, matched: false });
+    });
+
+    state.duelP1 = p1;
+    state.duelP2 = p2;
+    state.memCards = shuffleArray(cards);
+    state.memFlippedIndices = [];
+    state.memLocked = false;
+    state.memScores = [0, 0];
+    state.memTurn = 0;
+
+    hideAllScreens();
+    document.getElementById("screenMemory").classList.remove("hidden");
+    document.getElementById("memContinueRow").classList.add("hidden");
+    document.getElementById("memFeedback").className = "feedback-box feedback-info";
+    document.getElementById("memFeedback").textContent = "Retourne deux cartes correspondantes.";
+    renderMemoryBoard();
+  }
+
+  function renderMemoryBoard() {
+    const p1 = state.duelP1;
+    const p2 = state.duelP2;
+    document.getElementById("memP1Info").textContent = `${p1.name} : ${state.memScores[0]} paires`;
+    document.getElementById("memP2Info").textContent = p2 ? `${p2.name} : ${state.memScores[1]} paires` : "";
+    const activePlayer = (p2 && state.memTurn === 1) ? p2 : p1;
+    document.getElementById("memTurnInfo").textContent = `Tour de ${activePlayer.name}`;
+
+    const grid = document.getElementById("memoryGrid");
+    grid.innerHTML = "";
+    state.memCards.forEach((card, index) => {
+      const div = document.createElement("div");
+      div.className = `mem-card ${card.revealed ? "revealed" : ""} ${card.matched ? "matched" : ""}`;
+      div.textContent = (card.revealed || card.matched) ? card.text : "?";
+      div.onclick = () => onMemoryCardClick(index);
+      grid.appendChild(div);
+    });
+  }
+
+  function onMemoryCardClick(index) {
+    if (state.memLocked) return;
+    const card = state.memCards[index];
+    if (card.revealed || card.matched) return;
+
+    card.revealed = true;
+    if (card.side === "target") {
+      speakText(card.text, card.langCode);
+    }
+    state.memFlippedIndices.push(index);
+    renderMemoryBoard();
+
+    if (state.memFlippedIndices.length === 2) {
+      const [i1, i2] = state.memFlippedIndices;
+      const c1 = state.memCards[i1];
+      const c2 = state.memCards[i2];
+      const fb = document.getElementById("memFeedback");
+
+      if (c1.pairId === c2.pairId) {
+        c1.matched = true;
+        c2.matched = true;
+        state.memFlippedIndices = [];
+        state.memScores[state.memTurn]++;
+
+        const winner = (state.duelP2 && state.memTurn === 1) ? state.duelP2 : state.duelP1;
+        const pts = computePointsEarned(winner, winner.grade, 2);
+        winner.points += pts;
+        saveState();
+
+        fb.className = "feedback-box feedback-ok";
+        fb.innerHTML = `✅ Paire trouvée par <strong>${winner.name}</strong> : <strong>${c1.text}</strong> ↔ <strong>${c2.text}</strong> (+${pts} pts)`;
+        renderMemoryBoard();
+
+        if (state.memCards.every(c => c.matched)) {
+          setTimeout(() => {
+            alert("Bravo, toutes les paires ont été trouvées !");
+            exitGame();
+          }, 300);
+        }
+      } else {
+        state.memLocked = true;
+        fb.className = "feedback-box feedback-ko";
+        fb.innerHTML = `❌ Pas identiques : <strong>${c1.text}</strong> et <strong>${c2.text}</strong>. Clique sur Continuer quand tu as mémorisé.`;
+        document.getElementById("memContinueRow").classList.remove("hidden");
+      }
+    }
+  }
+
+  function acknowledgeMemoryMismatch() {
+    state.memFlippedIndices.forEach(idx => {
+      state.memCards[idx].revealed = false;
+    });
+    state.memFlippedIndices = [];
+    state.memLocked = false;
+    if (state.duelP2) {
+      state.memTurn = state.memTurn === 0 ? 1 : 0;
+    }
+    document.getElementById("memContinueRow").classList.add("hidden");
+    document.getElementById("memFeedback").className = "feedback-box feedback-info";
+    document.getElementById("memFeedback").textContent = "À toi de jouer !";
+    renderMemoryBoard();
+  }
+
+  function openAdminAuth() {
+    const parents = appData.users.filter(u => u.grade === "Parent");
+    const adminUser = parents.find(u => u.id === "cedric") || parents[0];
+    requestPins([adminUser], () => {
+      hideAllScreens();
+      document.getElementById("screenAdmin").classList.remove("hidden");
+      renderAdminUsers();
+    });
+  }
+
+  function closeAdmin() {
+    hideAllScreens();
+    document.getElementById("screenProfiles").classList.remove("hidden");
+    renderProfiles();
+  }
+
+  function renderAdminUsers() {
+    const container = document.getElementById("adminUsersList");
+    container.innerHTML = "";
+    const allLessons = appData.catalog.lessons;
+
+    appData.users.forEach((user, uIdx) => {
+      const box = document.createElement("div");
+      box.style.cssText = "border:1.5px solid var(--border); border-radius:12px; padding:12px; background:#fff;";
+
+      let lessonsCheckboxes = allLessons.map(l => {
+        const checked = user.allowedLessons.includes(l.id) ? "checked" : "";
+        return `
+          <label style="display:inline-flex; align-items:center; gap:5px; margin-right:10px; font-size:0.84rem;">
+            <input type="checkbox" ${checked} onchange="toggleUserLesson(${uIdx}, '${l.id}', this.checked)" />
+            ${l.title}
+          </label>
+        `;
+      }).join("");
+
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong>${user.avatar} ${user.name} (${user.grade})</strong>
+          <span class="badge">${Math.round(user.points)} pts</span>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:8px;">
+          <div>
+            <label class="text-muted">Degré</label>
+            <input type="text" value="${user.grade}" onchange="appData.users[${uIdx}].grade = this.value" />
+          </div>
+          <div>
+            <label class="text-muted">Code PIN</label>
+            <input type="text" value="${user.pin}" maxlength="6" onchange="appData.users[${uIdx}].pin = this.value.trim()" />
+          </div>
+          <div>
+            <label class="text-muted">Coeff année</label>
+            <input type="text" value="${user.multiplierCurrentYear}" onchange="appData.users[${uIdx}].multiplierCurrentYear = parseFloat(this.value) || 1" />
+          </div>
+        </div>
+        <div class="text-muted" style="margin-bottom:4px;">Leçons autorisées :</div>
+        <div>${lessonsCheckboxes}</div>
+      `;
+      container.appendChild(box);
+    });
+  }
+
+  function toggleUserLesson(userIndex, lessonId, isChecked) {
+    const list = appData.users[userIndex].allowedLessons;
+    if (isChecked && !list.includes(lessonId)) {
+      list.push(lessonId);
+    } else if (!isChecked) {
+      appData.users[userIndex].allowedLessons = list.filter(id => id !== lessonId);
+    }
+  }
+
+  function adminAddPlayer() {
+    const name = document.getElementById("newPlayerName").value.trim();
+    const grade = document.getElementById("newPlayerGrade").value.trim() || "6P";
+    const pin = document.getElementById("newPlayerPin").value.trim() || "0000";
+    const mult = parseFloat(document.getElementById("newPlayerMult").value.trim()) || 1.0;
+
+    if (!name) {
+      alert("Indique un prénom.");
+      return;
+    }
+    const rankNum = parseInt(grade, 10) || 99;
+    appData.users.push({
+      id: name.toLowerCase().replace(/[^a-z0-9]/g, "") + "_" + Date.now(),
+      name,
+      avatar: "🎯",
+      grade,
+      levelRank: rankNum,
+      pin,
+      points: 0,
+      multiplierCurrentYear: mult,
+      multiplierOther: mult,
+      allowedLessons: appData.catalog.lessons.map(l => l.id)
+    });
+
+    document.getElementById("newPlayerName").value = "";
+    document.getElementById("newPlayerPin").value = "";
+    renderAdminUsers();
+  }
+
+  async function saveAdminChanges() {
+    await saveState();
+    alert("Modifications enregistrées et synchronisées !");
+    closeAdmin();
+  }
+
+  function speakCurrentWord() {
+    const q = state.questions[state.qIndex];
+    if (q && q.target) {
+      speakText(q.target, q.langCode);
+    }
+  }
+
+  function speakText(text, langCode) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = langCode || "de-DE";
+    utter.rate = 0.92;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function normalizeStr(s) {
+    return s.toLowerCase().replace(/\s+/g, " ").trim();
+  }
+
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function escapeRegExp(s) {
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function startApp() {
+    loadLocalState();
+    renderProfiles();
+    loadModularDataSafe();
+    loadFirebaseSdkAndConnect();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startApp);
+  } else {
+    startApp();
+  }
+</script>
+</body>
+</html>
