@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Junior Langues — Deven (5P) & Ethan (7P)</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --primary: #2563eb;
+    --primary-light: #eff6ff;
+    --secondary: #10b981;
+    --accent: #f59e0b;
+    --danger: #ef4444;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --radius: 18px;
+    --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #eef4ff 0%, #f8fafc 55%, #ecfdf5 100%);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 36px;
+  }
+  header {
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 18px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--primary);
+  }
+  .profiles-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .profile-pill {
+    border: 2px solid var(--border);
+    background: #fff;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.18s ease;
+  }
+  .profile-pill.active {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary);
+    box-shadow: 0 2px 8px rgba(37,99,235,0.15);
+  }
+  .score-badge {
+    background: var(--accent);
+    color: #fff;
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+  .container {
+    max-width: 960px;
+    margin: 18px auto;
+    padding: 0 16px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin: 0 0 12px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .subject-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    border: 2px solid var(--border);
+    background: #fff;
+    border-radius: 12px;
+    padding: 9px 16px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .lessons-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    align-items: center;
+  }
+  .chip-btn {
+    border: 1.5px solid var(--border);
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .chip-btn.active {
+    background: #fef3c7;
+    border-color: var(--accent);
+    color: #92400e;
+  }
+  .lessons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 8px;
+  }
+  .lesson-item {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    user-select: none;
+  }
+  .lesson-item.checked {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+  .modes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 10px;
+  }
+  .mode-btn {
+    border: 2px solid var(--border);
+    background: #fff;
+    border-radius: 14px;
+    padding: 13px 10px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+  .mode-btn:active { transform: scale(0.97); }
+  .mode-btn.active {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+  .mode-icon { font-size: 1.45rem; }
+
+  /* Exercise Area */
+  .exercise-box {
+    min-height: 290px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .top-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-weight: 700;
+    font-size: 0.94rem;
+    cursor: pointer;
+    background: var(--primary);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn.secondary { background: #e2e8f0; color: var(--text); }
+  .btn.success { background: var(--secondary); color: #fff; }
+  .btn.warning { background: var(--accent); color: #fff; }
+  .btn.danger { background: var(--danger); color: #fff; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* Flashcard */
+  .flashcard-scene {
+    perspective: 1000px;
+    width: 100%;
+    max-width: 480px;
+    height: 210px;
+    margin: 10px auto;
+    cursor: pointer;
+  }
+  .flashcard-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.45s cubic-bezier(.4,2,.6,1);
+    transform-style: preserve-3d;
+  }
+  .flashcard-inner.no-anim { transition: none !important; }
+  .flashcard-inner.flipped { transform: rotateY(180deg); }
+  .flashcard-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 18px;
+    border: 2px solid var(--border);
+    background: #ffffff;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .flashcard-back {
+    transform: rotateY(180deg);
+    background: #f0fdf4;
+    border-color: #86efac;
+  }
+  .word-main { font-size: 1.55rem; font-weight: 800; margin-bottom: 6px; }
+  .word-sub { font-size: 0.92rem; color: var(--muted); }
+
+  /* QCM & Inputs */
+  .options-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  @media (max-width: 600px) { .options-list { grid-template-columns: 1fr; } }
+  .option-btn {
+    border: 2px solid var(--border);
+    background: #fff;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+  }
+  .option-btn.correct { background: #dcfce7; border-color: #22c55e; color: #166534; }
+  .option-btn.wrong { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+
+  .text-input {
+    width: 100%;
+    padding: 13px 15px;
+    font-size: 1.1rem;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    font-weight: 700;
+    outline: none;
+  }
+  .text-input:focus { border-color: var(--primary); }
+  .special-keys {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .key-btn {
+    border: 1.5px solid var(--border);
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  /* Clock */
+  .clock-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0;
+  }
+  svg.analog-clock {
+    width: 190px;
+    height: 190px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: var(--shadow);
+  }
+
+  /* Memory Match */
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 560px) { .memory-grid { grid-template-columns: repeat(2, 1fr); } }
+  .mem-tile {
+    border: 2px solid var(--border);
+    background: #fff;
+    border-radius: 14px;
+    padding: 14px 10px;
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.94rem;
+    cursor: pointer;
+  }
+  .mem-tile.selected { border-color: var(--primary); background: var(--primary-light); }
+  .mem-tile.matched { border-color: #22c55e; background: #dcfce7; color: #166534; opacity: 0.7; pointer-events: none; }
+  .mem-tile.wrong { border-color: #ef4444; background: #fee2e2; }
+
+  /* Sentence subject/verb tokens */
+  .token-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 14px 0;
+  }
+  .word-token {
+    border: 2px solid var(--border);
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .word-token.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary); }
+
+  /* Feedback & Mic */
+  .feedback-banner {
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    display: none;
+  }
+  .feedback-banner.ok { display: block; background: #dcfce7; color: #166534; }
+  .feedback-banner.ko { display: block; background: #fee2e2; color: #991b1b; }
+  .mic-pulse {
+    animation: pulse 1.2s infinite;
+    background: var(--danger) !important;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.5); }
+    70% { box-shadow: 0 0 0 12px rgba(239,68,68,0); }
+    100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
+  }
+  .eval-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .preset-btn {
+    border: 1.5px solid #93c5fd;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+  }
+  .preset-btn.active {
+    background: #1d4ed8;
+    color: #fff;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">🎯 Junior Langues</div>
+  <div class="profiles-bar">
+    <button class="profile-pill active" id="prof-deven" onclick="switchProfile('deven')">
+      🧒 Deven (5P) <span class="score-badge" id="score-deven">0 pts</span>
+    </button>
+    <button class="profile-pill" id="prof-ethan" onclick="switchProfile('ethan')">
+      🧑 Ethan (7P) <span class="score-badge" id="score-ethan">0 pts</span>
+    </button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Matière & Leçons -->
+  <div class="card">
+    <div class="section-title">
+      <span id="profile-heading">Programme de Deven — 5P</span>
+      <span style="font-size:0.85rem; color:var(--muted);" id="word-count-info">0 mots sélectionnés</span>
+    </div>
+
+    <div class="subject-tabs" id="subject-tabs"></div>
+
+    <div class="lessons-toolbar">
+      <button class="chip-btn" onclick="selectAllLessons()">📚 Toute l'année</button>
+      <button class="chip-btn" onclick="clearLessons()">Tout décocher</button>
+      <button class="chip-btn" id="btn-rework-only" onclick="toggleReworkFilter()">
+        ⭐ À retravailler uniquement (<span id="rework-count">0</span>)
+      </button>
+    </div>
+
+    <div class="lessons-grid" id="lessons-grid"></div>
+  </div>
+
+  <!-- Modes d'exercices -->
+  <div class="card">
+    <div class="section-title">Choisis ton activité</div>
+    <div class="modes-grid" id="modes-grid">
+      <button class="mode-btn active" data-mode="flashcards" onclick="setMode('flashcards')">
+        <span class="mode-icon">🃏</span>Cartes Mémoires
+      </button>
+      <button class="mode-btn" data-mode="qcm" onclick="setMode('qcm')">
+        <span class="mode-icon">✅</span>QCM Rapide
+      </button>
+      <button class="mode-btn" data-mode="write" onclick="setMode('write')">
+        <span class="mode-icon">✍️</span>Écriture
+      </button>
+      <button class="mode-btn" data-mode="oral" onclick="setMode('oral')">
+        <span class="mode-icon">🎙️</span>Oral & Alphabet
+      </button>
+      <button class="mode-btn" data-mode="clock" onclick="setMode('clock')">
+        <span class="mode-icon">🕒</span>Horloges
+      </button>
+      <button class="mode-btn" data-mode="games" onclick="setMode('games')">
+        <span class="mode-icon">🎮</span>Mini-Jeux
+      </button>
+      <button class="mode-btn" data-mode="eval" onclick="setMode('eval')">
+        <span class="mode-icon">📝</span>Évaluation
+      </button>
+    </div>
+  </div>
+
+  <!-- Zone interactive -->
+  <div class="card exercise-box" id="exercise-container"></div>
+</div>
+
+<script>
+/* ==================== BASE DE DONNÉES VOCABULAIRE ==================== */
+const DATA = {
+  deven_de: {
+    label: "🇩🇪 Allemand 5P (Der Grüne Max)",
+    langCode: "de-DE",
+    lessons: [
+      { id: "d5_u1", title: "1. Hallo!", items: [
+        { q: "Hallo!", a: "Salut ! / Bonjour !", cat: "Saluer" },
+        { q: "Guten Tag!", a: "Bonjour !", cat: "Saluer" },
+        { q: "Tschüs!", a: "Salut ! / Au revoir !", cat: "Saluer" },
+        { q: "Auf Wiedersehen!", a: "Au revoir !", cat: "Saluer" },
+        { q: "Ich heisse ...", a: "Je m'appelle ...", cat: "Se présenter" },
+        { q: "Wie heisst du?", a: "Comment t'appelles-tu ?", cat: "Se présenter" },
+        { q: "Wie geht's?", a: "Comment ça va ?", cat: "Saluer" },
+        { q: "Danke, gut!", a: "Merci, bien !", cat: "Saluer" }
+      ]},
+      { id: "d5_u2", title: "2. Zahlen 1–20", items: [
+        { q: "eins", a: "un (1)", cat: "Nombres" },
+        { q: "zwei", a: "deux (2)", cat: "Nombres" },
+        { q: "drei", a: "trois (3)", cat: "Nombres" },
+        { q: "vier", a: "quatre (4)", cat: "Nombres" },
+        { q: "fünf", a: "cinq (5)", cat: "Nombres" },
+        { q: "sechs", a: "six (6)", cat: "Nombres" },
+        { q: "sieben", a: "sept (7)", cat: "Nombres" },
+        { q: "acht", a: "huit (8)", cat: "Nombres" },
+        { q: "neun", a: "neuf (9)", cat: "Nombres" },
+        { q: "zehn", a: "dix (10)", cat: "Nombres" },
+        { q: "elf", a: "onze (11)", cat: "Nombres" },
+        { q: "zwölf", a: "douze (12)", cat: "Nombres" },
+        { q: "zwanzig", a: "vingt (20)", cat: "Nombres" }
+      ]},
+      { id: "d5_u3", title: "3. Schulsachen", items: [
+        { q: "das Buch", a: "le livre", cat: "École" },
+        { q: "das Heft", a: "le cahier", cat: "École" },
+        { q: "der Bleistift", a: "le crayon gris", cat: "École" },
+        { q: "der Buntstift", a: "le crayon de couleur", cat: "École" },
+        { q: "der Radiergummi", a: "la gomme", cat: "École" },
+        { q: "das Lineal", a: "la règle", cat: "École" },
+        { q: "die Schere", a: "les ciseaux", cat: "École" },
+        { q: "der Kleber", a: "la colle", cat: "École" },
+        { q: "die Schultasche", a: "le cartable", cat: "École" },
+        { q: "das Etui", a: "la trousse", cat: "École" }
+      ]},
+      { id: "d5_u4", title: "4. Farben", items: [
+        { q: "rot", a: "rouge", cat: "Couleurs" },
+        { q: "blau", a: "bleu", cat: "Couleurs" },
+        { q: "gelb", a: "jaune", cat: "Couleurs" },
+        { q: "grün", a: "vert", cat: "Couleurs" },
+        { q: "schwarz", a: "noir", cat: "Couleurs" },
+        { q: "weiss", a: "blanc", cat: "Couleurs" },
+        { q: "braun", a: "brun / marron", cat: "Couleurs" },
+        { q: "orange", a: "orange", cat: "Couleurs" },
+        { q: "rosa", a: "rose", cat: "Couleurs" },
+        { q: "grau", a: "gris", cat: "Couleurs" }
+      ]},
+      { id: "d5_u5", title: "5. Familie", items: [
+        { q: "die Mutter / Mama", a: "la mère / maman", cat: "Famille" },
+        { q: "der Vater / Papa", a: "le père / papa", cat: "Famille" },
+        { q: "der Bruder", a: "le frère", cat: "Famille" },
+        { q: "die Schwester", a: "la sœur", cat: "Famille" },
+        { q: "die Geschwister", a: "les frères et sœurs", cat: "Famille" },
+        { q: "die Oma", a: "la grand-maman", cat: "Famille" },
+        { q: "der Opa", a: "le grand-papa", cat: "Famille" }
+      ]},
+      { id: "d5_u6", title: "6. Tiere", items: [
+        { q: "der Hund", a: "le chien", cat: "Animaux" },
+        { q: "die Katze", a: "le chat", cat: "Animaux" },
+        { q: "das Pferd", a: "le cheval", cat: "Animaux" },
+        { q: "der Vogel", a: "l'oiseau", cat: "Animaux" },
+        { q: "der Fisch", a: "le poisson", cat: "Animaux" },
+        { q: "der Hase", a: "le lapin / lièvre", cat: "Animaux" },
+        { q: "die Maus", a: "la souris", cat: "Animaux" }
+      ]},
+      { id: "d5_u7", title: "7. Körper & Kleidung", items: [
+        { q: "der Kopf", a: "la tête", cat: "Corps" },
+        { q: "das Auge", a: "l'œil", cat: "Corps" },
+        { q: "die Nase", a: "le nez", cat: "Corps" },
+        { q: "der Mund", a: "la bouche", cat: "Corps" },
+        { q: "das Ohr", a: "l'oreille", cat: "Corps" },
+        { q: "die Hand", a: "la main", cat: "Corps" },
+        { q: "der Fuss", a: "le pied", cat: "Corps" },
+        { q: "die Hose", a: "le pantalon", cat: "Vêtements" },
+        { q: "der Pullover", a: "le pull", cat: "Vêtements" },
+        { q: "die Schuhe", a: "les chaussures", cat: "Vêtements" }
+      ]},
+      { id: "d5_u8", title: "8. Hobbys & Sport", items: [
+        { q: "Fussball spielen", a: "jouer au foot", cat: "Activités" },
+        { q: "schwimmen", a: "nager", cat: "Activités" },
+        { q: "singen", a: "chanter", cat: "Activités" },
+        { q: "tanzen", a: "danser", cat: "Activités" },
+        { q: "lesen", a: "lire", cat: "Activités" },
+        { q: "malen", a: "peindre / dessiner", cat: "Activités" },
+        { q: "Musik hören", a: "écouter de la musique", cat: "Activités" },
+        { q: "reiten", a: "faire du cheval", cat: "Activités" }
+      ]},
+      { id: "d5_u9", title: "9. Essen & Trinken", items: [
+        { q: "der Apfel", a: "la pomme", cat: "Nourriture" },
+        { q: "die Banane", a: "la banane", cat: "Nourriture" },
+        { q: "das Brot", a: "le pain", cat: "Nourriture" },
+        { q: "der Käse", a: "le fromage", cat: "Nourriture" },
+        { q: "die Milch", a: "le lait", cat: "Boissons" },
+        { q: "das Wasser", a: "l'eau", cat: "Boissons" },
+        { q: "der Kuchen", a: "le gâteau", cat: "Nourriture" },
+        { q: "die Schokolade", a: "le chocolat", cat: "Nourriture" }
+      ]},
+      { id: "d5_u10", title: "10. Consignes", items: [
+        { q: "Hör zu!", a: "Écoute !", cat: "Classe" },
+        { q: "Sprich nach!", a: "Répète !", cat: "Classe" },
+        { q: "Lies!", a: "Lis !", cat: "Classe" },
+        { q: "Schreib!", a: "Écris !", cat: "Classe" },
+        { q: "Verbinde!", a: "Relie !", cat: "Classe" },
+        { q: "Kreuze an!", a: "Coche !", cat: "Classe" }
+      ]}
+    ]
+  },
+
+  ethan_de: {
+    label: "🇩🇪 Allemand 7P (Junior Wort-Schatz)",
+    langCode: "de-DE",
+    lessons: [
+      { id: "j7_e1", title: "E1. Alle neu hier!", items: [
+        { q: "Ich heisse ...", a: "Je m'appelle ...", cat: "Présentation" },
+        { q: "Ich wohne in ...", a: "J'habite à ...", cat: "Présentation" },
+        { q: "Ich komme aus der Schweiz.", a: "Je viens de Suisse.", cat: "Présentation" },
+        { q: "Ich spreche Deutsch.", a: "Je parle allemand.", cat: "Présentation" },
+        { q: "die Telefonnummer", a: "le numéro de téléphone", cat: "Présentation" },
+        { q: "keine Geschwister", a: "pas de frères et sœurs", cat: "Famille" },
+        { q: "das Lieblingstier", a: "l'animal préféré", cat: "Goûts" },
+        { q: "die Lieblingsfarbe", a: "la couleur préférée", cat: "Goûts" }
+      ]},
+      { id: "j7_e2", title: "E2. Am Montag fahre ich", items: [
+        { q: "Montag", a: "lundi", cat: "Jours" },
+        { q: "Dienstag", a: "mardi", cat: "Jours" },
+        { q: "Mittwoch", a: "mercredi", cat: "Jours" },
+        { q: "Donnerstag", a: "jeudi", cat: "Jours" },
+        { q: "Freitag", a: "vendredi", cat: "Jours" },
+        { q: "Samstag", a: "samedi", cat: "Jours" },
+        { q: "Sonntag", a: "dimanche", cat: "Jours" },
+        { q: "am Wochenende", a: "le week-end", cat: "Moments" },
+        { q: "am Morgen", a: "le matin", cat: "Moments" },
+        { q: "am Vormittag", a: "la matinée", cat: "Moments" },
+        { q: "am Mittag", a: "à midi", cat: "Moments" },
+        { q: "am Nachmittag", a: "l'après-midi", cat: "Moments" },
+        { q: "am Abend", a: "le soir", cat: "Moments" },
+        { q: "Fahrrad fahren", a: "faire du vélo", cat: "Activités" },
+        { q: "lange schlafen", a: "faire la grasse matinée", cat: "Activités" },
+        { q: "Freunde treffen", a: "rencontrer des amis", cat: "Activités" },
+        { q: "ins Kino gehen", a: "aller au cinéma", cat: "Activités" },
+        { q: "telefonieren", a: "téléphoner", cat: "Activités" }
+      ]},
+      { id: "j7_e3", title: "E3. Es ist schon sieben!", items: [
+        { q: "Wie spät ist es?", a: "Quelle heure est-il ?", cat: "Heure" },
+        { q: "Es ist sechs Uhr.", a: "Il est six heures.", cat: "Heure" },
+        { q: "Viertel nach sechs", a: "six heures et quart", cat: "Heure" },
+        { q: "halb sieben", a: "six heures et demie", cat: "Heure" },
+        { q: "Viertel vor sieben", a: "sept heures moins le quart", cat: "Heure" },
+        { q: "sieben Uhr fünf", a: "sept heures cinq", cat: "Heure" },
+        { q: "achtzehn Uhr zwanzig", a: "dix-huit heures vingt", cat: "Heure" },
+        { q: "Wann hast du Zeit?", a: "Quand as-tu du temps ?", cat: "Temps" },
+        { q: "Ich habe um vier Uhr Zeit.", a: "J'ai du temps à quatre heures.", cat: "Temps" },
+        { q: "Da habe ich keine Zeit.", a: "Là, je n'ai pas le temps.", cat: "Temps" },
+        { q: "Da mache ich Hausaufgaben.", a: "Là, je fais mes devoirs.", cat: "Temps" }
+      ]},
+      { id: "j7_e4", title: "E4. Um sieben Uhr stehe ich auf", items: [
+        { q: "aufstehen", a: "se lever", cat: "Quotidien" },
+        { q: "ich stehe auf", a: "je me lève", cat: "Verbe séparable" },
+        { q: "frühstücken", a: "prendre son petit-déjeuner", cat: "Quotidien" },
+        { q: "Zähne putzen", a: "se brosser les dents", cat: "Quotidien" },
+        { q: "der Unterricht", a: "le cours / les cours", cat: "École" },
+        { q: "anfangen", a: "commencer", cat: "Verbe séparable" },
+        { q: "Die Schule fängt um acht Uhr an.", a: "L'école commence à huit heures.", cat: "Verbe séparable" },
+        { q: "aufhören", a: "finir / arrêter", cat: "Verbe séparable" },
+        { q: "Der Unterricht hört um Viertel vor zwölf auf.", a: "Les cours finissent à midi moins le quart.", cat: "Verbe séparable" },
+        { q: "Es gibt Mittagessen.", a: "C'est l'heure du dîner.", cat: "Repas" },
+        { q: "etwas essen", a: "manger quelque chose", cat: "Repas" },
+        { q: "anrufen", a: "téléphoner / appeler", cat: "Verbe séparable" },
+        { q: "ich rufe an", a: "j'appelle / je téléphone", cat: "Verbe séparable" },
+        { q: "ins Bett gehen", a: "aller au lit", cat: "Quotidien" }
+      ]},
+      { id: "j7_e5", title: "E5. Im Winter", items: [
+        { q: "die Monate", a: "les mois", cat: "Temps" },
+        { q: "Januar", a: "janvier", cat: "Mois" },
+        { q: "Februar", a: "février", cat: "Mois" },
+        { q: "März", a: "mars", cat: "Mois" },
+        { q: "April", a: "avril", cat: "Mois" },
+        { q: "Mai", a: "mai", cat: "Mois" },
+        { q: "Juni", a: "juin", cat: "Mois" },
+        { q: "Juli", a: "juillet", cat: "Mois" },
+        { q: "August", a: "août", cat: "Mois" },
+        { q: "September", a: "septembre", cat: "Mois" },
+        { q: "Oktober", a: "octobre", cat: "Mois" },
+        { q: "November", a: "novembre", cat: "Mois" },
+        { q: "Dezember", a: "décembre", cat: "Mois" },
+        { q: "die Jahreszeiten", a: "les saisons", cat: "Saisons" },
+        { q: "im Frühling", a: "au printemps", cat: "Saisons" },
+        { q: "im Sommer", a: "en été", cat: "Saisons" },
+        { q: "im Herbst", a: "en automne", cat: "Saisons" },
+        { q: "im Winter", a: "en hiver", cat: "Saisons" },
+        { q: "das Wetter", a: "la météo / le temps", cat: "Météo" },
+        { q: "Die Sonne scheint.", a: "Le soleil brille.", cat: "Météo" },
+        { q: "Es regnet.", a: "Il pleut.", cat: "Météo" },
+        { q: "Es schneit.", a: "Il neige.", cat: "Météo" },
+        { q: "die Sommerferien", a: "les vacances d'été", cat: "Fêtes" },
+        { q: "Weihnachten", a: "Noël", cat: "Fêtes" },
+        { q: "Ostern", a: "Pâques", cat: "Fêtes" },
+        { q: "einen Freund besuchen", a: "rendre visite à un ami", cat: "Activités" }
+      ]},
+      { id: "j7_wfragen", title: "★ W-Fragen & Grammatik", items: [
+        { q: "Was?", a: "Quoi ? / Que ?", cat: "W-Fragen" },
+        { q: "Wo?", a: "Où ? (lieu où l'on est)", cat: "W-Fragen" },
+        { q: "Warum?", a: "Pourquoi ?", cat: "W-Fragen" },
+        { q: "Wie?", a: "Comment ?", cat: "W-Fragen" },
+        { q: "Wann?", a: "Quand ?", cat: "W-Fragen" },
+        { q: "Woher?", a: "D'où ?", cat: "W-Fragen" },
+        { q: "Wer?", a: "Qui ?", cat: "W-Fragen" }
+      ]},
+      { id: "j7_e6", title: "E6. Mein Geburtstag", items: [
+        { q: "Wann hast du Geburtstag?", a: "Quand est ton anniversaire ?", cat: "Anniversaire" },
+        { q: "am ersten", a: "le premier (1er)", cat: "Dates" },
+        { q: "am zweiten", a: "le deux (2)", cat: "Dates" },
+        { q: "am dritten", a: "le trois (3)", cat: "Dates" },
+        { q: "am siebten", a: "le sept (7)", cat: "Dates" },
+        { q: "am zwanzigsten", a: "le vingt (20)", cat: "Dates" },
+        { q: "am einunddreissigsten", a: "le trente et un (31)", cat: "Dates" }
+      ]},
+      { id: "j7_e7", title: "E7. Zum Frühstück esse ich", items: [
+        { q: "Ich habe Hunger / Durst.", a: "J'ai faim / soif.", cat: "Repas" },
+        { q: "zum Frühstück", a: "au petit-déjeuner", cat: "Repas" },
+        { q: "zum Mittagessen", a: "au dîner (midi)", cat: "Repas" },
+        { q: "zum Abendessen", a: "au souper (soir)", cat: "Repas" },
+        { q: "das Mineralwasser", a: "l'eau minérale", cat: "Aliments" },
+        { q: "der Reis", a: "le riz", cat: "Aliments" },
+        { q: "das Fleisch", a: "la viande", cat: "Aliments" },
+        { q: "das Gemüse", a: "les légumes", cat: "Aliments" },
+        { q: "die Kartoffeln", a: "les pommes de terre", cat: "Aliments" },
+        { q: "nie / manchmal / oft / meistens / immer", a: "jamais / parfois / souvent / la plupart du temps / toujours", cat: "Fréquence" }
+      ]},
+      { id: "j7_e8", title: "E8. Der Donut ist süss", items: [
+        { q: "Ich esse am liebsten Pizza.", a: "Mon plat préféré c'est la pizza.", cat: "Goûts" },
+        { q: "die Pommes", a: "les frites", cat: "Aliments" },
+        { q: "die Brezel", a: "le bretzel", cat: "Aliments" },
+        { q: "süss / salzig", a: "sucré / salé", cat: "Goûts" },
+        { q: "sauer / scharf", a: "acide / piquant", cat: "Goûts" },
+        { q: "lecker", a: "délicieux", cat: "Goûts" },
+        { q: "Das schmeckt gut.", a: "C'est bon.", cat: "Goûts" }
+      ]},
+      { id: "j7_e9", title: "E9. In der Pause", items: [
+        { q: "die Pause", a: "la récréation", cat: "École" },
+        { q: "das Pausenbrot", a: "la collation / le goûter", cat: "Aliments" },
+        { q: "das Brötchen", a: "le petit pain", cat: "Aliments" },
+        { q: "die Wurst", a: "la saucisse / le saucisson", cat: "Aliments" },
+        { q: "der Schinken", a: "le jambon", cat: "Aliments" },
+        { q: "die Apfelschorle", a: "le jus de pomme dilué", cat: "Boissons" },
+        { q: "gesund / ungesund", a: "sain / malsain", cat: "Santé" },
+        { q: "Wie lange dauert ...?", a: "Combien de temps dure ... ?", cat: "Temps" }
+      ]},
+      { id: "j7_e10", title: "E10. Im Restaurant", items: [
+        { q: "die Speisekarte", a: "le menu / la carte", cat: "Restaurant" },
+        { q: "die Vorspeise", a: "l'entrée", cat: "Restaurant" },
+        { q: "die Hauptspeise", a: "le plat principal", cat: "Restaurant" },
+        { q: "das Dessert", a: "le dessert", cat: "Restaurant" },
+        { q: "Ich hätte gern ...", a: "Je voudrais ...", cat: "Restaurant" },
+        { q: "Ich nehme bitte ...", a: "Je prends s'il vous plaît ...", cat: "Restaurant" }
+      ]},
+      { id: "j7_e11", title: "E11. Beim Einkaufen", items: [
+        { q: "die Flasche", a: "la bouteille", cat: "Courses" },
+        { q: "die Butter", a: "le beurre", cat: "Courses" },
+        { q: "die Eier", a: "les œufs", cat: "Courses" },
+        { q: "kaufen", a: "acheter", cat: "Courses" },
+        { q: "Noch etwas?", a: "Autre chose ?", cat: "Courses" },
+        { q: "Wie viel kostet ...?", a: "Combien coûte ... ?", cat: "Courses" },
+        { q: "teuer / billig", a: "cher / bon marché", cat: "Courses" }
+      ]},
+      { id: "j7_e12", title: "E12. Das Schulfest", items: [
+        { q: "das Rezept", a: "la recette", cat: "Cuisine" },
+        { q: "das Salz", a: "le sel", cat: "Cuisine" },
+        { q: "waschen", a: "laver", cat: "Cuisine" },
+        { q: "schneiden", a: "couper", cat: "Cuisine" },
+        { q: "kochen", a: "cuire / bouillir", cat: "Cuisine" },
+        { q: "grillen", a: "griller", cat: "Cuisine" },
+        { q: "zuerst / dann / zum Schluss", a: "d'abord / ensuite / pour finir", cat: "Étapes" }
+      ]}
+    ]
+  },
+
+  ethan_en: {
+    label: "🇬🇧 Anglais 7P (MORE! 7e)",
+    langCode: "en-GB",
+    lessons: [
+      { id: "m7_u0", title: "Intro. In class", items: [
+        { q: "I don't understand.", a: "Je ne comprends pas.", cat: "In class" },
+        { q: "I can't see.", a: "Je ne vois pas.", cat: "In class" },
+        { q: "I can't hear you.", a: "Je ne vous entends pas.", cat: "In class" },
+        { q: "I don't know.", a: "Je ne sais pas.", cat: "In class" },
+        { q: "I haven't got a pen.", a: "Je n'ai pas de stylo.", cat: "In class" },
+        { q: "I don't remember.", a: "Je ne me souviens pas.", cat: "In class" },
+        { q: "Can you say that again?", a: "Pouvez-vous répéter ?", cat: "In class" },
+        { q: "Can you help me, please?", a: "Pouvez-vous m'aider, s'il vous plaît ?", cat: "In class" }
+      ]},
+      { id: "m7_u1", title: "Unit 1. Hello!", items: [
+        { q: "cat", a: "chat", cat: "Pets" },
+        { q: "dog", a: "chien", cat: "Pets" },
+        { q: "fish", a: "poisson", cat: "Pets" },
+        { q: "hamster", a: "hamster", cat: "Pets" },
+        { q: "mouse", a: "souris", cat: "Pets" },
+        { q: "rabbit", a: "lapin", cat: "Pets" },
+        { q: "pet", a: "animal de compagnie", cat: "Pets" },
+        { q: "good morning", a: "bonjour (le matin)", cat: "Greetings" },
+        { q: "good afternoon", a: "bonjour (l'après-midi)", cat: "Greetings" },
+        { q: "good evening", a: "bonsoir", cat: "Greetings" },
+        { q: "good night", a: "bonne nuit", cat: "Greetings" },
+        { q: "see you", a: "à bientôt", cat: "Greetings" },
+        { q: "How are you?", a: "Comment vas-tu ?", cat: "Phrases" },
+        { q: "What's your name?", a: "Comment t'appelles-tu ?", cat: "Phrases" },
+        { q: "How do you spell ...?", a: "Comment épelles-tu ... ?", cat: "Phrases" },
+        { q: "Switzerland", a: "Suisse", cat: "Geography" },
+        { q: "Britain", a: "Grande-Bretagne", cat: "Geography" },
+        { q: "country", a: "pays", cat: "Geography" }
+      ]},
+      { id: "m7_u2", title: "Unit 2. My world", items: [
+        { q: "eleven", a: "onze (11)", cat: "Numbers" },
+        { q: "twelve", a: "douze (12)", cat: "Numbers" },
+        { q: "thirteen", a: "treize (13)", cat: "Numbers" },
+        { q: "fourteen", a: "quatorze (14)", cat: "Numbers" },
+        { q: "fifteen", a: "quinze (15)", cat: "Numbers" },
+        { q: "twenty", a: "vingt (20)", cat: "Numbers" },
+        { q: "baby", a: "bébé", cat: "Family" },
+        { q: "brother", a: "frère", cat: "Family" },
+        { q: "sister", a: "sœur", cat: "Family" },
+        { q: "dad", a: "papa", cat: "Family" },
+        { q: "mum", a: "maman", cat: "Family" },
+        { q: "grandad", a: "grand-papa", cat: "Family" },
+        { q: "granny", a: "grand-maman", cat: "Family" },
+        { q: "frog", a: "grenouille", cat: "Animals" },
+        { q: "tortoise", a: "tortue", cat: "Animals" },
+        { q: "How old are you?", a: "Quel âge as-tu ?", cat: "Phrases" },
+        { q: "Where are you from?", a: "D'où viens-tu ?", cat: "Phrases" },
+        { q: "favourite", a: "préféré", cat: "Phrases" }
+      ]},
+      { id: "m7_u3", title: "Unit 3. My friends", items: [
+        { q: "angry", a: "fâché", cat: "Feelings" },
+        { q: "bored", a: "qui s'ennuie", cat: "Feelings" },
+        { q: "cold", a: "avoir froid / froid", cat: "Feelings" },
+        { q: "happy", a: "heureux", cat: "Feelings" },
+        { q: "hot", a: "avoir chaud / chaud", cat: "Feelings" },
+        { q: "hungry", a: "avoir faim", cat: "Feelings" },
+        { q: "sad", a: "triste", cat: "Feelings" },
+        { q: "scared", a: "effrayé", cat: "Feelings" },
+        { q: "thirsty", a: "avoir soif", cat: "Feelings" },
+        { q: "tired", a: "fatigué", cat: "Feelings" },
+        { q: "Monday", a: "lundi", cat: "Days" },
+        { q: "Tuesday", a: "mardi", cat: "Days" },
+        { q: "Wednesday", a: "mercredi", cat: "Days" },
+        { q: "Thursday", a: "jeudi", cat: "Days" },
+        { q: "Friday", a: "vendredi", cat: "Days" },
+        { q: "Saturday", a: "samedi", cat: "Days" },
+        { q: "Sunday", a: "dimanche", cat: "Days" },
+        { q: "boy / girl", a: "garçon / fille", cat: "People" },
+        { q: "child / children", a: "enfant / enfants", cat: "People" },
+        { q: "homework", a: "devoirs scolaires", cat: "Words" },
+        { q: "today / tomorrow", a: "aujourd'hui / demain", cat: "Words" },
+        { q: "Nice to meet you.", a: "Enchanté.", cat: "Phrases" }
+      ]},
+      { id: "m7_u4", title: "Unit 4. At school", items: [
+        { q: "in", a: "dans", cat: "Prepositions" },
+        { q: "on", a: "sur", cat: "Prepositions" },
+        { q: "under", a: "sous", cat: "Prepositions" },
+        { q: "next to", a: "à côté de", cat: "Prepositions" },
+        { q: "bag", a: "cartable / sac", cat: "Classroom" },
+        { q: "chair", a: "chaise", cat: "Classroom" },
+        { q: "computer", a: "ordinateur", cat: "Classroom" },
+        { q: "desk", a: "pupitre / bureau", cat: "Classroom" },
+        { q: "door", a: "porte", cat: "Classroom" },
+        { q: "floor", a: "sol", cat: "Classroom" },
+        { q: "window", a: "fenêtre", cat: "Classroom" },
+        { q: "book", a: "livre", cat: "In my bag" },
+        { q: "coloured pencil", a: "crayon de couleur", cat: "In my bag" },
+        { q: "felt tip pen", a: "feutre", cat: "In my bag" },
+        { q: "glue stick", a: "colle en bâton", cat: "In my bag" },
+        { q: "notebook", a: "cahier", cat: "In my bag" },
+        { q: "pencil case", a: "trousse", cat: "In my bag" },
+        { q: "pencil sharpener", a: "taille-crayon", cat: "In my bag" },
+        { q: "rubber", a: "gomme", cat: "In my bag" },
+        { q: "ruler", a: "règle", cat: "In my bag" },
+        { q: "scissors", a: "ciseaux", cat: "In my bag" },
+        { q: "purple / pink / grey", a: "violet / rose / gris", cat: "Colours" },
+        { q: "Be quiet!", a: "Silence !", cat: "Instructions" },
+        { q: "Sit down. / Stand up.", a: "Assieds-toi. / Lève-toi.", cat: "Instructions" }
+      ]},
+      { id: "m7_u5", title: "Unit 5. At home", items: [
+        { q: "armchair", a: "fauteuil", cat: "Furniture" },
+        { q: "bath / shower", a: "baignoire / douche", cat: "Furniture" },
+        { q: "bookshelf", a: "étagère à livres", cat: "Furniture" },
+        { q: "cooker / fridge", a: "cuisinière / frigo", cat: "Furniture" },
+        { q: "cupboard / wardrobe", a: "placard / armoire", cat: "Furniture" },
+        { q: "sofa", a: "canapé", cat: "Furniture" },
+        { q: "bathroom", a: "salle de bains", cat: "Rooms" },
+        { q: "bedroom", a: "chambre", cat: "Rooms" },
+        { q: "kitchen", a: "cuisine", cat: "Rooms" },
+        { q: "living room", a: "salon", cat: "Rooms" },
+        { q: "friendly / unfriendly", a: "sympathique / antipathique", cat: "Adjectives" },
+        { q: "thirty / forty / fifty", a: "trente / quarante / cinquante", cat: "Numbers" },
+        { q: "seventy / eighty / ninety", a: "septante / huitante / nonante", cat: "Numbers" }
+      ]},
+      { id: "m7_u6", title: "Unit 6. Who's that?", items: [
+        { q: "arm / leg", a: "bras / jambe", cat: "Body" },
+        { q: "ear / eye", a: "oreille / œil", cat: "Body" },
+        { q: "finger / toe", a: "doigt / orteil", cat: "Body" },
+        { q: "foot (feet)", a: "pied (pieds)", cat: "Body" },
+        { q: "hair / head", a: "cheveux / tête", cat: "Body" },
+        { q: "shoulder", a: "épaule", cat: "Body" },
+        { q: "dark / fair", a: "foncé / blond, clair", cat: "Adjectives" },
+        { q: "left / right", a: "gauche / droit", cat: "Adjectives" },
+        { q: "dolphin / owl / snake", a: "dauphin / hibou / serpent", cat: "Wild animals" },
+        { q: "butterfly", a: "papillon", cat: "Animals" }
+      ]},
+      { id: "m7_u7", title: "Unit 7. What's for lunch?", items: [
+        { q: "chicken / sausage", a: "poulet / saucisse", cat: "Food" },
+        { q: "chips / mashed potato", a: "frites / purée", cat: "Food" },
+        { q: "egg / cheese", a: "œuf / fromage", cat: "Food" },
+        { q: "breakfast / lunch / supper", a: "petit-déjeuner / dîner / souper", cat: "Meals" },
+        { q: "tea (meal)", a: "goûter", cat: "Meals" },
+        { q: "meatballs", a: "boulettes de viande", cat: "Restaurant" },
+        { q: "healthy", a: "sain / bon pour la santé", cat: "Words" },
+        { q: "What's for lunch?", a: "Qu'est-ce qu'on mange à midi ?", cat: "Phrases" }
+      ]}
+    ]
+  }
+};
+
+/* Phrases pour repérage Sujet / Verbe (Évaluation Allemand 7P) */
+const SV_SENTENCES = [
+  { words: ["Ich", "spiele", "Fussball."], subject: 0, verb: 1 },
+  { words: ["Am", "Montag", "schwimme", "ich."], subject: 3, verb: 2 },
+  { words: ["Die", "Schule", "fängt", "um", "acht", "Uhr", "an."], subject: 1, verb: 2 },
+  { words: ["Er", "wohnt", "in", "Bern."], subject: 0, verb: 1 },
+  { words: ["Im", "Winter", "scheint", "die", "Sonne."], subject: 4, verb: 2 },
+  { words: ["Wir", "frühstücken", "um", "sieben", "Uhr."], subject: 0, verb: 1 },
+  { words: ["Lena", "besucht", "eine", "Freundin."], subject: 0, verb: 1 },
+  { words: ["Um", "vier", "Uhr", "treffe", "ich", "Freunde."], subject: 4, verb: 3 }
+];
+
+/* Heures pour le module Horloges */
+const CLOCK_TIMES = [
+  { h: 6, m: 0, de: "Es ist sechs Uhr.", en: "It's six o'clock." },
+  { h: 8, m: 15, de: "Es ist Viertel nach acht.", en: "It's quarter past eight." },
+  { h: 6, m: 30, de: "Es ist halb sieben.", en: "It's half past six." },
+  { h: 11, m: 45, de: "Es ist Viertel vor zwölf.", en: "It's quarter to twelve." },
+  { h: 7, m: 5, de: "Es ist sieben Uhr fünf.", en: "It's five past seven." },
+  { h: 2, m: 30, de: "Es ist halb drei.", en: "It's half past two." },
+  { h: 5, m: 15, de: "Es ist Viertel nach fünf.", en: "It's quarter past five." },
+  { h: 9, m: 45, de: "Es ist Viertel vor zehn.", en: "It's quarter to ten." },
+  { h: 3, m: 0, de: "Es ist drei Uhr.", en: "It's three o'clock." },
+  { h: 10, m: 20, de: "Es ist zwanzig nach zehn.", en: "It's twenty past ten." }
+];
+
+/* ==================== ÉTAT & SAUVEGARDE LOCALE ==================== */
+const STORAGE_KEY = "junior_langues_v2_state";
+let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+  profile: "deven",
+  subject: "deven_de",
+  mode: "flashcards",
+  direction: "L2_FR", // L2_FR ou FR_L2
+  reworkOnly: false,
+  scores: { deven: 0, ethan: 0 },
+  rework: { deven: {}, ethan: {} },
+  selectedLessons: {
+    deven_de: ["d5_u1", "d5_u2"],
+    ethan_de: ["j7_e3", "j7_e4", "j7_e5", "j7_wfragen"],
+    ethan_en: ["m7_u1", "m7_u2", "m7_u3", "m7_u4"]
+  }
+};
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  document.getElementById("score-deven").textContent = state.scores.deven + " pts";
+  document.getElementById("score-ethan").textContent = state.scores.ethan + " pts";
+}
+
+function addPoints(pts) {
+  state.scores[state.profile] += pts;
+  saveState();
+}
+
+function itemKey(item) {
+  return state.subject + "::" + item.q;
+}
+
+function isRework(item) {
+  return !!state.rework[state.profile][itemKey(item)];
+}
+
+function toggleReworkItem(item, forceVal) {
+  const k = itemKey(item);
+  const next = forceVal !== undefined ? forceVal : !state.rework[state.profile][k];
+  if (next) state.rework[state.profile][k] = true;
+  else delete state.rework[state.profile][k];
+  saveState();
+  updateCounts();
+}
+
+function getPool() {
+  const subj = DATA[state.subject];
+  const sel = state.selectedLessons[state.subject] || [];
+  let list = [];
+  subj.lessons.forEach(l => {
+    if (sel.includes(l.id)) list = list.concat(l.items);
+  });
+  if (state.reworkOnly) {
+    list = list.filter(it => isRework(it));
+  }
+  return list;
+}
+
+function updateCounts() {
+  const subj = DATA[state.subject];
+  const sel = state.selectedLessons[state.subject] || [];
+  let allSelected = [];
+  subj.lessons.forEach(l => { if (sel.includes(l.id)) allSelected = allSelected.concat(l.items); });
+  const reworkInSubj = allSelected.filter(it => isRework(it)).length;
+  document.getElementById("rework-count").textContent = reworkInSubj;
+  const activePool = getPool();
+  document.getElementById("word-count-info").textContent = activePool.length + " mot(s) prêt(s)";
+}
+
+/* ==================== NAVIGATION PROFILS / MATIÈRES / LEÇONS ==================== */
+function switchProfile(prof) {
+  state.profile = prof;
+  document.getElementById("prof-deven").classList.toggle("active", prof === "deven");
+  document.getElementById("prof-ethan").classList.toggle("active", prof === "ethan");
+  if (prof === "deven") {
+    state.subject = "deven_de";
+    document.getElementById("profile-heading").textContent = "Programme de Deven — 5P";
+  } else {
+    if (state.subject === "deven_de") state.subject = "ethan_de";
+    document.getElementById("profile-heading").textContent = "Programme d'Ethan — 7P";
+  }
+  renderSubjectTabs();
+  renderLessons();
+  renderExercise();
+  saveState();
+}
+
+function renderSubjectTabs() {
+  const wrap = document.getElementById("subject-tabs");
+  wrap.innerHTML = "";
+  const keys = state.profile === "deven" ? ["deven_de"] : ["ethan_de", "ethan_en"];
+  keys.forEach(k => {
+    const b = document.createElement("button");
+    b.className = "tab-btn" + (state.subject === k ? " active" : "");
+    b.textContent = DATA[k].label;
+    b.onclick = () => {
+      state.subject = k;
+      renderSubjectTabs();
+      renderLessons();
+      renderExercise();
+      saveState();
+    };
+    wrap.appendChild(b);
+  });
+}
+
+function renderLessons() {
+  const grid = document.getElementById("lessons-grid");
+  grid.innerHTML = "";
+  const subj = DATA[state.subject];
+  const sel = state.selectedLessons[state.subject] || [];
+  subj.lessons.forEach(l => {
+    const checked = sel.includes(l.id);
+    const div = document.createElement("div");
+    div.className = "lesson-item" + (checked ? " checked" : "");
+    div.innerHTML = `<span>${checked ? "☑️" : "⬜"}</span><span>${l.title}</span>`;
+    div.onclick = () => {
+      const idx = sel.indexOf(l.id);
+      if (idx >= 0) sel.splice(idx, 1);
+      else sel.push(l.id);
+      state.selectedLessons[state.subject] = sel;
+      saveState();
+      renderLessons();
+      renderExercise();
+    };
+    grid.appendChild(div);
+  });
+  document.getElementById("btn-rework-only").classList.toggle("active", state.reworkOnly);
+  updateCounts();
+}
+
+function selectAllLessons() {
+  state.selectedLessons[state.subject] = DATA[state.subject].lessons.map(l => l.id);
+  saveState();
+  renderLessons();
+  renderExercise();
+}
+
+function clearLessons() {
+  state.selectedLessons[state.subject] = [];
+  saveState();
+  renderLessons();
+  renderExercise();
+}
+
+function toggleReworkFilter() {
+  state.reworkOnly = !state.reworkOnly;
+  saveState();
+  renderLessons();
+  renderExercise();
+}
+
+function setMode(m) {
+  state.mode = m;
+  document.querySelectorAll(".mode-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.mode === m);
+  });
+  saveState();
+  renderExercise();
+}
+
+/* ==================== SYNTHÈSE VOCALE & RECONNAISSANCE VOCALE ==================== */
+function speakText(text) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const clean = text.replace(/\.\.\./g, "").replace(/\(.*?\)/g, "").trim();
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = DATA[state.subject].langCode;
+  u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+function normalizeStr(s) {
+  return s.toLowerCase()
+    .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/^(der|die|das|ein|eine|einen|the|a|an)\s+/i, "")
+    .replace(/[^a-z0-9\s]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function levenshtein(a, b) {
+  const m = a.length, n = b.length;
+  const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      dp[i][j] = Math.min(
+        dp[i - 1][j] + 1,
+        dp[i][j - 1] + 1,
+        dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+    }
+  }
+  return dp[m][n];
+}
+
+function isTolerantMatch(spoken, expected) {
+  const parts = expected.split("/").map(p => normalizeStr(p.replace(/\.\.\./g, "")));
+  const sp = normalizeStr(spoken);
+  if (!sp) return false;
+  return parts.some(target => {
+    if (!target) return false;
+    if (sp === target || sp.includes(target) || target.includes(sp)) return true;
+    const maxErr = target.length <= 4 ? 1 : Math.floor(target.length * 0.28);
+    return levenshtein(sp, target) <= maxErr;
+  });
+}
+
+/* ==================== RENDU DES EXERCICES ==================== */
+let currentIdx = 0;
+let shuffledPool = [];
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function renderExercise() {
+  const box = document.getElementById("exercise-container");
+  const pool = getPool();
+
+  if (state.mode === "clock") { renderClockExercise(box); return; }
+  if (state.mode === "eval") { renderEvalMode(box); return; }
+
+  if (pool.length === 0 && !(state.mode === "oral")) {
+    box.innerHTML = `<div style="text-align:center; padding:40px 10px;">
+      <h3>Aucun mot sélectionné</h3>
+      <p style="color:var(--muted);">Coche au moins une leçon ci-dessus (ou désactive le filtre « À retravailler »).</p>
+    </div>`;
+    return;
+  }
+
+  if (pool.length > 0) {
+    shuffledPool = shuffle(pool);
+    currentIdx = 0;
+  }
+
+  if (state.mode === "flashcards") renderFlashcard(box);
+  else if (state.mode === "qcm") renderQCM(box);
+  else if (state.mode === "write") renderWrite(box);
+  else if (state.mode === "oral") renderOral(box);
+  else if (state.mode === "games") renderGames(box);
+}
+
+/* 1. CARTES MÉMOIRES (avec sens de traduction + flip sans fuite) */
+function renderFlashcard(box) {
+  const item = shuffledPool[currentIdx % shuffledPool.length];
+  const frontText = state.direction === "L2_FR" ? item.q : item.a;
+  const backText = state.direction === "L2_FR" ? item.a : item.q;
+  const marked = isRework(item);
+
+  box.innerHTML = `
+    <div class="top-controls">
+      <button class="chip-btn" onclick="toggleDirection()">
+        🔄 Sens : <strong>${state.direction === "L2_FR" ? "Langue ➔ Français" : "Français ➔ Langue"}</strong>
+      </button>
+      <span style="font-weight:700; color:var(--muted);">Carte ${(currentIdx % shuffledPool.length) + 1} / ${shuffledPool.length}</span>
+      <button class="chip-btn ${marked ? 'active' : ''}" id="fc-rework-btn">
+        ${marked ? "⭐ À retravailler" : "☆ Marquer à retravailler"}
+      </button>
+    </div>
+
+    <div class="flashcard-scene" id="fc-scene">
+      <div class="flashcard-inner" id="fc-inner">
+        <div class="flashcard-face">
+          <div style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">${item.cat || ""}</div>
+          <div class="word-main" id="fc-front">${frontText}</div>
+          <div class="word-sub">Touche la carte pour retourner</div>
+        </div>
+        <div class="flashcard-face flashcard-back">
+          <div class="word-main" id="fc-back">${backText}</div>
+          <div class="word-sub">${frontText}</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:12px;">
+      <button class="btn secondary" onclick="speakText('${item.q.replace(/'/g, "\\'")}')">🔊 Écouter</button>
+      <button class="btn success" id="fc-next">Suivante ➔ (+2 pts)</button>
+    </div>
+  `;
+
+  const inner = document.getElementById("fc-inner");
+  document.getElementById("fc-scene").onclick = () => inner.classList.toggle("flipped");
+  document.getElementById("fc-rework-btn").onclick = () => {
+    toggleReworkItem(item);
+    renderFlashcard(box);
+  };
+  document.getElementById("fc-next").onclick = () => {
+    addPoints(2);
+    // Remise à zéro instantanée avant changement de texte pour éviter d'apercevoir la carte suivante
+    inner.classList.add("no-anim");
+    inner.classList.remove("flipped");
+    void inner.offsetWidth;
+    inner.classList.remove("no-anim");
+    currentIdx++;
+    renderFlashcard(box);
+  };
+}
+
+function toggleDirection() {
+  state.direction = state.direction === "L2_FR" ? "FR_L2" : "L2_FR";
+  saveState();
+  renderFlashcard(document.getElementById("exercise-container"));
+}
+
+/* 2. QCM RAPIDE */
+function renderQCM(box) {
+  const item = shuffledPool[currentIdx % shuffledPool.length];
+  const allItems = DATA[state.subject].lessons.flatMap(l => l.items);
+  const distractors = shuffle(allItems.filter(x => x.a !== item.a)).slice(0, 3);
+  const choices = shuffle([item, ...distractors]);
+
+  box.innerHTML = `
+    <div class="top-controls">
+      <span style="font-weight:800;">Question ${(currentIdx % shuffledPool.length) + 1} / ${shuffledPool.length}</span>
+      <button class="btn secondary" style="padding:6px 12px;" onclick="speakText('${item.q.replace(/'/g, "\\'")}')">🔊 Écouter</button>
+    </div>
+    <div style="text-align:center; margin:12px 0;">
+      <div style="font-size:0.85rem; color:var(--muted);">Quelle est la bonne traduction ?</div>
+      <div style="font-size:1.6rem; font-weight:800; margin-top:4px;">${item.q}</div>
+    </div>
+    <div class="options-list" id="qcm-opts"></div>
+    <div class="feedback-banner" id="qcm-fb"></div>
+    <div style="text-align:right; margin-top:12px;">
+      <button class="btn" id="qcm-next" style="display:none;">Continuer ➔</button>
+    </div>
+  `;
+
+  const optsWrap = document.getElementById("qcm-opts");
+  let answered = false;
+  choices.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "option-btn";
+    b.textContent = c.a;
+    b.onclick = () => {
+      if (answered) return;
+      answered = true;
+      const fb = document.getElementById("qcm-fb");
+      if (c.a === item.a) {
+        b.classList.add("correct");
+        fb.className = "feedback-banner ok";
+        fb.textContent = "Bravo ! +5 points";
+        addPoints(5);
+      } else {
+        b.classList.add("wrong");
+        fb.className = "feedback-banner ko";
+        fb.textContent = "Oups ! La bonne réponse était : " + item.a + " (ajouté aux mots à retravailler)";
+        toggleReworkItem(item, true);
+      }
+      document.getElementById("qcm-next").style.display = "inline-flex";
+    };
+    optsWrap.appendChild(b);
+  });
+
+  document.getElementById("qcm-next").onclick = () => {
+    currentIdx++;
+    renderQCM(box);
+  };
+}
+
+/* 3. ÉCRITURE */
+function renderWrite(box) {
+  const item = shuffledPool[currentIdx % shuffledPool.length];
+  box.innerHTML = `
+    <div class="top-controls">
+      <span style="font-weight:800;">Écriture ${(currentIdx % shuffledPool.length) + 1} / ${shuffledPool.length}</span>
+      <button class="btn secondary" style="padding:6px 12px;" onclick="speakText('${item.q.replace(/'/g, "\\'")}')">🔊 Indice audio</button>
+    </div>
+    <div style="text-align:center; margin:10px 0;">
+      <div style="font-size:0.85rem; color:var(--muted);">Traduis dans la langue étudiée :</div>
+      <div style="font-size:1.45rem; font-weight:800; margin-top:4px;">${item.a}</div>
+    </div>
+    <input type="text" class="text-input" id="write-inp" placeholder="Écris ta réponse ici..." autocomplete="off">
+    <div class="special-keys">
+      ${["ä","ö","ü","ß","Ä","Ö","Ü","'"].map(ch => `<button class="key-btn" onclick="insertChar('${ch}')">${ch}</button>`).join("")}
+    </div>
+    <div class="feedback-banner" id="write-fb"></div>
+    <div style="display:flex; justify-content:space-between; margin-top:14px; gap:8px;">
+      <button class="btn secondary" id="write-skip">Passer</button>
+      <button class="btn" id="write-check">Vérifier</button>
+    </div>
+  `;
+
+  const inp = document.getElementById("write-inp");
+  inp.focus();
+  let done = false;
+
+  document.getElementById("write-check").onclick = () => {
+    if (done) { currentIdx++; renderWrite(box); return; }
+    done = true;
+    const fb = document.getElementById("write-fb");
+    if (isTolerantMatch(inp.value, item.q)) {
+      fb.className = "feedback-banner ok";
+      fb.textContent = "Excellent ! Réponse exacte : " + item.q + " (+8 pts)";
+      addPoints(8);
+    } else {
+      fb.className = "feedback-banner ko";
+      fb.textContent = "Attendu : " + item.q + " (ajouté aux mots à retravailler)";
+      toggleReworkItem(item, true);
+    }
+    document.getElementById("write-check").textContent = "Suivant ➔";
+  };
+  document.getElementById("write-skip").onclick = () => { currentIdx++; renderWrite(box); };
+}
+
+function insertChar(ch) {
+  const inp = document.getElementById("write-inp");
+  if (!inp) return;
+  inp.value += ch;
+  inp.focus();
+}
+
+/* 4. ORAL AU MICRO AVEC TOLÉRANCE & ALPHABET */
+let oralSubMode = "vocab"; // "vocab" ou "alphabet"
+const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+let alphaIdx = 0;
+
+function renderOral(box) {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const hasSpeech = !!SpeechRec;
+
+  box.innerHTML = `
+    <div class="top-controls">
+      <div style="display:flex; gap:8px;">
+        <button class="chip-btn ${oralSubMode === 'vocab' ? 'active' : ''}" onclick="oralSubMode='vocab'; renderOral(document.getElementById('exercise-container'))">🗣️ Vocabulaire</button>
+        <button class="chip-btn ${oralSubMode === 'alphabet' ? 'active' : ''}" onclick="oralSubMode='alphabet'; renderOral(document.getElementById('exercise-container'))">🔤 L'Alphabet</button>
+      </div>
+      <span style="font-size:0.85rem; color:var(--muted);">Tolérance vocale activée</span>
+    </div>
+    <div id="oral-inner"></div>
+  `;
+
+  const inner = document.getElementById("oral-inner");
+  if (oralSubMode === "alphabet") {
+    const letter = ALPHABET[alphaIdx % ALPHABET.length];
+    inner.innerHTML = `
+      <div style="text-align:center; padding:10px 0;">
+        <div style="font-size:0.9rem; color:var(--muted);">Épelle cette lettre à voix haute (${state.subject === 'ethan_en' ? 'en anglais' : 'en allemand'}) :</div>
+        <div style="font-size:4rem; font-weight:900; color:var(--primary); margin:8px 0;">${letter}</div>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn secondary" onclick="speakText('${letter}')">🔊 Écouter la lettre</button>
+          <button class="btn" id="mic-btn" ${hasSpeech ? "" : "disabled"}>🎙️ Parler</button>
+          <button class="btn success" onclick="alphaIdx++; renderOral(document.getElementById('exercise-container'))">Lettre suivante ➔</button>
+        </div>
+        <div class="feedback-banner" id="oral-fb"></div>
+        ${!hasSpeech ? '<p style="color:var(--danger); font-size:0.85rem;">Reconnaissance vocale non disponible sur ce navigateur — utilise le bouton Écouter.</p>' : ''}
+      </div>
+    `;
+    if (hasSpeech) setupMic(SpeechRec, letter, true);
+  } else {
+    if (shuffledPool.length === 0) {
+      inner.innerHTML = `<p style="text-align:center; color:var(--muted);">Sélectionne au moins une leçon ci-dessus pour pratiquer le vocabulaire à l'oral.</p>`;
+      return;
+    }
+    const item = shuffledPool[currentIdx % shuffledPool.length];
+    inner.innerHTML = `
+      <div style="text-align:center; padding:10px 0;">
+        <div style="font-size:0.9rem; color:var(--muted);">Dis ce mot ou cette phrase à voix haute :</div>
+        <div style="font-size:1.35rem; font-weight:800; margin:6px 0;">${item.a}</div>
+        <div style="font-size:0.95rem; color:var(--primary); font-weight:700; margin-bottom:12px;">Indice : ${item.q}</div>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn secondary" onclick="speakText('${item.q.replace(/'/g, "\\'")}')">🔊 Écouter</button>
+          <button class="btn" id="mic-btn" ${hasSpeech ? "" : "disabled"}>🎙️ Dire la réponse</button>
+          <button class="btn success" onclick="currentIdx++; renderOral(document.getElementById('exercise-container'))">Suivant ➔</button>
+        </div>
+        <div class="feedback-banner" id="oral-fb"></div>
+      </div>
+    `;
+    if (hasSpeech) setupMic(SpeechRec, item.q, false);
+  }
+}
+
+function setupMic(SpeechRec, expected, isAlpha) {
+  const btn = document.getElementById("mic-btn");
+  const fb = document.getElementById("oral-fb");
+  btn.onclick = () => {
+    const rec = new SpeechRec();
+    rec.lang = DATA[state.subject].langCode;
+    rec.interimResults = false;
+    rec.maxAlternatives = 3;
+    btn.classList.add("mic-pulse");
+    btn.textContent = "🎙️ J'écoute...";
+    rec.onresult = (e) => {
+      btn.classList.remove("mic-pulse");
+      btn.textContent = "🎙️ Parler";
+      const transcripts = Array.from(e.results[0]).map(r => r.transcript);
+      const heard = transcripts[0] || "";
+      let ok = false;
+      if (isAlpha) {
+        ok = transcripts.some(t => t.trim().toUpperCase().startsWith(expected) || t.trim().length <= 4);
+      } else {
+        ok = transcripts.some(t => isTolerantMatch(t, expected));
+      }
+      if (ok) {
+        fb.className = "feedback-banner ok";
+        fb.textContent = `Super prononciation ! (Entendu : « ${heard} ») +6 pts`;
+        addPoints(6);
+      } else {
+        fb.className = "feedback-banner ko";
+        fb.textContent = `Entendu : « ${heard} ». Réessaie ou écoute le modèle !`;
+      }
+    };
+    rec.onerror = () => {
+      btn.classList.remove("mic-pulse");
+      btn.textContent = "🎙️ Réessayer";
+    };
+    rec.start();
+  };
+}
+
+/* 5. HORLOGES INTERACTIVES (Lire & Régler l'heure) */
+let clockModeType = "read"; // "read" ou "set"
+let clockTarget = CLOCK_TIMES[0];
+let userHour = 12, userMin = 0;
+
+function drawClockSVG(h, m) {
+  const hourAngle = ((h % 12) + m / 60) * 30;
+  const minAngle = m * 6;
+  let nums = "";
+  for (let i = 1; i <= 12; i++) {
+    const rad = (i * 30 - 90) * Math.PI / 180;
+    const x = 100 + 74 * Math.cos(rad);
+    const y = 100 + 74 * Math.sin(rad) + 5;
+    nums += `<text x="${x}" y="${y}" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">${i}</text>`;
+  }
+  return `
+    <svg class="analog-clock" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="94" fill="#fff" stroke="#2563eb" stroke-width="5"/>
+      ${nums}
+      <line x1="100" y1="100" x2="100" y2="52" stroke="#1e293b" stroke-width="6" stroke-linecap="round" transform="rotate(${hourAngle} 100 100)"/>
+      <line x1="100" y1="100" x2="100" y2="30" stroke="#ef4444" stroke-width="4" stroke-linecap="round" transform="rotate(${minAngle} 100 100)"/>
+      <circle cx="100" cy="100" r="6" fill="#2563eb"/>
+    </svg>
+  `;
+}
+
+function renderClockExercise(box) {
+  const isEn = state.subject === "ethan_en";
+  clockTarget = CLOCK_TIMES[Math.floor(Math.random() * CLOCK_TIMES.length)];
+  const targetPhrase = isEn ? clockTarget.en : clockTarget.de;
+
+  box.innerHTML = `
+    <div class="top-controls">
+      <div style="display:flex; gap:8px;">
+        <button class="chip-btn ${clockModeType === 'read' ? 'active' : ''}" onclick="clockModeType='read'; renderClockExercise(document.getElementById('exercise-container'))">👀 Lire l'heure</button>
+        <button class="chip-btn ${clockModeType === 'set' ? 'active' : ''}" onclick="clockModeType='set'; renderClockExercise(document.getElementById('exercise-container'))">🎛️ Régler les aiguilles</button>
+      </div>
+      <button class="btn secondary" style="padding:6px 12px;" onclick="speakText('${targetPhrase.replace(/'/g, "\\'")}')">🔊 Écouter</button>
+    </div>
+    <div id="clock-inner"></div>
+  `;
+
+  const inner = document.getElementById("clock-inner");
+  if (clockModeType === "read") {
+    const distractors = shuffle(CLOCK_TIMES.filter(t => t !== clockTarget)).slice(0, 3);
+    const choices = shuffle([clockTarget, ...distractors]);
+    inner.innerHTML = `
+      <div class="clock-wrap">
+        ${drawClockSVG(clockTarget.h, clockTarget.m)}
+        <div style="font-weight:700; color:var(--muted);">Quelle heure est-il ?</div>
+      </div>
+      <div class="options-list" id="clock-opts"></div>
+      <div class="feedback-banner" id="clock-fb"></div>
+      <div style="text-align:right; margin-top:10px;">
+        <button class="btn" id="clock-next" style="display:none;">Horloge suivante ➔</button>
+      </div>
+    `;
+    const opts = document.getElementById("clock-opts");
+    let answered = false;
+    choices.forEach(c => {
+      const label = isEn ? c.en : c.de;
+      const b = document.createElement("button");
+      b.className = "option-btn";
+      b.textContent = label;
+      b.onclick = () => {
+        if (answered) return;
+        answered = true;
+        const fb = document.getElementById("clock-fb");
+        if (c === clockTarget) {
+          b.classList.add("correct");
+          fb.className = "feedback-banner ok";
+          fb.textContent = "Bravo ! +6 points";
+          addPoints(6);
+        } else {
+          b.classList.add("wrong");
+          fb.className = "feedback-banner ko";
+          fb.textContent = "Réponse attendue : " + targetPhrase;
+        }
+        document.getElementById("clock-next").style.display = "inline-flex";
+      };
+      opts.appendChild(b);
+    });
+    document.getElementById("clock-next").onclick = () => renderClockExercise(box);
+  } else {
+    userHour = 12; userMin = 0;
+    const updateSetClock = () => {
+      document.getElementById("set-svg").innerHTML = drawClockSVG(userHour, userMin);
+      document.getElementById("digital-readout").textContent =
+        String(userHour).padStart(2, "0") + ":" + String(userMin).padStart(2, "0");
+    };
+    inner.innerHTML = `
+      <div class="clock-wrap">
+        <div style="font-size:1.25rem; font-weight:800; color:var(--primary); text-align:center;">« ${targetPhrase} »</div>
+        <div id="set-svg">${drawClockSVG(userHour, userMin)}</div>
+        <div id="digital-readout" style="font-weight:800; font-size:1.1rem;">12:00</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+          <button class="chip-btn" id="h-plus">+1 Heure</button>
+          <button class="chip-btn" id="m-plus5">+5 Min</button>
+          <button class="chip-btn" id="m-plus15">+15 Min</button>
+        </div>
+        <button class="btn success" id="check-set-clock">Valider l'heure</button>
+        <div class="feedback-banner" id="clock-set-fb"></div>
+      </div>
+    `;
+    document.getElementById("h-plus").onclick = () => { userHour = (userHour % 12) + 1; updateSetClock(); };
+    document.getElementById("m-plus5").onclick = () => { userMin = (userMin + 5) % 60; updateSetClock(); };
+    document.getElementById("m-plus15").onclick = () => { userMin = (userMin + 15) % 60; updateSetClock(); };
+    document.getElementById("check-set-clock").onclick = () => {
+      const fb = document.getElementById("clock-set-fb");
+      if ((userHour % 12) === (clockTarget.h % 12) && userMin === clockTarget.m) {
+        fb.className = "feedback-banner ok";
+        fb.textContent = "Parfait ! L'horloge est bien réglée (+8 pts)";
+        addPoints(8);
+        setTimeout(() => renderClockExercise(box), 1200);
+      } else {
+        fb.className = "feedback-banner ko";
+        fb.textContent = `Pas encore ! Il fallait régler sur ${String(clockTarget.h).padStart(2,"0")}:${String(clockTarget.m).padStart(2,"0")}.`;
+      }
+    };
+  }
+}
+
+/* 6. MINI-JEUX (Memory Paires & Lettres Manquantes) */
+let gameType = "pairs"; // "pairs" ou "missing"
+
+function renderGames(box) {
+  box.innerHTML = `
+    <div class="top-controls">
+      <div style="display:flex; gap:8px;">
+        <button class="chip-btn ${gameType === 'pairs' ? 'active' : ''}" onclick="gameType='pairs'; renderGames(document.getElementById('exercise-container'))">🧩 Jeu des Paires</button>
+        <button class="chip-btn ${gameType === 'missing' ? 'active' : ''}" onclick="gameType='missing'; renderGames(document.getElementById('exercise-container'))">🔡 Lettres manquantes</button>
+      </div>
+    </div>
+    <div id="game-inner"></div>
+  `;
+  const inner = document.getElementById("game-inner");
+  if (gameType === "pairs") {
+    const sample = shuffle(shuffledPool).slice(0, 6);
+    let tiles = [];
+    sample.forEach((it, idx) => {
+      tiles.push({ id: idx, text: it.q });
+      tiles.push({ id: idx, text: it.a });
+    });
+    tiles = shuffle(tiles);
+    let selected = null;
+    let matchedCount = 0;
+
+    inner.innerHTML = `<div class="memory-grid" id="mem-grid"></div><div class="feedback-banner" id="mem-fb"></div>`;
+    const grid = document.getElementById("mem-grid");
+    tiles.forEach(t => {
+      const el = document.createElement("div");
+      el.className = "mem-tile";
+      el.textContent = t.text;
+      el.onclick = () => {
+        if (el.classList.contains("matched") || el === selected?.el) return;
+        el.classList.add("selected");
+        if (!selected) {
+          selected = { id: t.id, el };
+        } else {
+          if (selected.id === t.id) {
+            el.classList.remove("selected");
+            selected.el.classList.remove("selected");
+            el.classList.add("matched");
+            selected.el.classList.add("matched");
+            selected = null;
+            matchedCount++;
+            addPoints(3);
+            if (matchedCount === sample.length) {
+              const fb = document.getElementById("mem-fb");
+              fb.className = "feedback-banner ok";
+              fb.textContent = "Bravo ! Toutes les paires sont trouvées !";
+              setTimeout(() => renderGames(box), 1300);
+            }
+          } else {
+            const prev = selected.el;
+            selected = null;
+            el.classList.add("wrong");
+            prev.classList.add("wrong");
+            setTimeout(() => {
+              el.classList.remove("selected", "wrong");
+              prev.classList.remove("selected", "wrong");
+            }, 550);
+          }
+        }
+      };
+      grid.appendChild(el);
+    });
+  } else {
+    const item = shuffledPool[currentIdx % shuffledPool.length];
+    const cleanWord = item.q.replace(/\.\.\./g, "").trim();
+    const masked = cleanWord.split("").map((ch, i) => (i > 0 && i % 2 === 1 && /[a-zA-ZäöüÄÖÜ]/.test(ch)) ? "_" : ch).join("");
+    inner.innerHTML = `
+      <div style="text-align:center; padding:10px 0;">
+        <div style="font-size:0.9rem; color:var(--muted);">Complète le mot caché (indice : ${item.a}) :</div>
+        <div style="font-size:1.9rem; font-weight:900; letter-spacing:3px; margin:12px 0; color:var(--primary);">${masked}</div>
+        <input type="text" class="text-input" id="miss-inp" placeholder="Écris le mot complet...">
+        <div class="feedback-banner" id="miss-fb"></div>
+        <button class="btn success" style="margin-top:12px;" id="miss-btn">Vérifier (+6 pts)</button>
+      </div>
+    `;
+    document.getElementById("miss-btn").onclick = () => {
+      const val = document.getElementById("miss-inp").value;
+      const fb = document.getElementById("miss-fb");
+      if (isTolerantMatch(val, cleanWord)) {
+        fb.className = "feedback-banner ok";
+        fb.textContent = "Bravo ! C'était bien : " + cleanWord;
+        addPoints(6);
+        setTimeout(() => { currentIdx++; renderGames(box); }, 1100);
+      } else {
+        fb.className = "feedback-banner ko";
+        fb.textContent = "Réponse : " + cleanWord;
+        setTimeout(() => { currentIdx++; renderGames(box); }, 1500);
+      }
+    };
+  }
+}
+
+/* 7. ÉVALUATION ÉVOLUTIVE (Tests blancs & Repérage Sujet/Verbe) */
+function renderEvalMode(box) {
+  box.innerHTML = `
+    <div class="section-title">📝 Préparation d'Évaluation (Test Blanc)</div>
+    <p style="font-size:0.9rem; color:var(--muted); margin-top:0;">
+      Choisis un programme d'évaluation officiel ci-dessous ou lance un test sur les leçons que tu as cochées.
+    </p>
+    <div class="eval-presets">
+      <button class="preset-btn" onclick="startEvalPreset('ethan_de_dec')">🇩🇪 Ethan 7P — Éval 17 déc. (Unités 3–5 + Grammaire)</button>
+      <button class="preset-btn" onclick="startEvalPreset('ethan_en_u14')">🇬🇧 Ethan 7P — Éval Anglais (Units 1–4)</button>
+      <button class="preset-btn" onclick="startEvalPreset('deven_de_bilan')">🇩🇪 Deven 5P — Bilan Leçons cochées</button>
+      <button class="preset-btn" onclick="startCustomEval()">🎯 Test sur ma sélection actuelle</button>
+    </div>
+    <div id="eval-stage"></div>
+  `;
+}
+
+function startEvalPreset(presetId) {
+  if (presetId === "ethan_de_dec") {
+    state.profile = "ethan";
+    state.subject = "ethan_de";
+    state.selectedLessons.ethan_de = ["j7_e3", "j7_e4", "j7_e5", "j7_wfragen"];
+    saveState();
+    switchProfile("ethan");
+    setMode("eval");
+    runEvalSession(true);
+  } else if (presetId === "ethan_en_u14") {
+    state.profile = "ethan";
+    state.subject = "ethan_en";
+    state.selectedLessons.ethan_en = ["m7_u1", "m7_u2", "m7_u3", "m7_u4"];
+    saveState();
+    switchProfile("ethan");
+    setMode("eval");
+    runEvalSession(false);
+  } else {
+    runEvalSession(false);
+  }
+}
+
+function startCustomEval() {
+  runEvalSession(state.subject === "ethan_de");
+}
+
+function runEvalSession(includeGrammarSV) {
+  const stage = document.getElementById("eval-stage");
+  const pool = shuffle(getPool()).slice(0, 10);
+  if (pool.length === 0) {
+    stage.innerHTML = `<p style="color:var(--danger); font-weight:700;">Coche d'abord au moins une leçon ci-dessus !</p>`;
+    return;
+  }
+  let qIndex = 0;
+  let score = 0;
+  const total = pool.length + (includeGrammarSV ? 2 : 0);
+  const mistakes = [];
+
+  function renderStep() {
+    if (qIndex >= total) {
+      const note = Math.round((score / total) * 20 * 10) / 10;
+      addPoints(score * 5);
+      stage.innerHTML = `
+        <div style="background:#f0fdf4; border:2px solid #86efac; border-radius:16px; padding:18px; text-align:center;">
+          <h3 style="margin:0 0 6px 0;">🎉 Évaluation terminée !</h3>
+          <div style="font-size:2rem; font-weight:900; color:var(--secondary);">${score} / ${total} (${note} / 20)</div>
+          <p style="color:var(--muted);">+${score * 5} points ajoutés à ton compteur !</p>
+          ${mistakes.length > 0 ? `<div style="text-align:left; margin-top:12px;"><strong>À revoir :</strong><ul>${mistakes.map(m => `<li>${m}</li>`).join("")}</ul></div>` : "<p><strong>Sans faute, bravo !</strong></p>"}
+        </div>
+      `;
+      return;
+    }
+
+    // Questions de repérage Sujet + Verbe pour l'éval Allemand 7P
+    if (includeGrammarSV && qIndex >= pool.length) {
+      const sObj = SV_SENTENCES[(qIndex - pool.length) % SV_SENTENCES.length];
+      let selSubj = null, selVerb = null;
+      stage.innerHTML = `
+        <div style="padding:12px; border:1.5px solid var(--border); border-radius:14px;">
+          <div style="font-weight:800; color:var(--primary);">Question ${qIndex + 1} / ${total} — Grammaire : Sujet & Verbe</div>
+          <p style="font-size:0.9rem; color:var(--muted);">Clique d'abord sur le <strong>SUJET</strong>, puis sur le <strong>VERBE</strong> :</p>
+          <div class="token-row" id="sv-tokens"></div>
+          <div id="sv-status" style="text-align:center; font-weight:700; margin-bottom:10px;">Sujet : ? | Verbe : ?</div>
+          <div style="text-align:center;"><button class="btn" id="sv-valid">Valider</button></div>
+        </div>
+      `;
+      const row = document.getElementById("sv-tokens");
+      sObj.words.forEach((w, idx) => {
+        const b = document.createElement("button");
+        b.className = "word-token";
+        b.textContent = w;
+        b.onclick = () => {
+          if (selSubj === null) { selSubj = idx; b.classList.add("selected"); }
+          else if (selVerb === null && idx !== selSubj) { selVerb = idx; b.classList.add("selected"); }
+          else {
+            selSubj = idx; selVerb = null;
+            row.querySelectorAll(".word-token").forEach(x => x.classList.remove("selected"));
+            b.classList.add("selected");
+          }
+          document.getElementById("sv-status").textContent =
+            `Sujet : ${selSubj !== null ? sObj.words[selSubj] : "?"} | Verbe : ${selVerb !== null ? sObj.words[selVerb] : "?"}`;
+        };
+        row.appendChild(b);
+      });
+      document.getElementById("sv-valid").onclick = () => {
+        if (selSubj === sObj.subject && selVerb === sObj.verb) score++;
+        else mistakes.push(`Phrase « ${sObj.words.join(" ")} » → Sujet : ${sObj.words[sObj.subject]}, Verbe : ${sObj.words[sObj.verb]}`);
+        qIndex++;
+        renderStep();
+      };
+      return;
+    }
+
+    const item = pool[qIndex];
+    stage.innerHTML = `
+      <div style="padding:12px; border:1.5px solid var(--border); border-radius:14px;">
+        <div style="font-weight:800; color:var(--primary);">Question ${qIndex + 1} / ${total}</div>
+        <div style="font-size:1.3rem; font-weight:800; margin:10px 0;">${item.a}</div>
+        <input type="text" class="text-input" id="eval-inp" placeholder="Écris la traduction...">
+        <div style="text-align:right; margin-top:10px;">
+          <button class="btn" id="eval-next">Valider ➔</button>
+        </div>
+      </div>
+    `;
+    const inp = document.getElementById("eval-inp");
+    inp.focus();
+    document.getElementById("eval-next").onclick = () => {
+      if (isTolerantMatch(inp.value, item.q)) {
+        score++;
+      } else {
+        mistakes.push(`${item.a} ➔ <strong>${item.q}</strong> (ta réponse : ${inp.value || "vide"})`);
+        toggleReworkItem(item, true);
+      }
+      qIndex++;
+      renderStep();
+    };
+  }
+  renderStep();
+}
+
+/* ==================== INITIALISATION ==================== */
+saveState();
+switchProfile(state.profile);
+setMode(state.mode);
+</script>
+</body>
+</html>

@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Révisions 5P & 7P — Famille Weibel</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --accent: #0f766e;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --error: #b91c1c;
+      --error-bg: #fee2e2;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #0f766e);
+      color: #fff;
+      padding: 1.4rem 1rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    }
+    header h1 { margin: 0 0 0.3rem; font-size: clamp(1.35rem, 3vw, 1.9rem); }
+    header p { margin: 0; opacity: 0.92; font-size: 0.95rem; }
+    .container { max-width: 960px; margin: 1.4rem auto 3rem; padding: 0 1rem; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      margin-bottom: 1.15rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .panel-title {
+      margin: 0 0 0.85rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.9rem;
+    }
+    .weights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.9rem;
+      align-items: end;
+      margin-top: 0.9rem;
+    }
+    .weight-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 0.3rem;
+      color: #1e293b;
+    }
+    select, input[type="text"], input[type="number"], input[type="password"] {
+      width: 100%;
+      padding: 0.6rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.98rem;
+      background: #fff;
+      color: var(--text);
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.9rem; }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 0.6rem 1rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: #e2e8f0; color: #0f172a; }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { filter: brightness(0.95); }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+    }
+    .question-box { text-align: center; padding: 0.4rem 0; }
+    .prompt-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .prompt-word {
+      font-size: clamp(1.45rem, 3.8vw, 2.1rem);
+      font-weight: 800;
+      margin: 0.35rem 0;
+    }
+    .hint-text { color: var(--muted); font-size: 0.92rem; min-height: 1.35em; margin-bottom: 0.8rem; }
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.7rem;
+      margin-top: 0.85rem;
+    }
+    .choice-btn {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      color: var(--text);
+      padding: 0.8rem;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+    .choice-btn:hover { border-color: var(--primary); background: #eff6ff; }
+    .choice-btn.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+    .choice-btn.wrong { background: var(--error-bg); border-color: var(--error); color: var(--error); }
+
+    /* Memory board */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.7rem;
+      margin-top: 0.85rem;
+    }
+    .memory-card {
+      min-height: 76px;
+      padding: 0.7rem 0.6rem;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #e2e8f0;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+    }
+    .memory-card:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-1px); }
+    .memory-card.revealed { background: #eff6ff; border-color: var(--primary); color: #0f172a; }
+    .memory-card.matched { background: var(--success-bg); border-color: var(--success); color: var(--success); cursor: default; }
+    .memory-card.mismatch { background: var(--error-bg); border-color: var(--error); color: var(--error); }
+
+    .feedback { margin-top: 0.9rem; padding: 0.8rem 1rem; border-radius: 10px; font-weight: 600; display: none; }
+    .feedback.ok { display: block; background: var(--success-bg); color: var(--success); }
+    .feedback.ko { display: block; background: var(--error-bg); color: var(--error); }
+
+    .duel-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      margin-top: 0.85rem;
+    }
+    .duel-scores {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      align-items: center;
+    }
+    .review-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 0.75rem 0.95rem;
+      margin-top: 0.85rem;
+    }
+    .review-count-badge {
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+    }
+    .review-help { font-size: 0.84rem; color: #78350f; margin-top: 0.35rem; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 420px;
+      width: 100%;
+      padding: 1.25rem;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22);
+    }
+    .modal-title { font-size: 1.08rem; font-weight: 700; margin: 0 0 0.5rem; }
+    .modal-msg { color: var(--muted); font-size: 0.92rem; margin: 0 0 0.85rem; }
+    .toast-banner {
+      position: fixed;
+      bottom: 1.1rem;
+      right: 1.1rem;
+      background: #0f172a;
+      color: #fff;
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+      display: none;
+      z-index: 1100;
+    }
+    .toast-banner.show { display: block; }
+    .status-line { font-size: 0.83rem; color: var(--muted); margin-top: 0.65rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Révisions 5P & 7P</h1>
+    <p>Profils individuels, pondération par degré, Duel, Memory &amp; Mots à revoir</p>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <div class="panel-title">
+        <span>Profil &amp; Répartition par degré (%)</span>
+        <span class="badge" id="activeProfileBadge">Profil actif</span>
+      </div>
+      <div class="controls-grid">
+        <div>
+          <label for="profileSelect">Élève / Profil</label>
+          <select id="profileSelect">
+            <option value="ethan">Ethan</option>
+            <option value="deven">Deven</option>
+            <option value="commun">Commun / Libre</option>
+          </select>
+        </div>
+        <div>
+          <label for="mixModeSelect">Sélection des unités</label>
+          <select id="mixModeSelect">
+            <option value="weighted">Pondérée par degré (%)</option>
+            <option value="single">Unité choisie uniquement</option>
+            <option value="review">Mots à revoir uniquement</option>
+          </select>
+        </div>
+        <div>
+          <label for="unitSelect">Unité / Chapitre</label>
+          <select id="unitSelect"></select>
+        </div>
+      </div>
+
+      <div class="weights-grid">
+        <div class="weight-box">
+          <label for="pct5p">Part degrés 5P (%)</label>
+          <input type="number" id="pct5p" min="0" max="100" step="5" />
+        </div>
+        <div class="weight-box">
+          <label for="pct7p">Part degrés 7P (%)</label>
+          <input type="number" id="pct7p" min="0" max="100" step="5" />
+        </div>
+        <div class="btn-row" style="margin-top: 0;">
+          <button class="btn-secondary" id="balancePctBtn" type="button">Compléter à 100 %</button>
+          <button class="btn-secondary" id="resetProfileBtn" type="button">Réinitialiser profil</button>
+        </div>
+      </div>
+      <div class="status-line" id="weightInfo"></div>
+    </section>
+
+    <section class="panel">
+      <div class="controls-grid">
+        <div>
+          <label for="langFilter">Matière</label>
+          <select id="langFilter">
+            <option value="all">Toutes les matières</option>
+            <option value="de">Allemand (5P &amp; 7P)</option>
+            <option value="en">Anglais (7P)</option>
+            <option value="fr">Français</option>
+          </select>
+        </div>
+        <div>
+          <label for="modeSelect">Mode d'exercice</label>
+          <select id="modeSelect">
+            <option value="qcm">QCM (choix multiples)</option>
+            <option value="write">Saisie libre</option>
+            <option value="memory">Memory (paires)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="duel-bar">
+        <div style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center;">
+          <label for="gameModeSelect" style="margin:0;">Mode de jeu :</label>
+          <select id="gameModeSelect" style="width:auto; min-width:165px;">
+            <option value="solo">Solo / Entraînement</option>
+            <option value="duel">Duel (2 joueurs, sans PIN répété)</option>
+          </select>
+          <span id="duelOpponentWrap" style="display:none; align-items:center; gap:0.4rem;">
+            <label for="duelOpponentSelect" style="margin:0;">Adversaire :</label>
+            <select id="duelOpponentSelect" style="width:auto; min-width:130px;"></select>
+          </span>
+        </div>
+        <div class="duel-scores" id="duelScoreDisplay" style="display:none;"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-primary" id="newQuestionBtn" type="button">Nouvelle question / partie</button>
+        <button class="btn-secondary" id="hintBtn" type="button">Indice</button>
+        <button class="btn-accent" id="speakBtn" type="button">Écouter</button>
+      </div>
+
+      <div class="review-bar">
+        <div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
+            <span class="review-count-badge" id="reviewCountBadge">Mots à revoir : 0</span>
+            <button class="btn-accent" id="practiceReviewBtn" type="button" style="padding:0.45rem 0.8rem; font-size:0.86rem;">Réviser les mots à revoir</button>
+            <button class="btn-secondary" id="clearReviewBtn" type="button" style="padding:0.45rem 0.8rem; font-size:0.86rem;">Vider la liste</button>
+          </div>
+          <div class="review-help">
+            Fonctionnement : toute erreur ajoute automatiquement le mot ici. Il disparaît dès qu'il est réussi.
+          </div>
+        </div>
+      </div>
+
+      <div class="status-line" id="sourceStatus">Chargement des fichiers data/*.json…</div>
+    </section>
+
+    <section class="panel">
+      <div class="stats">
+        <span class="badge" id="unitBadge">Unité</span>
+        <div>
+          Score : <strong id="scoreVal">0</strong> / <strong id="totalVal">0</strong>
+          &nbsp;|&nbsp; Série : <strong id="streakVal">0</strong>
+        </div>
+      </div>
+
+      <div class="question-box">
+        <div class="prompt-label" id="promptLabel">Traduire ou compléter</div>
+        <div class="prompt-word" id="promptText">—</div>
+        <div class="hint-text" id="hintDisplay"></div>
+
+        <div id="writeArea" style="display:none; max-width:440px; margin:0 auto;">
+          <input type="text" id="answerInput" placeholder="Écris ta réponse ici…" autocomplete="off" />
+          <div class="btn-row" style="justify-content:center;">
+            <button class="btn-primary" id="checkWriteBtn" type="button">Valider</button>
+          </div>
+        </div>
+
+        <div class="choices" id="choicesArea"></div>
+        <div class="memory-grid" id="memoryArea" style="display:none;"></div>
+        <div class="feedback" id="feedbackBox"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal-card">
+      <div class="modal-title">Vérification du code PIN</div>
+      <p class="modal-msg" id="pinModalMsg">Entre le code PIN pour changer de profil ou accéder aux réglages.</p>
+      <input type="password" id="pinModalInput" inputmode="numeric" maxlength="8" placeholder="Code PIN" />
+      <label style="display:flex; align-items:center; gap:0.45rem; margin-top:0.65rem; font-weight:500;">
+        <input type="checkbox" id="keepSessionCheck" checked style="width:auto;" />
+        <span>Garder la session déverrouillée pendant 30 min</span>
+      </label>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button class="btn-secondary" id="pinCancelBtn" type="button">Annuler</button>
+        <button class="btn-primary" id="pinConfirmBtn" type="button">Valider</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal-card">
+      <div class="modal-title" id="confirmModalTitle">Confirmation</div>
+      <p class="modal-msg" id="confirmModalMsg"></p>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button class="btn-secondary" id="confirmCancelBtn" type="button">Annuler</button>
+        <button class="btn-primary" id="confirmOkBtn" type="button">Confirmer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-banner" id="toastBanner"></div>
+
+  <script>
+  const PIN_SESSION_KEY = "revisions_pin_session_v1";
+  const DEFAULT_PIN = "1234";
+  const SESSION_DURATION_MS = 30 * 60 * 1000;
+  const REVIEW_STORAGE_KEY = "revisions_words_to_review_v1";
+  const STORAGE_KEY = "revisions_profiles_weights_v1";
+
+  const DEFAULT_PROFILES = {
+    ethan: { label: "Ethan", pct5p: 70, pct7p: 30, mixMode: "weighted", unitId: "de-5p-u1" },
+    deven: { label: "Deven", pct5p: 50, pct7p: 50, mixMode: "weighted", unitId: "de-7p-u1" },
+    commun: { label: "Commun / Libre", pct5p: 50, pct7p: 50, mixMode: "single", unitId: "de-5p-u1" }
+  };
+
+  function isPinSessionValid() {
+    try {
+      const raw = sessionStorage.getItem(PIN_SESSION_KEY);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      return Boolean(parsed && parsed.expiresAt && Date.now() < parsed.expiresAt);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function grantPinSession(durationMs = SESSION_DURATION_MS) {
+    try {
+      sessionStorage.setItem(PIN_SESSION_KEY, JSON.stringify({ expiresAt: Date.now() + durationMs }));
+    } catch (_) {}
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById("toastBanner");
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+  }
+
+  function openConfirmModal(title, message, onConfirm) {
+    const modal = document.getElementById("confirmModal");
+    document.getElementById("confirmModalTitle").textContent = title;
+    document.getElementById("confirmModalMsg").textContent = message;
+    const okBtn = document.getElementById("confirmOkBtn");
+    const cancelBtn = document.getElementById("confirmCancelBtn");
+    modal.classList.add("open");
+
+    function cleanup() {
+      modal.classList.remove("open");
+      okBtn.removeEventListener("click", handleOk);
+      cancelBtn.removeEventListener("click", cleanup);
+    }
+    function handleOk() {
+      cleanup();
+      onConfirm();
+    }
+    okBtn.addEventListener("click", handleOk);
+    cancelBtn.addEventListener("click", cleanup);
+  }
+
+  function requirePinIfNeeded(reasonText, onSuccess, onCancelCb) {
+    if (isPinSessionValid()) {
+      onSuccess();
+      return;
+    }
+    const modal = document.getElementById("pinModal");
+    const msgEl = document.getElementById("pinModalMsg");
+    const inputEl = document.getElementById("pinModalInput");
+    const keepCheck = document.getElementById("keepSessionCheck");
+    const okBtn = document.getElementById("pinConfirmBtn");
+    const cancelBtn = document.getElementById("pinCancelBtn");
+
+    msgEl.textContent = reasonText;
+    inputEl.value = "";
+    modal.classList.add("open");
+    setTimeout(() => inputEl.focus(), 40);
+
+    function cleanup() {
+      modal.classList.remove("open");
+      okBtn.removeEventListener("click", onOk);
+      cancelBtn.removeEventListener("click", onCancel);
+      inputEl.removeEventListener("keydown", onKey);
+    }
+    function onCancel() {
+      cleanup();
+      if (typeof onCancelCb === "function") onCancelCb();
+    }
+    function onOk() {
+      const expectedPin = state.adminPin || DEFAULT_PIN;
+      if (inputEl.value.trim() === expectedPin) {
+        grantPinSession(keepCheck.checked ? SESSION_DURATION_MS : 5 * 60 * 1000);
+        cleanup();
+        showToast("Session déverrouillée");
+        onSuccess();
+      } else {
+        msgEl.textContent = "Code PIN incorrect. Réessaie.";
+        inputEl.value = "";
+        inputEl.focus();
+      }
+    }
+    function onKey(e) {
+      if (e.key === "Enter") onOk();
+      if (e.key === "Escape") onCancel();
+    }
+
+    okBtn.addEventListener("click", onOk);
+    cancelBtn.addEventListener("click", onCancel);
+    inputEl.addEventListener("keydown", onKey);
+  }
+
+  function loadSavedProfiles() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(DEFAULT_PROFILES);
+      const parsed = JSON.parse(raw);
+      return {
+        ethan: { ...DEFAULT_PROFILES.ethan, ...(parsed.ethan || {}) },
+        deven: { ...DEFAULT_PROFILES.deven, ...(parsed.deven || {}) },
+        commun: { ...DEFAULT_PROFILES.commun, ...(parsed.commun || {}) }
+      };
+    } catch (_) {
+      return structuredClone(DEFAULT_PROFILES);
+    }
+  }
+
+  function saveProfiles() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.profiles)); } catch (_) {}
+  }
+
+  function loadReviewStore() {
+    try {
+      const raw = localStorage.getItem(REVIEW_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : { ethan: {}, deven: {}, commun: {} };
+    } catch (_) {
+      return { ethan: {}, deven: {}, commun: {} };
+    }
+  }
+
+  function saveReviewStore() {
+    try { localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(state.reviewStore)); } catch (_) {}
+  }
+
+  const state = {
+    catalog: [],
+    fileCache: {},
+    unitItems: {},
+    profiles: loadSavedProfiles(),
+    reviewStore: loadReviewStore(),
+    activeProfileKey: "ethan",
+    gameMode: "solo",
+    duelOpponent: "deven",
+    duelTurnIndex: 0,
+    duelScores: { ethan: 0, deven: 0, commun: 0 },
+    currentItem: null,
+    currentUnitId: "de-5p-u1",
+    score: 0,
+    total: 0,
+    streak: 0,
+    answered: false,
+    memory: {
+      cards: [],
+      flippedIndices: [],
+      locked: false,
+      matchedPairs: 0,
+      totalPairs: 0,
+      flipTimer: null
+    }
+  };
+
+  const profileSelect = document.getElementById("profileSelect");
+  const activeProfileBadge = document.getElementById("activeProfileBadge");
+  const mixModeSelect = document.getElementById("mixModeSelect");
+  const unitSelect = document.getElementById("unitSelect");
+  const pct5pInput = document.getElementById("pct5p");
+  const pct7pInput = document.getElementById("pct7p");
+  const weightInfo = document.getElementById("weightInfo");
+  const langFilter = document.getElementById("langFilter");
+  const modeSelect = document.getElementById("modeSelect");
+  const gameModeSelect = document.getElementById("gameModeSelect");
+  const duelOpponentWrap = document.getElementById("duelOpponentWrap");
+  const duelOpponentSelect = document.getElementById("duelOpponentSelect");
+  const duelScoreDisplay = document.getElementById("duelScoreDisplay");
+  const unitBadge = document.getElementById("unitBadge");
+  const promptLabel = document.getElementById("promptLabel");
+  const promptText = document.getElementById("promptText");
+  const hintDisplay = document.getElementById("hintDisplay");
+  const choicesArea = document.getElementById("choicesArea");
+  const writeArea = document.getElementById("writeArea");
+  const memoryArea = document.getElementById("memoryArea");
+  const answerInput = document.getElementById("answerInput");
+  const feedbackBox = document.getElementById("feedbackBox");
+  const sourceStatus = document.getElementById("sourceStatus");
+
+  function getActiveProfile() {
+    return state.profiles[state.activeProfileKey];
+  }
+
+  function getItemKey(unitId, item) {
+    const label = item.target || item.answer || item.prompt || item.fr || "";
+    return `${unitId}::${label}`;
+  }
+
+  function getProfileReviewEntries(profileKey = state.activeProfileKey) {
+    const map = state.reviewStore[profileKey] || {};
+    return Object.values(map);
+  }
+
+  function updateReviewUI() {
+    const entries = getProfileReviewEntries();
+    const badge = document.getElementById("reviewCountBadge");
+    const btn = document.getElementById("practiceReviewBtn");
+    if (badge) {
+      badge.textContent = `Mots à revoir (${getActiveProfile().label}) : ${entries.length}`;
+    }
+    if (btn) {
+      btn.disabled = entries.length === 0;
+      btn.style.opacity = entries.length === 0 ? "0.55" : "1";
+    }
+  }
+
+  function recordWordOutcome(unitId, item, isOk) {
+    if (!item) return;
+    const pKey = state.gameMode === "duel"
+      ? (state.duelTurnIndex % 2 === 0 ? state.activeProfileKey : state.duelOpponent)
+      : state.activeProfileKey;
+    if (!state.reviewStore[pKey]) state.reviewStore[pKey] = {};
+    const key = getItemKey(unitId, item);
+    if (!isOk) {
+      const prev = state.reviewStore[pKey][key];
+      state.reviewStore[pKey][key] = {
+        unitId,
+        item,
+        mistakes: (prev ? prev.mistakes : 0) + 1,
+        updatedAt: Date.now()
+      };
+    } else if (state.reviewStore[pKey][key]) {
+      delete state.reviewStore[pKey][key];
+    }
+    saveReviewStore();
+    updateReviewUI();
+  }
+
+  function updateWeightInfo() {
+    const p = getActiveProfile();
+    const sum = Number(p.pct5p) + Number(p.pct7p);
+    weightInfo.textContent =
+      `Pondération ${p.label} : ${p.pct5p}% degrés 5P / ${p.pct7p}% degrés 7P ` +
+      (sum === 100 ? "(total = 100%)" : `(total actuel = ${sum}%, pondération proportionnelle appliquée)`);
+  }
+
+  function syncProfileUI() {
+    const p = getActiveProfile();
+    profileSelect.value = state.activeProfileKey;
+    activeProfileBadge.textContent = `Profil : ${p.label}`;
+    pct5pInput.value = p.pct5p;
+    pct7pInput.value = p.pct7p;
+    mixModeSelect.value = p.mixMode;
+    if (p.unitId && state.catalog.some(u => u.id === p.unitId)) {
+      unitSelect.value = p.unitId;
+    }
+    updateWeightInfo();
+    updateReviewUI();
+  }
+
+  function syncDuelUI() {
+    const isDuel = state.gameMode === "duel";
+    duelOpponentWrap.style.display = isDuel ? "inline-flex" : "none";
+    duelScoreDisplay.style.display = isDuel ? "flex" : "none";
+    duelOpponentSelect.innerHTML = "";
+    Object.entries(state.profiles).forEach(([key, prof]) => {
+      if (key === state.activeProfileKey) return;
+      const opt = document.createElement("option");
+      opt.value = key;
+      opt.textContent = prof.label;
+      duelOpponentSelect.appendChild(opt);
+    });
+    if (state.duelOpponent === state.activeProfileKey || !state.profiles[state.duelOpponent]) {
+      state.duelOpponent = duelOpponentSelect.options[0]?.value || "deven";
+    }
+    duelOpponentSelect.value = state.duelOpponent;
+    renderDuelScores();
+  }
+
+  function renderDuelScores() {
+    if (state.gameMode !== "duel") return;
+    const p1 = state.profiles[state.activeProfileKey];
+    const p2 = state.profiles[state.duelOpponent];
+    const activePlayer = state.duelTurnIndex % 2 === 0 ? p1 : p2;
+    duelScoreDisplay.innerHTML =
+      `<span>${p1.label}: ${state.duelScores[state.activeProfileKey] || 0}</span>` +
+      `<span>vs</span>` +
+      `<span>${p2.label}: ${state.duelScores[state.duelOpponent] || 0}</span>` +
+      `<span class="badge">Tour : ${activePlayer.label}</span>`;
+  }
+
+  async function fetchJsonFile(filePath) {
+    if (state.fileCache[filePath]) return state.fileCache[filePath];
+    const res = await fetch(filePath);
+    if (!res.ok) throw new Error(`HTTP ${res.status} sur ${filePath}`);
+    const data = await res.json();
+    state.fileCache[filePath] = data;
+    return data;
+  }
+
+  async function initApp() {
+    try {
+      const catJson = await fetchJsonFile("data/catalog.json");
+      state.catalog = Array.isArray(catJson.lessons) ? catJson.lessons : [];
+      populateUnitSelect();
+      syncProfileUI();
+      syncDuelUI();
+      await ensureUnitsLoaded(state.catalog.map(u => u.id));
+      sourceStatus.textContent = `Catalogue chargé (${state.catalog.length} unités modulaires depuis data/*.json).`;
+      nextQuestion();
+    } catch (err) {
+      sourceStatus.textContent =
+        `Impossible de charger data/catalog.json (${err.message}). ` +
+        `Lance un serveur local (ex. python3 -m http.server) ou héberge sur GitHub Pages.`;
+    }
+  }
+
+  function populateUnitSelect() {
+    const lang = langFilter.value;
+    const filtered = state.catalog.filter(u => lang === "all" || u.lang === lang);
+    unitSelect.innerHTML = "";
+    filtered.forEach(u => {
+      const opt = document.createElement("option");
+      opt.value = u.id;
+      opt.textContent = u.title;
+      unitSelect.appendChild(opt);
+    });
+    const p = getActiveProfile();
+    if (filtered.some(u => u.id === p.unitId)) {
+      unitSelect.value = p.unitId;
+    } else if (filtered.length > 0) {
+      unitSelect.value = filtered[0].id;
+      p.unitId = filtered[0].id;
+      saveProfiles();
+    }
+  }
+
+  async function ensureUnitsLoaded(unitIds) {
+    for (const unitId of unitIds) {
+      if (state.unitItems[unitId]) continue;
+      const meta = state.catalog.find(u => u.id === unitId);
+      if (!meta || !meta.file) continue;
+      const fileData = await fetchJsonFile(meta.file);
+      state.unitItems[unitId] = Array.isArray(fileData) ? fileData : (fileData[unitId] || []);
+    }
+  }
+
+  function pickUnitByDegreeWeight() {
+    const lang = langFilter.value;
+    const p = getActiveProfile();
+    const candidates = state.catalog.filter(u =>
+      (lang === "all" || u.lang === lang) &&
+      (state.unitItems[u.id] || []).length > 0
+    );
+    if (!candidates.length) return null;
+
+    if (p.mixMode === "single" && unitSelect.value) {
+      const chosen = candidates.find(u => u.id === unitSelect.value);
+      if (chosen) return chosen;
+    }
+
+    const group5p = candidates.filter(u => Number(u.levelRank) <= 5);
+    const group7p = candidates.filter(u => Number(u.levelRank) >= 7);
+    const w5 = Math.max(0, Number(p.pct5p) || 0);
+    const w7 = Math.max(0, Number(p.pct7p) || 0);
+
+    let pool = candidates;
+    if (group5p.length && group7p.length && (w5 + w7) > 0) {
+      const roll = Math.random() * (w5 + w7);
+      pool = roll < w5 ? group5p : group7p;
+    } else if (group5p.length && w5 > 0) {
+      pool = group5p;
+    } else if (group7p.length && w7 > 0) {
+      pool = group7p;
+    }
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  function normalizeText(str) {
+    return (str || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .replace(/ß/g, "ss")
+      .replace(/[?!.,;:'"’]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function updateScoreboard() {
+    document.getElementById("scoreVal").textContent = state.score;
+    document.getElementById("totalVal").textContent = state.total;
+    document.getElementById("streakVal").textContent = state.streak;
+  }
+
+  function startMemoryRound(unitMeta, items) {
+    clearTimeout(state.memory.flipTimer);
+    choicesArea.style.display = "none";
+    writeArea.style.display = "none";
+    memoryArea.style.display = "grid";
+    promptLabel.textContent = "Jeu de Memory — Associe les paires";
+    promptText.textContent = "Retourne 2 cartes correspondantes";
+    hintDisplay.textContent = "En cas d'erreur, les cartes se retournent automatiquement sans cliquer sur Suivant.";
+    feedbackBox.className = "feedback";
+    feedbackBox.textContent = "";
+
+    const validPairs = items.filter(it => it.fr && it.target);
+    const chosen = [...validPairs].sort(() => Math.random() - 0.5).slice(0, Math.min(6, validPairs.length));
+    const cards = [];
+    chosen.forEach((it, idx) => {
+      cards.push({ pairId: idx, text: it.fr, side: "fr", unitId: unitMeta.id, item: it, matched: false });
+      cards.push({ pairId: idx, text: it.target, side: "target", unitId: unitMeta.id, item: it, matched: false });
+    });
+    cards.sort(() => Math.random() - 0.5);
+
+    state.memory = {
+      cards,
+      flippedIndices: [],
+      locked: false,
+      matchedPairs: 0,
+      totalPairs: chosen.length,
+      flipTimer: null
+    };
+    renderMemoryBoard();
+  }
+
+  function renderMemoryBoard() {
+    memoryArea.innerHTML = "";
+    state.memory.cards.forEach((card, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const isFlipped = state.memory.flippedIndices.includes(idx);
+      btn.className = "memory-card";
+      if (card.matched) {
+        btn.classList.add("matched");
+        btn.textContent = card.text;
+        btn.disabled = true;
+      } else if (isFlipped) {
+        btn.classList.add(card.tempError ? "mismatch" : "revealed");
+        btn.textContent = card.text;
+        btn.disabled = true;
+      } else {
+        btn.textContent = "?";
+      }
+      btn.addEventListener("click", () => onMemoryCardClick(idx));
+      memoryArea.appendChild(btn);
+    });
+  }
+
+  function onMemoryCardClick(idx) {
+    if (state.memory.locked) return;
+    const card = state.memory.cards[idx];
+    if (!card || card.matched || state.memory.flippedIndices.includes(idx)) return;
+
+    state.memory.flippedIndices.push(idx);
+    state.currentItem = card.item;
+    renderMemoryBoard();
+
+    if (state.memory.flippedIndices.length < 2) return;
+
+    const [i1, i2] = state.memory.flippedIndices;
+    const c1 = state.memory.cards[i1];
+    const c2 = state.memory.cards[i2];
+    state.total += 1;
+
+    if (c1.pairId === c2.pairId && c1.side !== c2.side) {
+      c1.matched = true;
+      c2.matched = true;
+      state.memory.flippedIndices = [];
+      state.memory.matchedPairs += 1;
+      state.score += 1;
+      state.streak += 1;
+      recordWordOutcome(c1.unitId, c1.item, true);
+      if (state.gameMode === "duel") {
+        const scorerKey = state.duelTurnIndex % 2 === 0 ? state.activeProfileKey : state.duelOpponent;
+        state.duelScores[scorerKey] = (state.duelScores[scorerKey] || 0) + 1;
+        state.duelTurnIndex += 1;
+        renderDuelScores();
+      }
+      updateScoreboard();
+      feedbackBox.className = "feedback ok";
+      feedbackBox.textContent = `Paire trouvée : ${c1.item.fr} = ${c1.item.target}`;
+      renderMemoryBoard();
+
+      if (state.memory.matchedPairs === state.memory.totalPairs) {
+        showToast("Bravo ! Toutes les paires du Memory sont trouvées.");
+      }
+    } else {
+      // Mismatch: automatically flip back after a brief pause — no "Suivant" click required!
+      state.memory.locked = true;
+      c1.tempError = true;
+      c2.tempError = true;
+      state.streak = 0;
+      recordWordOutcome(c1.unitId, c1.item, false);
+      if (state.gameMode === "duel") {
+        state.duelTurnIndex += 1;
+        renderDuelScores();
+      }
+      updateScoreboard();
+      feedbackBox.className = "feedback ko";
+      feedbackBox.textContent = "Ce n'est pas la bonne paire — continue directement.";
+      renderMemoryBoard();
+
+      state.memory.flipTimer = setTimeout(() => {
+        c1.tempError = false;
+        c2.tempError = false;
+        state.memory.flippedIndices = [];
+        state.memory.locked = false;
+        feedbackBox.className = "feedback";
+        feedbackBox.textContent = "";
+        renderMemoryBoard();
+      }, 900);
+    }
+  }
+
+  function nextQuestion() {
+    clearTimeout(state.memory.flipTimer);
+    const p = getActiveProfile();
+    let unitMeta = null;
+    let items = [];
+    let item = null;
+
+    if (p.mixMode === "review") {
+      const lang = langFilter.value;
+      const entries = getProfileReviewEntries().filter(entry => {
+        const meta = state.catalog.find(u => u.id === entry.unitId);
+        return meta && (lang === "all" || meta.lang === lang);
+      });
+      if (!entries.length) {
+        showToast("Aucun mot à revoir ! Retour au mode pondéré.");
+        p.mixMode = "weighted";
+        saveProfiles();
+        syncProfileUI();
+        return nextQuestion();
+      }
+      const chosenEntry = entries[Math.floor(Math.random() * entries.length)];
+      unitMeta = state.catalog.find(u => u.id === chosenEntry.unitId);
+      items = entries.map(e => e.item);
+      item = chosenEntry.item;
+    } else {
+      unitMeta = pickUnitByDegreeWeight();
+      if (!unitMeta) return;
+      items = state.unitItems[unitMeta.id] || [];
+      if (!items.length) return;
+      item = items[Math.floor(Math.random() * items.length)];
+    }
+
+    state.currentUnitId = unitMeta.id;
+    unitBadge.textContent = p.mixMode === "review"
+      ? `À revoir • ${unitMeta.langLabel} ${unitMeta.grade}`
+      : `${unitMeta.langLabel} ${unitMeta.grade}`;
+
+    if (modeSelect.value === "memory" && items.some(x => x.fr && x.target)) {
+      startMemoryRound(unitMeta, items);
+      return;
+    }
+
+    memoryArea.style.display = "none";
+    promptLabel.textContent = "Traduire ou compléter";
+    state.answered = false;
+    feedbackBox.className = "feedback";
+    feedbackBox.textContent = "";
+    hintDisplay.textContent = "";
+    answerInput.value = "";
+    state.currentItem = item;
+
+    if (item.type === "cloze") {
+      promptText.textContent = item.prompt;
+      writeArea.style.display = "none";
+      choicesArea.style.display = "grid";
+      renderChoices(item.choices, item.answer);
+      return;
+    }
+
+    promptText.textContent = item.fr;
+    if (modeSelect.value === "write") {
+      choicesArea.style.display = "none";
+      writeArea.style.display = "block";
+      answerInput.focus();
+    } else {
+      writeArea.style.display = "none";
+      choicesArea.style.display = "grid";
+      const distractors = items
+        .filter(x => x.target && x.target !== item.target)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3)
+        .map(x => x.target);
+      const options = [item.target, ...distractors].sort(() => Math.random() - 0.5);
+      renderChoices(options, item.target);
+    }
+  }
+
+  function renderChoices(options, correctAnswer) {
+    choicesArea.innerHTML = "";
+    options.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice-btn";
+      btn.textContent = opt;
+      btn.addEventListener("click", () => handleAnswer(opt, correctAnswer, btn));
+      choicesArea.appendChild(btn);
+    });
+  }
+
+  function handleAnswer(given, expected, btnEl = null) {
+    if (state.answered) return;
+    state.answered = true;
+    state.total += 1;
+    const isOk = normalizeText(given) === normalizeText(expected);
+    recordWordOutcome(state.currentUnitId, state.currentItem, isOk);
+
+    if (isOk) {
+      state.score += 1;
+      state.streak += 1;
+      if (state.gameMode === "duel") {
+        const scorerKey = state.duelTurnIndex % 2 === 0 ? state.activeProfileKey : state.duelOpponent;
+        state.duelScores[scorerKey] = (state.duelScores[scorerKey] || 0) + 1;
+      }
+      if (btnEl) btnEl.classList.add("correct");
+      feedbackBox.className = "feedback ok";
+      feedbackBox.textContent = `Bravo ! Réponse attendue : ${expected}`;
+    } else {
+      state.streak = 0;
+      if (btnEl) btnEl.classList.add("wrong");
+      Array.from(choicesArea.children).forEach(b => {
+        if (normalizeText(b.textContent) === normalizeText(expected)) {
+          b.classList.add("correct");
+        }
+      });
+      feedbackBox.className = "feedback ko";
+      feedbackBox.textContent = `Pas tout à fait. Réponse correcte : ${expected}`;
+    }
+
+    if (state.gameMode === "duel") {
+      state.duelTurnIndex += 1;
+      renderDuelScores();
+    }
+    updateScoreboard();
+  }
+
+  function speakCurrent() {
+    const item = state.currentItem;
+    if (!item || !("speechSynthesis" in window)) return;
+    const text = item.target || item.answer || "";
+    if (!text) return;
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = item.langCode || "de-DE";
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utter);
+  }
+
+  gameModeSelect.addEventListener("change", () => {
+    state.gameMode = gameModeSelect.value;
+    state.duelTurnIndex = 0;
+    syncDuelUI();
+    nextQuestion();
+  });
+
+  duelOpponentSelect.addEventListener("change", () => {
+    state.duelOpponent = duelOpponentSelect.value;
+    state.duelTurnIndex = 0;
+    renderDuelScores();
+    nextQuestion();
+  });
+
+  profileSelect.addEventListener("change", () => {
+    const targetKey = profileSelect.value;
+    if (targetKey === state.activeProfileKey) return;
+    requirePinIfNeeded(
+      `Entre le code PIN pour passer sur le profil ${state.profiles[targetKey].label}.`,
+      () => {
+        state.activeProfileKey = targetKey;
+        syncProfileUI();
+        syncDuelUI();
+        nextQuestion();
+      },
+      () => {
+        profileSelect.value = state.activeProfileKey;
+      }
+    );
+  });
+
+  pct5pInput.addEventListener("change", () => {
+    const p = getActiveProfile();
+    p.pct5p = Math.max(0, Math.min(100, Number(pct5pInput.value) || 0));
+    saveProfiles();
+    updateWeightInfo();
+  });
+
+  pct7pInput.addEventListener("change", () => {
+    const p = getActiveProfile();
+    p.pct7p = Math.max(0, Math.min(100, Number(pct7pInput.value) || 0));
+    saveProfiles();
+    updateWeightInfo();
+  });
+
+  document.getElementById("balancePctBtn").addEventListener("click", () => {
+    const p = getActiveProfile();
+    p.pct5p = Math.max(0, Math.min(100, Number(pct5pInput.value) || 0));
+    p.pct7p = Math.max(0, 100 - p.pct5p);
+    saveProfiles();
+    syncProfileUI();
+    nextQuestion();
+  });
+
+  document.getElementById("resetProfileBtn").addEventListener("click", () => {
+    requirePinIfNeeded(
+      `Entre le code PIN pour réinitialiser le profil ${getActiveProfile().label}.`,
+      () => {
+        state.profiles[state.activeProfileKey] = structuredClone(DEFAULT_PROFILES[state.activeProfileKey]);
+        saveProfiles();
+        syncProfileUI();
+        showToast("Profil réinitialisé");
+        nextQuestion();
+      }
+    );
+  });
+
+  mixModeSelect.addEventListener("change", () => {
+    const p = getActiveProfile();
+    p.mixMode = mixModeSelect.value;
+    saveProfiles();
+    nextQuestion();
+  });
+
+  unitSelect.addEventListener("change", () => {
+    const p = getActiveProfile();
+    p.unitId = unitSelect.value;
+    saveProfiles();
+    if (p.mixMode === "single") nextQuestion();
+  });
+
+  langFilter.addEventListener("change", () => {
+    populateUnitSelect();
+    nextQuestion();
+  });
+
+  modeSelect.addEventListener("change", nextQuestion);
+  document.getElementById("newQuestionBtn").addEventListener("click", nextQuestion);
+  document.getElementById("hintBtn").addEventListener("click", () => {
+    if (state.currentItem && state.currentItem.hint) {
+      hintDisplay.textContent = "Indice : " + state.currentItem.hint;
+    }
+  });
+  document.getElementById("speakBtn").addEventListener("click", speakCurrent);
+  document.getElementById("checkWriteBtn").addEventListener("click", () => {
+    if (!state.currentItem) return;
+    handleAnswer(answerInput.value, state.currentItem.target || state.currentItem.answer);
+  });
+  answerInput.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      if (!state.answered) {
+        handleAnswer(answerInput.value, state.currentItem.target || state.currentItem.answer);
+      } else {
+        nextQuestion();
+      }
+    }
+  });
+
+  document.getElementById("practiceReviewBtn").addEventListener("click", () => {
+    const entries = getProfileReviewEntries();
+    if (!entries.length) {
+      showToast("Aucun mot à revoir pour ce profil.");
+      return;
+    }
+    const p = getActiveProfile();
+    p.mixMode = "review";
+    saveProfiles();
+    syncProfileUI();
+    nextQuestion();
+  });
+
+  document.getElementById("clearReviewBtn").addEventListener("click", () => {
+    const entries = getProfileReviewEntries();
+    if (!entries.length) {
+      showToast("La liste est déjà vide.");
+      return;
+    }
+    openConfirmModal(
+      "Vider les mots à revoir",
+      `Supprimer les ${entries.length} mot(s) à revoir du profil ${getActiveProfile().label} ?`,
+      () => {
+        state.reviewStore[state.activeProfileKey] = {};
+        saveReviewStore();
+        updateReviewUI();
+        showToast("Liste des mots à revoir vidée");
+        if (getActiveProfile().mixMode === "review") {
+          getActiveProfile().mixMode = "weighted";
+          saveProfiles();
+          syncProfileUI();
+          nextQuestion();
+        }
+      }
+    );
+  });
+
+  initApp();
+  </script>
+</body>
+</html>

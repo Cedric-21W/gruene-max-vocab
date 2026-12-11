@@ -1,0 +1,2641 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Famille Weibel — Entraînement Langues & Verbes</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+
+    .brand { display: flex; flex-direction: column; }
+    .brand h1 { margin: 0; font-size: 1.1rem; font-weight: 700; letter-spacing: 0.2px; }
+    .brand span { font-size: 0.78rem; opacity: 0.85; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.16);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
+    .dot.local { background: #fbbf24; }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    h2 { margin: 0 0 12px; font-size: 1.15rem; }
+    h3 { margin: 0 0 10px; font-size: 1rem; }
+
+    .grid-profiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    .profile-btn {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .profile-btn:hover, .profile-btn:active {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(37,99,235,0.14);
+    }
+    .profile-avatar { font-size: 2rem; margin-bottom: 6px; }
+    .profile-name { font-weight: 700; font-size: 1.05rem; }
+    .profile-meta { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .profile-score {
+      margin-top: 8px;
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.15s, transform 0.08s;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-outline:hover:not(:disabled) { background: #f8fafc; }
+    .btn-sm { padding: 7px 12px; font-size: 0.84rem; border-radius: 10px; }
+    .btn-block { width: 100%; }
+
+    .topbar-user {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .mode-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      background: #f8fafc;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .mode-card:hover { border-color: var(--primary); background: #eff6ff; }
+    .mode-card .icon { font-size: 1.45rem; margin-bottom: 4px; }
+    .mode-card .title { font-weight: 700; font-size: 0.95rem; }
+    .mode-card .desc { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    .lesson-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .lesson-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      cursor: pointer;
+    }
+    .lesson-item.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+    .lesson-item.disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      background: #f1f5f9;
+    }
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+      white-space: nowrap;
+    }
+    .badge-de { background: #fef3c7; color: #92400e; }
+    .badge-en { background: #dbeafe; color: #1e40af; }
+    .badge-fr { background: #dcfce7; color: #166534; }
+
+    input[type="text"], input[type="password"], select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.15s;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+    }
+    input[type="text"]:focus, input[type="password"]:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+    input:disabled {
+      background: #f8fafc;
+      color: var(--text);
+      opacity: 1;
+    }
+
+    .flashcard {
+      min-height: 190px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #ffffff, #f1f5f9);
+      border: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      cursor: pointer;
+      user-select: none;
+      margin: 12px 0;
+    }
+    .flashcard .word-main { font-size: 1.7rem; font-weight: 800; margin: 8px 0; }
+    .flashcard .word-sub { font-size: 0.95rem; color: var(--muted); }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-size: 0.96rem;
+    }
+    .feedback-box:empty {
+      display: none;
+    }
+    .feedback-ok {
+      background: var(--success-bg);
+      border-color: #86efac;
+      color: #14532d;
+    }
+    .feedback-ko {
+      background: var(--danger-bg);
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+    .feedback-info {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1e3a8a;
+    }
+    .feedback-winner {
+      background: linear-gradient(135deg, #ecfdf5, #eff6ff);
+      border: 2px solid #2563eb;
+      color: #0f172a;
+    }
+
+    .hl-sujet {
+      background: #fde047;
+      color: #1e293b;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+      box-shadow: 0 0 0 1.5px #eab308;
+    }
+    .hl-temps {
+      background: #bae6fd;
+      color: #0c4a6e;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+      box-shadow: 0 0 0 1.5px #0284c7;
+    }
+    .hl-verbe-ok {
+      background: #bbf7d0;
+      color: #14532d;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    .alpha-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .alpha-tile {
+      padding: 12px 0;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+    }
+    .alpha-tile:hover { border-color: var(--primary); background: #eff6ff; }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    @media (max-width: 480px) {
+      .memory-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .mem-card {
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #1e3a8a;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .mem-card.revealed {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--primary);
+    }
+    .mem-card.matched {
+      background: var(--success-bg);
+      color: #14532d;
+      border-color: var(--success);
+      cursor: default;
+    }
+
+    .mic-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .mic-status {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-top: 8px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0 12px;
+    }
+    .chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .row-actions .btn { flex: 1; min-width: 120px; }
+
+    .hidden { display: none !important; }
+    .text-muted { color: var(--muted); font-size: 0.86rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Famille Weibel</h1>
+    <span>Langues & Conjugaison • 5P / 7P</span>
+  </div>
+  <button type="button" class="status-pill" id="cloudStatus" onclick="onHeaderCloudBadgeClick()">
+    <span class="dot local" id="cloudDot"></span>
+    <span id="cloudText">Local</span>
+  </button>
+</header>
+
+<div class="container">
+
+  <!-- ÉCRAN 1 : SÉLECTION PROFIL -->
+  <section id="screenProfiles" class="card">
+    <h2>Qui s'entraîne ?</h2>
+    <p class="text-muted">Choisis ton profil et entre ton code PIN pour démarrer.</p>
+    <div class="grid-profiles" id="profilesGrid"></div>
+    <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <button type="button" class="btn btn-outline btn-sm" onclick="openDuelSetup('duel')">⚔️ Duel 2 Joueurs</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="openDuelSetup('memory')">🧠 Memory (Solo / Duel)</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="openAdminAuth()">⚙️ Admin</button>
+    </div>
+  </section>
+
+  <!-- ÉCRAN 2 : TABLEAU DE BORD JOUEUR -->
+  <section id="screenDashboard" class="hidden">
+    <div class="card">
+      <div class="topbar-user">
+        <div>
+          <h2 id="dashUserName" style="margin:0;">Bonjour</h2>
+          <span class="text-muted" id="dashUserMeta"></span>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="profile-score" id="dashUserPoints">0 pts</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openOwnPinModal()">🔑 Changer mon PIN</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="logoutUser()">Changer de profil</button>
+        </div>
+      </div>
+
+      <h3>1. Choisis une activité</h3>
+      <div class="mode-grid">
+        <div class="mode-card" onclick="selectMode('flashcards')">
+          <div class="icon">🗂️</div>
+          <div class="title">Cartes & Audio</div>
+          <div class="desc">Écoute et révise le vocabulaire</div>
+        </div>
+        <div class="mode-card" onclick="selectMode('writing')">
+          <div class="icon">✍️</div>
+          <div class="title">Écriture</div>
+          <div class="desc">Traduis sans faute d'orthographe</div>
+        </div>
+        <div class="mode-card" onclick="selectMode('speaking')">
+          <div class="icon">🎙️</div>
+          <div class="title">Prononciation Micro</div>
+          <div class="desc">Dis les mots à voix haute</div>
+        </div>
+        <div class="mode-card" onclick="selectMode('verbs')">
+          <div class="icon">🇫🇷</div>
+          <div class="title">Verbes Français</div>
+          <div class="desc">Verbes de la semaine & phrases à trou</div>
+        </div>
+        <div class="mode-card" onclick="openAlphabetGame()">
+          <div class="icon">🔤</div>
+          <div class="title">Alphabet Audio & Micro</div>
+          <div class="desc">Écoute ou prononce les lettres (DE / EN)</div>
+        </div>
+        <div class="mode-card" onclick="openDuelSetup('memory')">
+          <div class="icon">🧠</div>
+          <div class="title">Memory</div>
+          <div class="desc">Solo ou Duel à 2 joueurs</div>
+        </div>
+        <div class="mode-card" onclick="openDuelSetup('duel')">
+          <div class="icon">⚔️</div>
+          <div class="title">Duel</div>
+          <div class="desc">Affronte un autre membre</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="vocabLessonSelector">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <h3 style="margin:0;">2. Choisis tes leçons (une même langue)</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="clearLessonSelection()">Tout décocher</button>
+      </div>
+      <p class="text-muted" id="lessonRuleHint">Tu peux combiner plusieurs leçons ou années dans une même langue (ex. 5P + 7P Allemand), mais pas mélanger deux langues différentes.</p>
+      <div class="lesson-list" id="dashboardLessonList"></div>
+      <div class="row-actions">
+        <button type="button" class="btn btn-primary" onclick="startVocabGame('flashcards')">Lancer Cartes</button>
+        <button type="button" class="btn btn-success" onclick="startVocabGame('writing')">Lancer Écriture</button>
+        <button type="button" class="btn btn-outline" onclick="startVocabGame('speaking')">Lancer Micro</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉCRAN 3 : CONFIGURATION VERBES FRANÇAIS -->
+  <section id="screenVerbsSetup" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h2 style="margin:0;">🇫🇷 Verbes Français — Paramètres</h2>
+      <button type="button" class="btn btn-outline btn-sm" onclick="backToDashboard()">Retour</button>
+    </div>
+
+    <h3>1. Choisis les verbes de la semaine (1 à plusieurs)</h3>
+    <div style="display:flex; gap:8px; margin-bottom:8px;">
+      <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllVerbs(false)">Tout décocher</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllVerbs(true)">Tout cocher</button>
+    </div>
+    <div class="chip-row" id="verbSelectorChips"></div>
+
+    <h3>2. Choisis le ou les temps</h3>
+    <div class="chip-row" id="tenseSelectorChips"></div>
+
+    <h3>3. Niveau de difficulté (Phrases à trou)</h3>
+    <div class="chip-row" id="verbDifficultyChips">
+      <div class="chip active" data-diff="easy" onclick="setVerbDifficulty('easy')">🟢 Facile (Verbe + Temps)</div>
+      <div class="chip" data-diff="medium" onclick="setVerbDifficulty('medium')">🟠 Médium (Verbe seul)</div>
+      <div class="chip" data-diff="hard" onclick="setVerbDifficulty('hard')">🔴 Hard (Sans verbe ni temps)</div>
+    </div>
+
+    <div class="row-actions">
+      <button type="button" class="btn btn-primary btn-block" onclick="startVerbsExercise()">Démarrer l'exercice</button>
+    </div>
+  </section>
+
+  <!-- ÉCRAN 4 : CONFIGURATION DUEL / MEMORY -->
+  <section id="screenDuelSetup" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h2 id="duelSetupTitle" style="margin:0;">⚔️ Configuration Duel</h2>
+      <button type="button" class="btn btn-outline btn-sm" onclick="cancelDuelSetup()">Annuler</button>
+    </div>
+
+    <div id="duelModeTypeRow" class="hidden" style="margin-bottom:12px;">
+      <label style="font-weight:700; display:block; margin-bottom:6px;">Mode de jeu :</label>
+      <div class="chip-row">
+        <div class="chip active" id="chipMemSolo" onclick="setMemoryPlayers(1)">👤 Solo</div>
+        <div class="chip" id="chipMemDuel" onclick="setMemoryPlayers(2)">👥 Duel 2 Joueurs</div>
+      </div>
+    </div>
+
+    <div id="duelPlayersRow" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+      <div>
+        <label style="font-weight:700; font-size:0.86rem;">Joueur 1</label>
+        <select id="duelP1Select" onchange="renderDuelLessons()"></select>
+      </div>
+      <div id="duelP2Wrapper">
+        <label style="font-weight:700; font-size:0.86rem;">Joueur 2</label>
+        <select id="duelP2Select" onchange="renderDuelLessons()"></select>
+      </div>
+    </div>
+
+    <p class="text-muted" id="duelFilterNotice"></p>
+    <h3>Leçons pour la partie (même langue)</h3>
+    <div class="lesson-list" id="duelLessonList"></div>
+
+    <div class="row-actions">
+      <button type="button" class="btn btn-primary btn-block" id="btnLaunchDuelOrMem" onclick="validateAndLaunchDuel()">Valider et commencer</button>
+    </div>
+  </section>
+
+  <!-- ÉCRAN 5 : ZONE DE JEU (CARTES / ÉCRITURE / MICRO MOTS / DUEL / VERBES) -->
+  <section id="screenGame" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+      <div>
+        <span class="badge" id="gameLangBadge">Langue</span>
+        <span class="text-muted" id="gameProgressText" style="margin-left:6px;">Question 1/10</span>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" onclick="exitGame()">Quitter</button>
+    </div>
+
+    <div id="duelScoreBar" class="hidden" style="display:flex; justify-content:space-between; background:#f1f5f9; padding:10px 14px; border-radius:12px; margin-bottom:12px; font-weight:700;">
+      <span id="duelP1ScoreLabel">J1 : 0</span>
+      <span id="duelTurnBadge" style="color:var(--primary);">Tour de J1</span>
+      <span id="duelP2ScoreLabel">J2 : 0</span>
+    </div>
+
+    <!-- FLASHCARDS -->
+    <div id="playFlashcardArea" class="hidden">
+      <div class="flashcard" onclick="flipFlashcard()">
+        <div class="word-sub" id="fcPromptHint">Clique pour retourner & écouter</div>
+        <div class="word-main" id="fcMainText">Mot</div>
+        <div class="word-sub" id="fcExtraText"></div>
+      </div>
+      <div class="row-actions">
+        <button type="button" class="btn btn-outline" onclick="speakCurrentWord()">🔊 Réécouter</button>
+        <button type="button" class="btn btn-danger" id="btnFcWrong" onclick="answerFlashcard(false)">❌ À revoir</button>
+        <button type="button" class="btn btn-success" id="btnFcRight" onclick="answerFlashcard(true)">✅ Je savais</button>
+      </div>
+      <div id="fcFeedback" class="feedback-box"></div>
+      <div class="row-actions" id="fcNextRow">
+        <button type="button" class="btn btn-primary btn-block" id="btnFcNext" onclick="nextQuestion()" disabled>Question suivante ➡️</button>
+      </div>
+    </div>
+
+    <!-- ÉCRITURE & VERBES -->
+    <div id="playInputArea" class="hidden">
+      <div style="background:#f8fafc; border:1.5px solid var(--border); border-radius:14px; padding:16px; margin-bottom:12px;">
+        <div class="text-muted" id="inputInstruction">Traduis ce mot :</div>
+        <div style="font-size:1.35rem; font-weight:800; margin-top:6px;" id="inputPromptText"></div>
+        <div class="text-muted" id="inputHintDisplay" style="margin-top:6px; color:var(--warn); font-weight:600;"></div>
+      </div>
+
+      <input
+        type="text"
+        id="userAnswerInput"
+        placeholder="Écris ta réponse ici..."
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        data-gramm="false"
+        onkeydown="if(event.key==='Enter' && !state.answered){ checkTextAnswer(); }"
+      />
+
+      <div class="row-actions" id="inputActionRow">
+        <button type="button" class="btn btn-outline" id="btnHint" onclick="useHint()">💡 Indice (-1 pt)</button>
+        <button type="button" class="btn btn-outline" id="btnSpeakInput" onclick="speakCurrentWord()">🔊 Écouter</button>
+        <button type="button" class="btn btn-primary" id="btnValidateInput" onclick="checkTextAnswer()">Valider</button>
+      </div>
+
+      <div id="inputFeedback" class="feedback-box"></div>
+
+      <div class="row-actions" id="inputNextRow">
+        <button type="button" class="btn btn-primary btn-block" id="btnInputNext" onclick="nextQuestion()" disabled>Question suivante ➡️</button>
+      </div>
+    </div>
+
+    <!-- PRONONCIATION MICRO MOTS -->
+    <div id="playSpeakingArea" class="hidden">
+      <div style="background:#f8fafc; border:1.5px solid var(--border); border-radius:14px; padding:18px; margin-bottom:12px; text-align:center;">
+        <div class="text-muted" id="speakInstruction">Prononce à voix haute la traduction en langue cible :</div>
+        <div style="font-size:1.5rem; font-weight:800; margin-top:8px;" id="speakPromptFr"></div>
+        <div class="text-muted" id="speakPromptHint" style="margin-top:6px;"></div>
+      </div>
+
+      <div class="row-actions">
+        <button type="button" class="btn btn-outline" onclick="speakCurrentWord()">🔊 Écouter le modèle</button>
+        <button type="button" class="btn btn-primary" id="btnStartWordMic" onclick="startWordSpeechRecognition()">🎙️ Parler au micro</button>
+      </div>
+
+      <div class="mic-status" id="wordMicStatus">Prêt pour l'écoute vocale.</div>
+      <div id="speakFeedback" class="feedback-box"></div>
+
+      <div class="row-actions" id="speakNextRow">
+        <button type="button" class="btn btn-primary btn-block" id="btnSpeakNext" onclick="nextQuestion()" disabled>Question suivante ➡️</button>
+      </div>
+    </div>
+
+    <!-- BULLE RÉCAPITULATIVE FIN DE PARTIE / DUEL -->
+    <div id="gameEndSummaryBox" class="feedback-box feedback-winner hidden"></div>
+    <div class="row-actions hidden" id="gameEndActionsRow">
+      <button type="button" class="btn btn-primary" onclick="returnAfterGameSummary()">Continuer</button>
+    </div>
+  </section>
+
+  <!-- ÉCRAN 6 : ALPHABET AUDIO & MICRO -->
+  <section id="screenAlphabet" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h2 style="margin:0;">🔤 Alphabet Audio & Micro</h2>
+      <button type="button" class="btn btn-outline btn-sm" onclick="backToDashboard()">Retour</button>
+    </div>
+
+    <div class="chip-row">
+      <div class="chip active" id="alphaLangDe" onclick="setAlphaLang('de-DE')">🇩🇪 Allemand</div>
+      <div class="chip" id="alphaLangEn" onclick="setAlphaLang('en-GB')">🇬🇧 Anglais</div>
+    </div>
+
+    <div class="mic-box">
+      <div style="font-weight:700;">Deux façons de jouer :</div>
+      <div class="text-muted">1. Écoute la lettre et clique dessus • 2. Ou prononce la lettre affichée au micro !</div>
+      <div style="margin-top:8px; font-size:1.05rem;">
+        Lettre à prononcer au micro : <strong id="alphaSpeakTargetLabel" style="font-size:1.3rem; color:var(--primary-dark);">A</strong>
+      </div>
+      <div class="row-actions">
+        <button type="button" class="btn btn-primary" onclick="playAlphaTarget()">🔊 Écouter la lettre</button>
+        <button type="button" class="btn btn-success" id="btnStartAlphaMic" onclick="startAlphaSpeechRecognition()">🎙️ Dire la lettre au micro</button>
+        <button type="button" class="btn btn-outline" id="btnNextAlpha" onclick="nextAlphaRound()" disabled>Lettre suivante ➡️</button>
+      </div>
+      <div class="mic-status" id="alphaMicStatus">Micro prêt.</div>
+    </div>
+
+    <div id="alphaFeedbackBubble" class="feedback-box feedback-info">
+      Écoute la lettre prononcée puis clique sur la bonne lettre ci-dessous, ou prononce la lettre au micro.
+    </div>
+
+    <div class="alpha-grid" id="alphaGrid"></div>
+  </section>
+
+  <!-- ÉCRAN 7 : MEMORY -->
+  <section id="screenMemory" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h2 style="margin:0;">🧠 Memory</h2>
+      <button type="button" class="btn btn-outline btn-sm" onclick="exitGame()">Quitter</button>
+    </div>
+
+    <div id="memScoreBar" style="display:flex; justify-content:space-between; background:#f1f5f9; padding:10px 14px; border-radius:12px; font-weight:700;">
+      <span id="memP1Info">J1 : 0 paires</span>
+      <span id="memTurnInfo" style="color:var(--primary);">À toi de jouer</span>
+      <span id="memP2Info"></span>
+    </div>
+
+    <div id="memFeedback" class="feedback-box feedback-info">
+      Retourne deux cartes correspondantes (Français ↔ Langue cible).
+    </div>
+
+    <div class="memory-grid" id="memoryGrid"></div>
+
+    <div id="memEndSummaryBox" class="feedback-box feedback-winner hidden"></div>
+    <div class="row-actions hidden" id="memEndActionsRow">
+      <button type="button" class="btn btn-primary btn-block" onclick="exitGame()">Retourner au menu</button>
+    </div>
+  </section>
+
+  <!-- ÉCRAN 8 : PANNEAU ADMIN -->
+  <section id="screenAdmin" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h2 style="margin:0;">⚙️ Panneau Administration</h2>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeAdmin()">Fermer</button>
+    </div>
+
+    <h3>☁️ Synchronisation Cloud (Firestore : junior-langues-famille / famille-weibel-2026)</h3>
+    <div style="background:#f8fafc; border:1.5px solid var(--border); border-radius:12px; padding:12px; margin-bottom:16px;">
+      <p class="text-muted" style="margin-top:0;">Colle ou ajuste l'objet <code>firebaseConfig</code> pour la sauvegarde partagée de la famille :</p>
+      <textarea id="cloudConfigInput" rows="6" style="font-size:0.85rem;"></textarea>
+      <div id="cloudModalMsg" class="text-muted" style="margin-top:6px;"></div>
+      <div class="row-actions">
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveCloudConfigFromAdmin()">Appliquer & Connecter Cloud</button>
+      </div>
+    </div>
+
+    <h3>Utilisateurs & Coefficients (PIN masqués — réinitialisation possible)</h3>
+    <div id="adminUsersList" style="display:flex; flex-direction:column; gap:12px; margin-bottom:16px;"></div>
+
+    <div style="background:#f8fafc; border:1.5px solid var(--border); border-radius:12px; padding:12px; margin-bottom:16px;">
+      <h3 style="margin-bottom:8px;">➕ Ajouter un joueur</h3>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+        <input type="text" id="newPlayerName" placeholder="Prénom" autocomplete="off" />
+        <input type="text" id="newPlayerGrade" placeholder="Degré (ex: 6P, 8P, Parent)" autocomplete="off" />
+        <input type="text" id="newPlayerPin" placeholder="Code PIN initial (4 chiffres)" maxlength="6" autocomplete="off" />
+        <input type="text" id="newPlayerMult" placeholder="Coeff (ex: 1.0 ou 0.55)" autocomplete="off" />
+      </div>
+      <button type="button" class="btn btn-success btn-sm" onclick="adminAddPlayer()">Ajouter le joueur</button>
+    </div>
+
+    <button type="button" class="btn btn-primary btn-block" onclick="saveAdminChanges()">💾 Enregistrer & Synchroniser</button>
+  </section>
+
+</div>
+
+<!-- MODALE CODE PIN (CONNEXION / DUEL / ADMIN) -->
+<div class="modal-backdrop" id="pinModal">
+  <div class="modal">
+    <h3 id="pinModalTitle">Code PIN requis</h3>
+    <p class="text-muted" id="pinModalDesc">Entre ton code à 4 chiffres.</p>
+    <input
+      type="password"
+      inputmode="numeric"
+      maxlength="6"
+      id="pinInputField"
+      placeholder="••••"
+      autocomplete="off"
+      onkeydown="if(event.key==='Enter'){ submitPinModal(); }"
+    />
+    <div id="pinErrorMsg" class="text-muted" style="color:var(--danger); margin-top:6px; min-height:18px;"></div>
+    <div class="row-actions">
+      <button type="button" class="btn btn-outline" onclick="closePinModal()">Annuler</button>
+      <button type="button" class="btn btn-primary" onclick="submitPinModal()">Valider</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODALE CHANGEMENT DE SON PROPRE PIN -->
+<div class="modal-backdrop" id="ownPinModal">
+  <div class="modal">
+    <h3>🔑 Changer mon code PIN</h3>
+    <p class="text-muted">Saisis ton code PIN actuel puis ton nouveau code PIN.</p>
+    <div style="margin-bottom:10px;">
+      <label class="text-muted">Code PIN actuel</label>
+      <input type="password" inputmode="numeric" maxlength="6" id="currentOwnPinInput" placeholder="••••" autocomplete="off" />
+    </div>
+    <div style="margin-bottom:6px;">
+      <label class="text-muted">Nouveau code PIN (4 à 6 chiffres)</label>
+      <input type="password" inputmode="numeric" maxlength="6" id="newOwnPinInput" placeholder="••••" autocomplete="off" onkeydown="if(event.key==='Enter'){ submitOwnPinChange(); }" />
+    </div>
+    <div id="ownPinErrorMsg" class="text-muted" style="color:var(--danger); min-height:18px;"></div>
+    <div class="row-actions">
+      <button type="button" class="btn btn-outline" onclick="closeOwnPinModal()">Annuler</button>
+      <button type="button" class="btn btn-primary" onclick="submitOwnPinChange()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const FAMILY_DOC_ID = "famille-weibel-2026";
+  const DEFAULT_FIREBASE_CONFIG = {
+    apiKey: "AIzaSyCweVfxQfXZ9wIyl4LaQKO7Fwm3Ym3pOmQ",
+    authDomain: "junior-langues-famille.firebaseapp.com",
+    projectId: "junior-langues-famille",
+    storageBucket: "junior-langues-famille.firebasestorage.app",
+    messagingSenderId: "312576243906",
+    appId: "1:312576243906:web:1225834bef8a9a5606235b"
+  };
+
+  let db = null;
+  let cloudConnected = false;
+
+  const FALLBACK_CATALOG = {
+    lessons: [
+      { id: "de-5p-u1", lang: "de", langLabel: "Allemand", grade: "5P", levelRank: 5, title: "Der Grüne Max 5P — Unité 1 : Begrüßung & Schule", file: "data/de-5p.json" },
+      { id: "de-5p-u2", lang: "de", langLabel: "Allemand", grade: "5P", levelRank: 5, title: "Der Grüne Max 5P — Unité 2 : Familie, Zahlen & Farben", file: "data/de-5p.json" },
+      { id: "de-5p-u3", lang: "de", langLabel: "Allemand", grade: "5P", levelRank: 5, title: "Der Grüne Max 5P — Unité 3 : Tiere, Essen & Alltag", file: "data/de-5p.json" },
+      { id: "de-7p-u1", lang: "de", langLabel: "Allemand", grade: "7P", levelRank: 7, title: "Junior 7P — Unité 1 : Sport, Freizeit & Hobbys", file: "data/de-7p.json" },
+      { id: "de-7p-u2", lang: "de", langLabel: "Allemand", grade: "7P", levelRank: 7, title: "Junior 7P — Unité 2 : Tagesablauf, Zeit & Schule", file: "data/de-7p.json" },
+      { id: "de-7p-u3", lang: "de", langLabel: "Allemand", grade: "7P", levelRank: 7, title: "Junior 7P — Unité 3 : Reisen, Wetter & Gefühle", file: "data/de-7p.json" },
+      { id: "en-7p-u1", lang: "en", langLabel: "Anglais", grade: "7P", levelRank: 7, title: "MORE! 7e — Unit 1 : Welcome, Family & School", file: "data/en-7p.json" },
+      { id: "en-7p-u2", lang: "en", langLabel: "Anglais", grade: "7P", levelRank: 7, title: "MORE! 7e — Unit 2 : Sports, Routines & Time", file: "data/en-7p.json" },
+      { id: "en-7p-u3", lang: "en", langLabel: "Anglais", grade: "7P", levelRank: 7, title: "MORE! 7e — Unit 3 : Places, Weather & Free Time", file: "data/en-7p.json" },
+      { id: "fr-verbes", lang: "fr", langLabel: "Français", grade: "5P-7P", levelRank: 5, title: "Conjugaison & Phrases à trou", file: "data/fr-verbes.json" }
+    ]
+  };
+
+  const FALLBACK_DATA = {
+    "de-5p-u1": [
+      { fr: "bonjour", target: "Guten Tag", hint: "Salutation polie", langCode: "de-DE" },
+      { fr: "salut / ça va ?", target: "Hallo, wie geht's?", hint: "Salutation familière", langCode: "de-DE" },
+      { fr: "au revoir", target: "auf Wiedersehen", hint: "Quand on part", langCode: "de-DE" },
+      { fr: "merci beaucoup", target: "vielen Dank", hint: "Remerciement", langCode: "de-DE" },
+      { fr: "s'il te plaît", target: "bitte", hint: "Politesse", langCode: "de-DE" },
+      { fr: "l'école", target: "die Schule", hint: "Féminin (die)", langCode: "de-DE" },
+      { fr: "la salle de classe", target: "das Klassenzimmer", hint: "Neutre (das)", langCode: "de-DE" },
+      { fr: "le livre", target: "das Buch", hint: "Neutre (das)", langCode: "de-DE" },
+      { fr: "le cahier", target: "das Heft", hint: "Neutre (das)", langCode: "de-DE" },
+      { fr: "le crayon", target: "der Bleistift", hint: "Masculin (der)", langCode: "de-DE" },
+      { fr: "la gomme", target: "der Radiergummi", hint: "Masculin (der)", langCode: "de-DE" },
+      { fr: "le cartable", target: "der Schulranzen", hint: "Sac d'école (der)", langCode: "de-DE" }
+    ],
+    "de-5p-u2": [
+      { fr: "la famille", target: "die Familie", hint: "Féminin (die)", langCode: "de-DE" },
+      { fr: "la mère", target: "die Mutter", hint: "Féminin (die)", langCode: "de-DE" },
+      { fr: "le père", target: "der Vater", hint: "Masculin (der)", langCode: "de-DE" },
+      { fr: "le frère", target: "der Bruder", hint: "Masculin (der)", langCode: "de-DE" },
+      { fr: "la sœur", target: "die Schwester", hint: "Féminin (die)", langCode: "de-DE" },
+      { fr: "rouge", target: "rot", hint: "Couleur", langCode: "de-DE" },
+      { fr: "bleu", target: "blau", hint: "Couleur", langCode: "de-DE" },
+      { fr: "vert", target: "grün", hint: "Couleur", langCode: "de-DE" },
+      { fr: "jaune", target: "gelb", hint: "Couleur", langCode: "de-DE" },
+      { fr: "noir", target: "schwarz", hint: "Couleur", langCode: "de-DE" },
+      { fr: "dix", target: "zehn", hint: "Nombre 10", langCode: "de-DE" },
+      { fr: "vingt", target: "zwanzig", hint: "Nombre 20", langCode: "de-DE" }
+    ],
+    "de-5p-u3": [
+      { fr: "le chien", target: "der Hund", hint: "Masculin (der)", langCode: "de-DE" },
+      { fr: "le chat", target: "die Katze", hint: "Féminin (die)", langCode: "de-DE" },
+      { fr: "l'oiseau", target: "der Vogel", hint: "Masculin (der)", langCode: "de-DE" },
+      { fr: "la pomme", target: "der Apfel", hint: "Fruit (der)", langCode: "de-DE" },
+      { fr: "le pain", target: "das Brot", hint: "Neutre (das)", langCode: "de-DE" },
+      { fr: "l'eau", target: "das Wasser", hint: "Boisson (das)", langCode: "de-DE" },
+      { fr: "le lait", target: "die Milch", hint: "Féminin (die)", langCode: "de-DE" },
+      { fr: "grand", target: "groß", hint: "Adjectif", langCode: "de-DE" },
+      { fr: "petit", target: "klein", hint: "Adjectif", langCode: "de-DE" },
+      { fr: "joli / beau", target: "schön", hint: "Adjectif", langCode: "de-DE" }
+    ],
+    "de-7p-u1": [
+      { fr: "la patinoire", target: "die Eisbahn", hint: "Sport sur glace (die)", langCode: "de-DE" },
+      { fr: "s'entraîner", target: "trainieren", hint: "Verbe régulier", langCode: "de-DE" },
+      { fr: "jouer au football", target: "Fußball spielen", hint: "Loisir sportif", langCode: "de-DE" },
+      { fr: "nager", target: "schwimmen", hint: "Activité aquatique", langCode: "de-DE" },
+      { fr: "toujours", target: "immer", hint: "Adverbe (100%)", langCode: "de-DE" },
+      { fr: "souvent", target: "oft", hint: "Adverbe de fréquence", langCode: "de-DE" },
+      { fr: "parfois", target: "manchmal", hint: "Adverbe de fréquence", langCode: "de-DE" },
+      { fr: "jamais", target: "nie", hint: "Adverbe négatif", langCode: "de-DE" },
+      { fr: "l'équipe", target: "die Mannschaft", hint: "Féminin (die)", langCode: "de-DE" },
+      { fr: "rapide", target: "schnell", hint: "Adjectif", langCode: "de-DE" },
+      { fr: "comprendre", target: "verstehen", hint: "Verbe inséparable", langCode: "de-DE" },
+      { fr: "gagner", target: "gewinnen", hint: "Remporter un match", langCode: "de-DE" }
+    ],
+    "de-7p-u2": [
+      { fr: "se lever", target: "aufstehen", hint: "Verbe à particule séparable", langCode: "de-DE" },
+      { fr: "le matin", target: "der Morgen", hint: "Moment de la journée", langCode: "de-DE" },
+      { fr: "l'après-midi", target: "der Nachmittag", hint: "Moment de la journée", langCode: "de-DE" },
+      { fr: "le soir", target: "der Abend", hint: "Moment de la journée", langCode: "de-DE" },
+      { fr: "faire les devoirs", target: "Hausaufgaben machen", hint: "Travail scolaire", langCode: "de-DE" },
+      { fr: "commencer", target: "anfangen", hint: "Verbe à particule séparable", langCode: "de-DE" },
+      { fr: "finir / terminer", target: "aufhören", hint: "Verbe à particule séparable", langCode: "de-DE" },
+      { fr: "l'heure / l'horloge", target: "die Uhr", hint: "Féminin (die)", langCode: "de-DE" },
+      { fr: "maintenant", target: "jetzt", hint: "Adverbe de temps", langCode: "de-DE" },
+      { fr: "demain", target: "morgen", hint: "Jour suivant", langCode: "de-DE" }
+    ],
+    "de-7p-u3": [
+      { fr: "le voyage", target: "die Reise", hint: "Féminin (die)", langCode: "de-DE" },
+      { fr: "la montagne", target: "der Berg", hint: "Masculin (der)", langCode: "de-DE" },
+      { fr: "la forêt", target: "der Wald", hint: "Masculin (der)", langCode: "de-DE" },
+      { fr: "le temps (météo)", target: "das Wetter", hint: "Neutre (das)", langCode: "de-DE" },
+      { fr: "le soleil", target: "die Sonne", hint: "Féminin (die)", langCode: "de-DE" },
+      { fr: "la pluie", target: "der Regen", hint: "Masculin (der)", langCode: "de-DE" },
+      { fr: "froid", target: "kalt", hint: "Température basse", langCode: "de-DE" },
+      { fr: "chaud", target: "warm", hint: "Température douce", langCode: "de-DE" },
+      { fr: "content / joyeux", target: "froh", hint: "Émotion positive", langCode: "de-DE" },
+      { fr: "fatigué", target: "müde", hint: "Besoin de repos", langCode: "de-DE" }
+    ],
+    "en-7p-u1": [
+      { fr: "le patin à glace", target: "ice skate", hint: "Équipement hockey", langCode: "en-GB" },
+      { fr: "ensemble", target: "together", hint: "Adverbe", langCode: "en-GB" },
+      { fr: "aujourd'hui", target: "today", hint: "Moment présent", langCode: "en-GB" },
+      { fr: "la bibliothèque", target: "library", hint: "Lieu de lecture", langCode: "en-GB" },
+      { fr: "heureux", target: "happy", hint: "Émotion", langCode: "en-GB" },
+      { fr: "apprendre", target: "learn", hint: "Action à l'école", langCode: "en-GB" },
+      { fr: "les parents", target: "parents", hint: "Mère et père", langCode: "en-GB" },
+      { fr: "l'ami(e)", target: "friend", hint: "Camarade", langCode: "en-GB" },
+      { fr: "bienvenue", target: "welcome", hint: "Accueil", langCode: "en-GB" },
+      { fr: "le prénom", target: "first name", hint: "Identité", langCode: "en-GB" }
+    ],
+    "en-7p-u2": [
+      { fr: "s'entraîner", target: "train", hint: "Sport / pratique", langCode: "en-GB" },
+      { fr: "courir", target: "run", hint: "Course à pied", langCode: "en-GB" },
+      { fr: "lire", target: "read", hint: "Un livre", langCode: "en-GB" },
+      { fr: "écrire", target: "write", hint: "Avec un stylo", langCode: "en-GB" },
+      { fr: "le matin", target: "morning", hint: "Avant midi", langCode: "en-GB" },
+      { fr: "le soir", target: "evening", hint: "Fin de journée", langCode: "en-GB" },
+      { fr: "toujours", target: "always", hint: "Fréquence 100%", langCode: "en-GB" },
+      { fr: "souvent", target: "often", hint: "Fréquence élevée", langCode: "en-GB" },
+      { fr: "parfois", target: "sometimes", hint: "Fréquence variable", langCode: "en-GB" },
+      { fr: "jamais", target: "never", hint: "Fréquence 0%", langCode: "en-GB" }
+    ],
+    "en-7p-u3": [
+      { fr: "la ville", target: "town", hint: "Lieu habité", langCode: "en-GB" },
+      { fr: "le parc", target: "park", hint: "Espace vert", langCode: "en-GB" },
+      { fr: "le magasin", target: "shop", hint: "Boutique", langCode: "en-GB" },
+      { fr: "la météo", target: "weather", hint: "Climat / temps", langCode: "en-GB" },
+      { fr: "ensoleillé", target: "sunny", hint: "Avec du soleil", langCode: "en-GB" },
+      { fr: "pluvieux", target: "rainy", hint: "Avec de la pluie", langCode: "en-GB" },
+      { fr: "froid", target: "cold", hint: "Basse température", langCode: "en-GB" },
+      { fr: "chaud", target: "warm", hint: "Température agréable", langCode: "en-GB" },
+      { fr: "se promener", target: "walk", hint: "À pied", langCode: "en-GB" },
+      { fr: "visiter", target: "visit", hint: "Découvrir un lieu", langCode: "en-GB" }
+    ],
+    "fr-verbes": {
+      tenses: [
+        { name: "Présent", grades: ["5P", "7P"] },
+        { name: "Futur simple", grades: ["7P"] },
+        { name: "Passé composé", grades: ["7P"] },
+        { name: "Indicatif imparfait", grades: ["7P"] },
+        { name: "Conditionnel présent", grades: ["7P"] },
+        { name: "Impératif présent", grades: ["7P"] }
+      ],
+      verbs: [
+        {
+          infinitive: "être",
+          grades: ["5P", "7P"],
+          items: [
+            { tense: "Présent", pronoun: "nous", answer: "sommes", subjectText: "nous", timeClueText: "Aujourd'hui", beforeBlank: "Aujourd'hui, nous ", afterBlank: " très contents de jouer au hockey." },
+            { tense: "Présent", pronoun: "ils", answer: "sont", subjectText: "les joueurs", timeClueText: "Maintenant", beforeBlank: "Maintenant, les joueurs ", afterBlank: " prêts sur la glace." },
+            { tense: "Futur simple", pronoun: "tu", answer: "seras", subjectText: "tu", timeClueText: "Demain", beforeBlank: "Demain, tu ", afterBlank: " le gardien de l'équipe." },
+            { tense: "Futur simple", pronoun: "nous", answer: "serons", subjectText: "nous", timeClueText: "partirons", beforeBlank: "Dès que nous ", afterBlank: " prêts, nous partirons pour la patinoire." },
+            { tense: "Passé composé", pronoun: "il", answer: "a été", subjectText: "il", timeClueText: "Hier", beforeBlank: "Hier, il ", afterBlank: " malade toute la journée." },
+            { tense: "Indicatif imparfait", pronoun: "nous", answer: "étions", subjectText: "nous", timeClueText: "L'année dernière", beforeBlank: "L'année dernière, nous ", afterBlank: " dans la même classe." },
+            { tense: "Conditionnel présent", pronoun: "je", answer: "serais", subjectText: "je", timeClueText: "gagnais", beforeBlank: "Si je gagnais ce match, je ", afterBlank: " vraiment heureux." },
+            { tense: "Impératif présent", pronoun: "tu (impératif)", answer: "sois", subjectText: "impératif (tu)", timeClueText: "Tout de suite", beforeBlank: "Tout de suite, ", afterBlank: " prudent en traversant la route !" }
+          ]
+        },
+        {
+          infinitive: "avoir",
+          grades: ["5P", "7P"],
+          items: [
+            { tense: "Présent", pronoun: "vous", answer: "avez", subjectText: "vous", timeClueText: "En ce moment", beforeBlank: "En ce moment, vous ", afterBlank: " beaucoup de devoirs." },
+            { tense: "Présent", pronoun: "elle", answer: "a", subjectText: "elle", timeClueText: "Chaque matin", beforeBlank: "Chaque matin, elle ", afterBlank: " un grand sourire." },
+            { tense: "Futur simple", pronoun: "nous", answer: "aurons", subjectText: "nous", timeClueText: "La semaine prochaine", beforeBlank: "La semaine prochaine, nous ", afterBlank: " un tournoi à Thônex." },
+            { tense: "Futur simple", pronoun: "tu", answer: "auras", subjectText: "tu", timeClueText: "pourras", beforeBlank: "Quand tu ", afterBlank: " ton équipement complet, tu pourras monter sur la glace." },
+            { tense: "Passé composé", pronoun: "tu", answer: "as eu", subjectText: "tu", timeClueText: "Hier soir", beforeBlank: "Hier soir, tu ", afterBlank: " une excellente note." },
+            { tense: "Indicatif imparfait", pronoun: "ils", answer: "avaient", subjectText: "ils", timeClueText: "Autrefois", beforeBlank: "Autrefois, ils ", afterBlank: " un petit chien noir." },
+            { tense: "Conditionnel présent", pronoun: "nous", answer: "aurions", subjectText: "nous", timeClueText: "partions", beforeBlank: "Si nous partions plus tôt, nous ", afterBlank: " le temps de goûter." },
+            { tense: "Impératif présent", pronoun: "vous (impératif)", answer: "ayez", subjectText: "impératif (vous)", timeClueText: "Toujours", beforeBlank: "Toujours, ", afterBlank: " confiance en vos capacités !" }
+          ]
+        },
+        {
+          infinitive: "chanter",
+          grades: ["5P", "7P"],
+          items: [
+            { tense: "Présent", pronoun: "tu", answer: "chantes", subjectText: "tu", timeClueText: "Maintenant", beforeBlank: "Maintenant, tu ", afterBlank: " une chanson très connue." },
+            { tense: "Présent", pronoun: "nous", answer: "chantons", subjectText: "nous", timeClueText: "Chaque vendredi", beforeBlank: "Chaque vendredi, nous ", afterBlank: " en cours de musique." },
+            { tense: "Futur simple", pronoun: "elle", answer: "chantera", subjectText: "elle", timeClueText: "Demain soir", beforeBlank: "Demain soir, elle ", afterBlank: " devant toute l'école." },
+            { tense: "Futur simple", pronoun: "ils", answer: "chanteront", subjectText: "ils", timeClueText: "applaudirons", beforeBlank: "Ils ", afterBlank: " sur scène, et nous applaudirons très fort." },
+            { tense: "Passé composé", pronoun: "ils", answer: "ont chanté", subjectText: "ils", timeClueText: "Hier", beforeBlank: "Hier, ils ", afterBlank: " pour l'anniversaire de leur ami." },
+            { tense: "Indicatif imparfait", pronoun: "je", answer: "chantais", subjectText: "je", timeClueText: "Quand j'étais petit", beforeBlank: "Quand j'étais petit, je ", afterBlank: " sous la douche." },
+            { tense: "Conditionnel présent", pronoun: "vous", answer: "chanteriez", subjectText: "vous", timeClueText: "connaissiez", beforeBlank: "Si vous connaissiez les paroles, vous ", afterBlank: " avec nous." },
+            { tense: "Impératif présent", pronoun: "nous (impératif)", answer: "chantons", subjectText: "impératif (nous)", timeClueText: "Ensemble", beforeBlank: "Ensemble, ", afterBlank: " plus fort pour encourager l'équipe !" }
+          ]
+        },
+        {
+          infinitive: "aller",
+          grades: ["5P", "7P"],
+          items: [
+            { tense: "Présent", pronoun: "je", answer: "vais", subjectText: "je", timeClueText: "Aujourd'hui", beforeBlank: "Aujourd'hui, je ", afterBlank: " à l'entraînement en vélo." },
+            { tense: "Présent", pronoun: "ils", answer: "vont", subjectText: "ils", timeClueText: "Chaque mercredi", beforeBlank: "Chaque mercredi, ils ", afterBlank: " à la piscine." },
+            { tense: "Futur simple", pronoun: "tu", answer: "iras", subjectText: "tu", timeClueText: "mangerons", beforeBlank: "Quand tu ", afterBlank: " mieux, nous mangerons tous ensemble." },
+            { tense: "Futur simple", pronoun: "nous", answer: "irons", subjectText: "nous", timeClueText: "Demain", beforeBlank: "Demain, nous ", afterBlank: " à la montagne avec nos skis." },
+            { tense: "Passé composé", pronoun: "nous", answer: "sommes allés", subjectText: "nous", timeClueText: "Dimanche passé", beforeBlank: "Dimanche passé, nous ", afterBlank: " voir un match à Genève." },
+            { tense: "Indicatif imparfait", pronoun: "il", answer: "allait", subjectText: "il", timeClueText: "Autrefois", beforeBlank: "Autrefois, il ", afterBlank: " souvent chez ses grands-parents." },
+            { tense: "Conditionnel présent", pronoun: "elle", answer: "irait", subjectText: "elle", timeClueText: "faisait", beforeBlank: "S'il faisait beau, elle ", afterBlank: " se promener en forêt." },
+            { tense: "Impératif présent", pronoun: "tu (impératif)", answer: "va", subjectText: "impératif (tu)", timeClueText: "Vite", beforeBlank: "Vite, ", afterBlank: " chercher tes patins dans le sac !" }
+          ]
+        },
+        {
+          infinitive: "finir",
+          grades: ["5P", "7P"],
+          items: [
+            { tense: "Présent", pronoun: "ils", answer: "finissent", subjectText: "ils", timeClueText: "Chaque soir", beforeBlank: "Chaque soir, ils ", afterBlank: " leurs devoirs avant le souper." },
+            { tense: "Présent", pronoun: "tu", answer: "finis", subjectText: "tu", timeClueText: "Maintenant", beforeBlank: "Maintenant, tu ", afterBlank: " ton bol de céréales." },
+            { tense: "Futur simple", pronoun: "il", answer: "finira", subjectText: "Il", timeClueText: "irons", beforeBlank: "Il ", afterBlank: " son exercice, puis nous irons jouer dehors." },
+            { tense: "Futur simple", pronoun: "vous", answer: "finirez", subjectText: "vous", timeClueText: "pourrez", beforeBlank: "Lorsque vous ", afterBlank: " votre lecture, vous pourrez fermer le livre." },
+            { tense: "Passé composé", pronoun: "j'", answer: "ai fini", subjectText: "j'", timeClueText: "Il y a cinq minutes", beforeBlank: "Il y a cinq minutes, j'", afterBlank: " de ranger ma chambre." },
+            { tense: "Indicatif imparfait", pronoun: "vous", answer: "finissiez", subjectText: "vous", timeClueText: "À l'époque", beforeBlank: "À l'époque, vous ", afterBlank: " toujours l'école à seize heures." },
+            { tense: "Conditionnel présent", pronoun: "ils", answer: "finiraient", subjectText: "ils", timeClueText: "travaillaient", beforeBlank: "S'ils travaillaient ensemble, ils ", afterBlank: " beaucoup plus vite." },
+            { tense: "Impératif présent", pronoun: "vous (impératif)", answer: "finissez", subjectText: "impératif (vous)", timeClueText: "D'abord", beforeBlank: "D'abord, ", afterBlank: " votre assiette avant le dessert !" }
+          ]
+        }
+      ]
+    }
+  };
+
+  const ALL_LESSON_IDS = FALLBACK_CATALOG.lessons.map(l => l.id);
+
+  const DEFAULT_USERS = [
+    { id: "deven", name: "Deven", avatar: "🏒", grade: "5P", levelRank: 5, pin: "1707", points: 0, multiplierCurrentYear: 1.0, multiplierOther: 1.0, allowedLessons: [...ALL_LESSON_IDS] },
+    { id: "ethan", name: "Ethan", avatar: "⚡", grade: "7P", levelRank: 7, pin: "1409", points: 0, multiplierCurrentYear: 1.0, multiplierOther: 0.75, allowedLessons: [...ALL_LESSON_IDS] },
+    { id: "marie", name: "Marie", avatar: "🌟", grade: "Parent", levelRank: 99, pin: "0486", points: 0, multiplierCurrentYear: 0.55, multiplierOther: 0.55, allowedLessons: [...ALL_LESSON_IDS] },
+    { id: "cedric", name: "Cédric", avatar: "🏔️", grade: "Parent", levelRank: 99, pin: "2183", points: 0, multiplierCurrentYear: 0.55, multiplierOther: 0.55, allowedLessons: [...ALL_LESSON_IDS] }
+  ];
+
+  let appData = {
+    users: JSON.parse(JSON.stringify(DEFAULT_USERS)),
+    catalog: FALLBACK_CATALOG,
+    loadedFiles: JSON.parse(JSON.stringify(FALLBACK_DATA))
+  };
+
+  let state = {
+    currentUser: null,
+    selectedLessons: [],
+    gameMode: null,
+    questions: [],
+    qIndex: 0,
+    answered: false,
+    hintUsed: false,
+    fcFlipped: false,
+    selectedVerbs: [],
+    selectedTenses: ["Présent"],
+    verbDifficulty: "easy",
+    duelSetupMode: "duel",
+    memoryPlayersCount: 1,
+    duelP1: null,
+    duelP2: null,
+    duelScores: [0, 0],
+    duelTurn: 0,
+    alphaLang: "de-DE",
+    alphaTarget: "A",
+    alphaAnswered: false,
+    memCards: [],
+    memFlippedIndices: [],
+    memLocked: false,
+    memScores: [0, 0],
+    memTurn: 0,
+    memMismatchTimeout: null
+  };
+
+  function getActiveFirebaseConfig() {
+    try {
+      const stored = localStorage.getItem("weibel_firebase_cfg");
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+      }
+    } catch (_) {}
+    return DEFAULT_FIREBASE_CONFIG;
+  }
+
+  function loadFirebaseSdkAndConnect() {
+    const cfg = getActiveFirebaseConfig();
+    if (!cfg.apiKey || cfg.apiKey.startsWith("VOTRE_")) {
+      updateCloudBadge(false);
+      return;
+    }
+    if (window.firebase) {
+      connectFirestore(cfg);
+      return;
+    }
+    const s1 = document.createElement("script");
+    s1.src = "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js";
+    s1.onload = () => {
+      const s2 = document.createElement("script");
+      s2.src = "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js";
+      s2.onload = () => connectFirestore(cfg);
+      s2.onerror = () => updateCloudBadge(false);
+      document.head.appendChild(s2);
+    };
+    s1.onerror = () => updateCloudBadge(false);
+    document.head.appendChild(s1);
+  }
+
+  function connectFirestore(cfg) {
+    try {
+      if (!firebase.apps.length) {
+        firebase.initializeApp(cfg);
+      }
+      db = firebase.firestore();
+      cloudConnected = true;
+      updateCloudBadge(true);
+      listenCloudState();
+    } catch (e) {
+      console.warn("Erreur Firestore :", e);
+      updateCloudBadge(false);
+    }
+  }
+
+  function updateCloudBadge(isOnline) {
+    const dot = document.getElementById("cloudDot");
+    const txt = document.getElementById("cloudText");
+    if (isOnline) {
+      dot.classList.remove("local");
+      txt.textContent = "Cloud OK";
+    } else {
+      dot.classList.add("local");
+      txt.textContent = "Local";
+    }
+  }
+
+  function onHeaderCloudBadgeClick() {
+    const msg = cloudConnected
+      ? "État Cloud : Connecté à Firestore (famille-weibel-2026). La configuration est dans l'Admin."
+      : "État Cloud : Mode Local actif. Tu peux configurer Firebase dans l'Admin.";
+    alert(msg);
+  }
+
+  function parseLooseConfigObject(raw) {
+    const cleaned = raw
+      .replace(/^[^{]*\{/, "{")
+      .replace(/\}[^}]*$/, "}")
+      .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+      .replace(/'/g, '"');
+    return JSON.parse(cleaned);
+  }
+
+  function saveCloudConfigFromAdmin() {
+    const raw = document.getElementById("cloudConfigInput").value.trim();
+    if (!raw) return;
+    try {
+      const parsed = parseLooseConfigObject(raw);
+      if (!parsed.apiKey || !parsed.projectId) throw new Error("Clés manquantes");
+      localStorage.setItem("weibel_firebase_cfg", JSON.stringify(parsed));
+      loadFirebaseSdkAndConnect();
+      document.getElementById("cloudModalMsg").style.color = "var(--success)";
+      document.getElementById("cloudModalMsg").textContent = "✅ Configuration enregistrée et connexion Cloud lancée.";
+    } catch (e) {
+      document.getElementById("cloudModalMsg").style.color = "var(--danger)";
+      document.getElementById("cloudModalMsg").textContent = "Format invalide. Vérifie la structure { apiKey: ..., projectId: ... }.";
+    }
+  }
+
+  async function loadModularDataSafe() {
+    try {
+      const res = await fetch("data/catalog.json", { cache: "no-cache" });
+      if (res.ok) {
+        const cat = await res.json();
+        if (cat && Array.isArray(cat.lessons) && cat.lessons.length > 0) {
+          appData.catalog = cat;
+        }
+      }
+    } catch (e) {
+      console.warn("Catalogue interne utilisé :", e);
+    }
+
+    for (const lesson of appData.catalog.lessons) {
+      try {
+        const res = await fetch(lesson.file, { cache: "no-cache" });
+        if (res.ok) {
+          const parsed = await res.json();
+          if (parsed && (!Array.isArray(parsed) || parsed.length > 0)) {
+            appData.loadedFiles[lesson.id] = parsed;
+          }
+        }
+      } catch (e) {
+        console.warn("Fichier interne utilisé pour " + lesson.id, e);
+      }
+    }
+  }
+
+  function loadLocalState() {
+    try {
+      const saved = localStorage.getItem("weibel_vocab_v2");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed.users) && parsed.users.length > 0) {
+          appData.users = parsed.users;
+        }
+      }
+    } catch (e) {}
+  }
+
+  async function saveState() {
+    try {
+      localStorage.setItem("weibel_vocab_v2", JSON.stringify({ users: appData.users }));
+    } catch (_) {}
+    if (cloudConnected && db) {
+      try {
+        await db.collection("family_apps").doc(FAMILY_DOC_ID).set({
+          users: appData.users,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+      } catch (e) {
+        console.warn("Erreur sauvegarde Firestore :", e);
+      }
+    }
+  }
+
+  function listenCloudState() {
+    if (!db) return;
+    db.collection("family_apps").doc(FAMILY_DOC_ID).onSnapshot((doc) => {
+      if (doc.exists) {
+        const data = doc.data();
+        if (Array.isArray(data.users) && data.users.length > 0) {
+          appData.users = data.users;
+          try {
+            localStorage.setItem("weibel_vocab_v2", JSON.stringify({ users: appData.users }));
+          } catch (_) {}
+          renderProfiles();
+          if (state.currentUser) {
+            const refreshed = appData.users.find(u => u.id === state.currentUser.id);
+            if (refreshed) {
+              state.currentUser = refreshed;
+              document.getElementById("dashUserPoints").textContent = `${Math.round(refreshed.points)} pts`;
+            }
+          }
+        }
+      } else {
+        saveState();
+      }
+    });
+  }
+
+  let pinQueue = [];
+  let pinCallback = null;
+
+  function requestPins(usersList, onSuccess) {
+    pinQueue = [...usersList];
+    pinCallback = onSuccess;
+    showNextPinPrompt();
+  }
+
+  function showNextPinPrompt() {
+    if (pinQueue.length === 0) {
+      closePinModal();
+      if (pinCallback) pinCallback();
+      return;
+    }
+    const targetUser = pinQueue[0];
+    if (!targetUser || !targetUser.pin) {
+      pinQueue.shift();
+      showNextPinPrompt();
+      return;
+    }
+    document.getElementById("pinModalTitle").textContent = `Code PIN — ${targetUser.name}`;
+    document.getElementById("pinModalDesc").textContent = `Entre le code PIN de ${targetUser.name} pour continuer.`;
+    const inp = document.getElementById("pinInputField");
+    inp.value = "";
+    document.getElementById("pinErrorMsg").textContent = "";
+    document.getElementById("pinModal").classList.add("open");
+    setTimeout(() => inp.focus(), 60);
+  }
+
+  function submitPinModal() {
+    const targetUser = pinQueue[0];
+    const entered = document.getElementById("pinInputField").value.trim();
+    if (entered === String(targetUser.pin)) {
+      pinQueue.shift();
+      showNextPinPrompt();
+    } else {
+      document.getElementById("pinErrorMsg").textContent = "Code PIN incorrect. Réessaie.";
+      document.getElementById("pinInputField").value = "";
+      document.getElementById("pinInputField").focus();
+    }
+  }
+
+  function closePinModal() {
+    document.getElementById("pinModal").classList.remove("open");
+    pinQueue = [];
+  }
+
+  function openOwnPinModal() {
+    if (!state.currentUser) return;
+    document.getElementById("currentOwnPinInput").value = "";
+    document.getElementById("newOwnPinInput").value = "";
+    document.getElementById("ownPinErrorMsg").textContent = "";
+    document.getElementById("ownPinModal").classList.add("open");
+    setTimeout(() => document.getElementById("currentOwnPinInput").focus(), 60);
+  }
+
+  function closeOwnPinModal() {
+    document.getElementById("ownPinModal").classList.remove("open");
+  }
+
+  async function submitOwnPinChange() {
+    if (!state.currentUser) return;
+    const currentVal = document.getElementById("currentOwnPinInput").value.trim();
+    const newVal = document.getElementById("newOwnPinInput").value.trim();
+    const errEl = document.getElementById("ownPinErrorMsg");
+
+    if (currentVal !== String(state.currentUser.pin)) {
+      errEl.textContent = "Ton code PIN actuel est incorrect.";
+      return;
+    }
+    if (!/^\d{4,6}$/.test(newVal)) {
+      errEl.textContent = "Choisis un nouveau code à 4 à 6 chiffres.";
+      return;
+    }
+
+    state.currentUser.pin = newVal;
+    const target = appData.users.find(u => u.id === state.currentUser.id);
+    if (target) target.pin = newVal;
+    await saveState();
+    closeOwnPinModal();
+    alert("Ton code PIN a bien été mis à jour !");
+  }
+
+  function renderProfiles() {
+    const grid = document.getElementById("profilesGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    appData.users.forEach(user => {
+      const btn = document.createElement("div");
+      btn.className = "profile-btn";
+      btn.innerHTML = `
+        <div class="profile-avatar">${user.avatar || "👤"}</div>
+        <div class="profile-name">${escapeHtml(user.name)}</div>
+        <div class="profile-meta">${escapeHtml(user.grade)} • Coeff ${Math.round(user.multiplierCurrentYear * 100)}%</div>
+        <div class="profile-score">${Math.round(user.points)} pts</div>
+      `;
+      btn.onclick = () => {
+        requestPins([user], () => loginUser(user.id));
+      };
+      grid.appendChild(btn);
+    });
+  }
+
+  function loginUser(userId) {
+    state.currentUser = appData.users.find(u => u.id === userId);
+    state.selectedLessons = [];
+    hideAllScreens();
+    document.getElementById("screenDashboard").classList.remove("hidden");
+    document.getElementById("dashUserName").textContent = `${state.currentUser.avatar} ${state.currentUser.name}`;
+    document.getElementById("dashUserMeta").textContent = `Degré ${state.currentUser.grade} • Coeff année : ${Math.round(state.currentUser.multiplierCurrentYear * 100)}%`;
+    document.getElementById("dashUserPoints").textContent = `${Math.round(state.currentUser.points)} pts`;
+    renderDashboardLessons();
+  }
+
+  function logoutUser() {
+    state.currentUser = null;
+    hideAllScreens();
+    document.getElementById("screenProfiles").classList.remove("hidden");
+    renderProfiles();
+  }
+
+  function hideAllScreens() {
+    clearMemoryTimer();
+    ["screenProfiles", "screenDashboard", "screenVerbsSetup", "screenDuelSetup", "screenGame", "screenAlphabet", "screenMemory", "screenAdmin"]
+      .forEach(id => document.getElementById(id).classList.add("hidden"));
+  }
+
+  function backToDashboard() {
+    if (!state.currentUser) {
+      logoutUser();
+      return;
+    }
+    hideAllScreens();
+    document.getElementById("screenDashboard").classList.remove("hidden");
+    document.getElementById("dashUserPoints").textContent = `${Math.round(state.currentUser.points)} pts`;
+    renderDashboardLessons();
+  }
+
+  function getActiveLangFilter(selectedIds) {
+    if (selectedIds.length === 0) return null;
+    const first = appData.catalog.lessons.find(l => l.id === selectedIds[0]);
+    return first ? first.lang : null;
+  }
+
+  function renderDashboardLessons() {
+    const container = document.getElementById("dashboardLessonList");
+    container.innerHTML = "";
+    const vocabLessons = appData.catalog.lessons.filter(l => l.lang !== "fr");
+    const lockedLang = getActiveLangFilter(state.selectedLessons);
+
+    vocabLessons.forEach(lesson => {
+      const isAllowed = state.currentUser.allowedLessons.includes(lesson.id);
+      if (!isAllowed) return;
+
+      const isSelected = state.selectedLessons.includes(lesson.id);
+      const wrongLang = lockedLang && lesson.lang !== lockedLang;
+
+      const div = document.createElement("div");
+      div.className = `lesson-item ${isSelected ? "selected" : ""} ${wrongLang ? "disabled" : ""}`;
+      div.innerHTML = `
+        <div>
+          <div style="font-weight:700;">${escapeHtml(lesson.title)}</div>
+          <div class="text-muted">Degré ${escapeHtml(lesson.grade)}</div>
+        </div>
+        <span class="badge ${lesson.lang === "de" ? "badge-de" : "badge-en"}">${escapeHtml(lesson.langLabel)} • ${escapeHtml(lesson.grade)}</span>
+      `;
+      if (!wrongLang) {
+        div.onclick = () => {
+          if (isSelected) {
+            state.selectedLessons = state.selectedLessons.filter(id => id !== lesson.id);
+          } else {
+            state.selectedLessons.push(lesson.id);
+          }
+          renderDashboardLessons();
+        };
+      }
+      container.appendChild(div);
+    });
+  }
+
+  function clearLessonSelection() {
+    state.selectedLessons = [];
+    renderDashboardLessons();
+  }
+
+  function selectMode(mode) {
+    if (mode === "verbs") {
+      openVerbsSetup();
+    } else if (mode === "alphabet") {
+      openAlphabetGame();
+    } else {
+      startVocabGame(mode);
+    }
+  }
+
+  function computePointsEarned(user, lessonGrade, basePoints) {
+    let mult = user.multiplierOther;
+    if (user.grade === "Parent" || lessonGrade === user.grade || lessonGrade === "5P-7P") {
+      mult = user.multiplierCurrentYear;
+    }
+    return Math.max(1, Math.round(basePoints * mult));
+  }
+
+  function startVocabGame(mode) {
+    if (state.selectedLessons.length === 0) {
+      alert("Sélectionne au moins une leçon ci-dessous avant de démarrer.");
+      return;
+    }
+    let pool = [];
+    state.selectedLessons.forEach(lessonId => {
+      const meta = appData.catalog.lessons.find(l => l.id === lessonId);
+      const items = appData.loadedFiles[lessonId] || [];
+      if (Array.isArray(items)) {
+        items.forEach(item => {
+          pool.push({
+            ...item,
+            lessonTitle: meta.title,
+            lessonGrade: meta.grade,
+            langLabel: meta.langLabel
+          });
+        });
+      }
+    });
+
+    if (pool.length === 0) return;
+
+    state.gameMode = mode;
+    state.questions = shuffleArray(pool);
+    state.qIndex = 0;
+
+    hideAllScreens();
+    document.getElementById("screenGame").classList.remove("hidden");
+    document.getElementById("gameEndSummaryBox").classList.add("hidden");
+    document.getElementById("gameEndActionsRow").classList.add("hidden");
+    document.getElementById("duelScoreBar").classList.add("hidden");
+    renderCurrentQuestion();
+  }
+
+  function renderCurrentQuestion() {
+    const q = state.questions[state.qIndex];
+    state.answered = false;
+    state.hintUsed = false;
+    state.fcFlipped = false;
+
+    document.getElementById("gameEndSummaryBox").classList.add("hidden");
+    document.getElementById("gameEndActionsRow").classList.add("hidden");
+    document.getElementById("gameLangBadge").textContent = `${q.langLabel || "Français"} • ${q.lessonGrade || ""}`;
+    document.getElementById("gameProgressText").textContent = `Question ${state.qIndex + 1} / ${state.questions.length}`;
+
+    if (state.gameMode === "duel") {
+      const p1 = state.duelP1;
+      const p2 = state.duelP2;
+      document.getElementById("duelScoreBar").classList.remove("hidden");
+      document.getElementById("duelP1ScoreLabel").textContent = `${p1.name} : ${state.duelScores[0]} pts`;
+      document.getElementById("duelP2ScoreLabel").textContent = `${p2.name} : ${state.duelScores[1]} pts`;
+      const activePlayer = state.duelTurn === 0 ? p1 : p2;
+      document.getElementById("duelTurnBadge").textContent = `Tour de ${activePlayer.name}`;
+    } else {
+      document.getElementById("duelScoreBar").classList.add("hidden");
+    }
+
+    document.getElementById("playFlashcardArea").classList.add("hidden");
+    document.getElementById("playInputArea").classList.add("hidden");
+    document.getElementById("playSpeakingArea").classList.add("hidden");
+
+    if (state.gameMode === "flashcards") {
+      document.getElementById("playFlashcardArea").classList.remove("hidden");
+
+      document.getElementById("fcMainText").textContent = q.fr;
+      document.getElementById("fcPromptHint").textContent = "Clique sur la carte pour révéler et écouter";
+      document.getElementById("fcExtraText").textContent = "";
+
+      const fb = document.getElementById("fcFeedback");
+      fb.textContent = "";
+      fb.className = "feedback-box";
+
+      document.getElementById("btnFcNext").disabled = true;
+      document.getElementById("btnFcWrong").disabled = false;
+      document.getElementById("btnFcRight").disabled = false;
+    } else if (state.gameMode === "speaking") {
+      document.getElementById("playSpeakingArea").classList.remove("hidden");
+      document.getElementById("speakInstruction").textContent = `Prononce à voix haute en ${q.langLabel} :`;
+      document.getElementById("speakPromptFr").textContent = q.fr;
+      document.getElementById("speakPromptHint").textContent = q.hint ? `Indice : ${q.hint}` : "";
+      document.getElementById("wordMicStatus").textContent = "Appuie sur « Parler au micro » puis prononce le mot.";
+
+      const sfb = document.getElementById("speakFeedback");
+      sfb.textContent = "";
+      sfb.className = "feedback-box";
+      document.getElementById("btnSpeakNext").disabled = true;
+      document.getElementById("btnStartWordMic").disabled = false;
+    } else {
+      document.getElementById("playInputArea").classList.remove("hidden");
+
+      const inp = document.getElementById("userAnswerInput");
+      inp.value = "";
+      inp.disabled = false;
+
+      document.getElementById("inputHintDisplay").textContent = "";
+      const ifb = document.getElementById("inputFeedback");
+      ifb.textContent = "";
+      ifb.className = "feedback-box";
+
+      document.getElementById("btnInputNext").disabled = true;
+      document.getElementById("btnValidateInput").disabled = false;
+      document.getElementById("btnHint").disabled = false;
+
+      if (state.gameMode === "verbs") {
+        document.getElementById("btnSpeakInput").classList.add("hidden");
+        renderVerbQuestion(q);
+      } else {
+        document.getElementById("btnSpeakInput").classList.remove("hidden");
+        document.getElementById("inputInstruction").textContent = `Traduis en ${q.langLabel} (${q.lessonTitle}) :`;
+        document.getElementById("inputPromptText").textContent = q.fr;
+      }
+      setTimeout(() => inp.focus(), 50);
+    }
+  }
+
+  function flipFlashcard() {
+    const q = state.questions[state.qIndex];
+    state.fcFlipped = !state.fcFlipped;
+    if (state.fcFlipped) {
+      document.getElementById("fcMainText").textContent = q.target;
+      document.getElementById("fcPromptHint").textContent = q.fr;
+      document.getElementById("fcExtraText").textContent = q.hint || "";
+      speakText(q.target, q.langCode);
+    } else {
+      document.getElementById("fcMainText").textContent = q.fr;
+      document.getElementById("fcPromptHint").textContent = "Clique sur la carte pour révéler";
+      document.getElementById("fcExtraText").textContent = "";
+    }
+  }
+
+  function answerFlashcard(knewIt) {
+    if (state.answered) return;
+    state.answered = true;
+    const q = state.questions[state.qIndex];
+
+    document.getElementById("fcMainText").textContent = q.target;
+    document.getElementById("fcPromptHint").textContent = q.fr;
+    document.getElementById("fcExtraText").textContent = q.hint || "";
+    document.getElementById("btnFcWrong").disabled = true;
+    document.getElementById("btnFcRight").disabled = true;
+
+    const fb = document.getElementById("fcFeedback");
+    fb.className = "feedback-box";
+
+    if (knewIt) {
+      speakText(q.target, q.langCode);
+      const pts = computePointsEarned(state.currentUser, q.lessonGrade, 2);
+      state.currentUser.points += pts;
+      saveState();
+      fb.classList.add("feedback-ok");
+      fb.innerHTML = `✅ Bravo ! <strong>${escapeHtml(q.fr)}</strong> = <strong>${escapeHtml(q.target)}</strong> (+${pts} pts)`;
+    } else {
+      fb.classList.add("feedback-ko");
+      fb.innerHTML = `❌ À retenir : <strong>${escapeHtml(q.fr)}</strong> se dit <strong>${escapeHtml(q.target)}</strong>.`;
+    }
+    document.getElementById("btnFcNext").disabled = false;
+  }
+
+  function useHint() {
+    if (state.answered || state.hintUsed) return;
+    state.hintUsed = true;
+    document.getElementById("btnHint").disabled = true;
+    const q = state.questions[state.qIndex];
+
+    if (state.gameMode === "verbs") {
+      document.getElementById("inputHintDisplay").textContent =
+        `Indice : Verbe « ${q.infinitive} » (${q.tense}) — commence par « ${q.answer.slice(0, 2)}... »`;
+    } else {
+      document.getElementById("inputHintDisplay").textContent =
+        `Indice : ${q.hint || ""} (commence par « ${q.target.slice(0, 2)}... »)`;
+    }
+  }
+
+  function checkTextAnswer() {
+    if (state.answered) return;
+    const inp = document.getElementById("userAnswerInput");
+    const rawUser = inp.value.trim();
+    if (!rawUser) {
+      inp.focus();
+      return;
+    }
+
+    state.answered = true;
+    inp.disabled = true;
+    document.getElementById("btnValidateInput").disabled = true;
+    document.getElementById("btnHint").disabled = true;
+
+    const q = state.questions[state.qIndex];
+    const fb = document.getElementById("inputFeedback");
+    fb.className = "feedback-box";
+
+    if (state.gameMode === "verbs") {
+      evaluateVerbAnswer(q, rawUser, fb);
+    } else {
+      const expected = q.target.trim();
+      const isRight = normalizeStr(rawUser) === normalizeStr(expected);
+      speakText(expected, q.langCode);
+
+      const activePlayer = state.gameMode === "duel"
+        ? (state.duelTurn === 0 ? state.duelP1 : state.duelP2)
+        : state.currentUser;
+
+      if (isRight) {
+        const base = state.hintUsed ? 1 : 3;
+        const pts = computePointsEarned(activePlayer, q.lessonGrade, base);
+        activePlayer.points += pts;
+        if (state.gameMode === "duel") {
+          state.duelScores[state.duelTurn] += pts;
+        }
+        saveState();
+        fb.classList.add("feedback-ok");
+        fb.innerHTML = `✅ Exact ! Ta réponse : <strong>${escapeHtml(rawUser)}</strong> (+${pts} pts)`;
+      } else {
+        fb.classList.add("feedback-ko");
+        fb.innerHTML = `
+          ❌ Ce n'est pas tout à fait juste.<br>
+          Ta réponse : <strong>${escapeHtml(rawUser)}</strong><br>
+          Bonne réponse : <strong>${escapeHtml(expected)}</strong>
+        `;
+      }
+    }
+
+    document.getElementById("btnInputNext").disabled = false;
+  }
+
+  function startWordSpeechRecognition() {
+    if (state.answered) return;
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      document.getElementById("wordMicStatus").textContent = "Reconnaissance vocale non supportée sur ce navigateur (utilise Chrome/Edge ou un appareil compatible).";
+      return;
+    }
+    const q = state.questions[state.qIndex];
+    const rec = new SpeechRec();
+    rec.lang = q.langCode || "de-DE";
+    rec.interimResults = false;
+    rec.maxAlternatives = 3;
+
+    document.getElementById("btnStartWordMic").disabled = true;
+    document.getElementById("wordMicStatus").textContent = "🎙️ Écoute en cours... prononce le mot clairement.";
+
+    rec.onresult = (event) => {
+      const transcripts = Array.from(event.results[0]).map(r => r.transcript);
+      evaluateSpokenWord(q, transcripts);
+    };
+
+    rec.onerror = () => {
+      document.getElementById("wordMicStatus").textContent = "Micro non détecté ou permission refusée. Réessaie.";
+      document.getElementById("btnStartWordMic").disabled = false;
+    };
+
+    rec.onend = () => {
+      if (!state.answered) {
+        document.getElementById("btnStartWordMic").disabled = false;
+      }
+    };
+
+    try {
+      rec.start();
+    } catch (_) {
+      document.getElementById("btnStartWordMic").disabled = false;
+    }
+  }
+
+  function evaluateSpokenWord(q, transcripts) {
+    if (state.answered) return;
+    state.answered = true;
+    const expectedNorm = normalizeWordForSpeech(q.target);
+    const matched = transcripts.some(t => normalizeWordForSpeech(t) === expectedNorm || normalizeWordForSpeech(t).includes(expectedNorm));
+    const heardText = transcripts[0] || "";
+
+    const sfb = document.getElementById("speakFeedback");
+    sfb.className = "feedback-box";
+    speakText(q.target, q.langCode);
+
+    if (matched) {
+      const pts = computePointsEarned(state.currentUser, q.lessonGrade, 2);
+      state.currentUser.points += pts;
+      saveState();
+      document.getElementById("wordMicStatus").textContent = `Entendu : « ${heardText} »`;
+      sfb.classList.add("feedback-ok");
+      sfb.innerHTML = `✅ Bien prononcé ! Attendu : <strong>${escapeHtml(q.target)}</strong> (+${pts} pts)`;
+    } else {
+      document.getElementById("wordMicStatus").textContent = `Entendu : « ${heardText} »`;
+      sfb.classList.add("feedback-ko");
+      sfb.innerHTML = `❌ Entendu : <strong>${escapeHtml(heardText)}</strong> — attendu : <strong>${escapeHtml(q.target)}</strong>.`;
+    }
+    document.getElementById("btnSpeakNext").disabled = false;
+  }
+
+  function nextQuestion() {
+    if (state.gameMode === "duel") {
+      state.duelTurn = state.duelTurn === 0 ? 1 : 0;
+    }
+    state.qIndex++;
+    if (state.qIndex >= state.questions.length) {
+      finishGameSummary();
+    } else {
+      renderCurrentQuestion();
+    }
+  }
+
+  function finishGameSummary() {
+    document.getElementById("playFlashcardArea").classList.add("hidden");
+    document.getElementById("playInputArea").classList.add("hidden");
+    document.getElementById("playSpeakingArea").classList.add("hidden");
+
+    const box = document.getElementById("gameEndSummaryBox");
+    const actRow = document.getElementById("gameEndActionsRow");
+    box.className = "feedback-box feedback-winner";
+    box.classList.remove("hidden");
+    actRow.classList.remove("hidden");
+
+    if (state.gameMode === "duel") {
+      const s0 = state.duelScores[0];
+      const s1 = state.duelScores[1];
+      let winnerLine = "🤝 Égalité parfaite !";
+      if (s0 > s1) winnerLine = `🏆 Gagnant du duel : <strong>${escapeHtml(state.duelP1.name)}</strong> !`;
+      else if (s1 > s0) winnerLine = `🏆 Gagnant du duel : <strong>${escapeHtml(state.duelP2.name)}</strong> !`;
+
+      box.innerHTML = `
+        <div style="font-size:1.15rem; font-weight:800; margin-bottom:6px;">Fin du Duel !</div>
+        <div style="margin-bottom:6px;">${winnerLine}</div>
+        <div><strong>${escapeHtml(state.duelP1.name)}</strong> : ${s0} pts — <strong>${escapeHtml(state.duelP2.name)}</strong> : ${s1} pts</div>
+      `;
+    } else {
+      box.innerHTML = `
+        <div style="font-size:1.15rem; font-weight:800; margin-bottom:6px;">🎉 Série terminée !</div>
+        <div>Total actuel de <strong>${escapeHtml(state.currentUser.name)}</strong> : <strong>${Math.round(state.currentUser.points)} pts</strong>.</div>
+      `;
+    }
+  }
+
+  function returnAfterGameSummary() {
+    if (state.currentUser) {
+      backToDashboard();
+    } else {
+      logoutUser();
+    }
+  }
+
+  function exitGame() {
+    clearMemoryTimer();
+    if (state.currentUser) {
+      backToDashboard();
+    } else {
+      logoutUser();
+    }
+  }
+
+  function openVerbsSetup() {
+    hideAllScreens();
+    document.getElementById("screenVerbsSetup").classList.remove("hidden");
+
+    const verbData = appData.loadedFiles["fr-verbes"] || FALLBACK_DATA["fr-verbes"];
+    const userGrade = state.currentUser.grade;
+
+    const availableVerbs = verbData.verbs.filter(v =>
+      userGrade === "Parent" || !v.grades || v.grades.includes(userGrade)
+    );
+
+    const availableTenses = verbData.tenses
+      .filter(t => {
+        if (typeof t === "string") return true;
+        return userGrade === "Parent" || !t.grades || t.grades.includes(userGrade);
+      })
+      .map(t => (typeof t === "string" ? t : t.name));
+
+    state.selectedTenses = state.selectedTenses.filter(t => availableTenses.includes(t));
+    if (state.selectedTenses.length === 0 && availableTenses.length > 0) {
+      state.selectedTenses = [availableTenses[0]];
+    }
+
+    if (state.selectedVerbs.length === 0 && availableVerbs.length > 0) {
+      state.selectedVerbs = [availableVerbs[0].infinitive];
+    }
+
+    const vContainer = document.getElementById("verbSelectorChips");
+    vContainer.innerHTML = "";
+    availableVerbs.forEach(v => {
+      const chip = document.createElement("div");
+      const active = state.selectedVerbs.includes(v.infinitive);
+      chip.className = `chip ${active ? "active" : ""}`;
+      chip.textContent = v.infinitive;
+      chip.onclick = () => {
+        if (state.selectedVerbs.includes(v.infinitive)) {
+          state.selectedVerbs = state.selectedVerbs.filter(x => x !== v.infinitive);
+        } else {
+          state.selectedVerbs.push(v.infinitive);
+        }
+        openVerbsSetup();
+      };
+      vContainer.appendChild(chip);
+    });
+
+    const tContainer = document.getElementById("tenseSelectorChips");
+    tContainer.innerHTML = "";
+    availableTenses.forEach(t => {
+      const chip = document.createElement("div");
+      const active = state.selectedTenses.includes(t);
+      chip.className = `chip ${active ? "active" : ""}`;
+      chip.textContent = t;
+      chip.onclick = () => {
+        if (state.selectedTenses.includes(t)) {
+          state.selectedTenses = state.selectedTenses.filter(x => x !== t);
+        } else {
+          state.selectedTenses.push(t);
+        }
+        openVerbsSetup();
+      };
+      tContainer.appendChild(chip);
+    });
+  }
+
+  function toggleAllVerbs(selectAll) {
+    const verbData = appData.loadedFiles["fr-verbes"] || FALLBACK_DATA["fr-verbes"];
+    const userGrade = state.currentUser.grade;
+    const availableVerbs = verbData.verbs.filter(v =>
+      userGrade === "Parent" || !v.grades || v.grades.includes(userGrade)
+    );
+    state.selectedVerbs = selectAll ? availableVerbs.map(v => v.infinitive) : [];
+    openVerbsSetup();
+  }
+
+  function setVerbDifficulty(diff) {
+    state.verbDifficulty = diff;
+    document.querySelectorAll("#verbDifficultyChips .chip").forEach(el => {
+      el.classList.toggle("active", el.dataset.diff === diff);
+    });
+  }
+
+  function startVerbsExercise() {
+    if (state.selectedVerbs.length === 0 || state.selectedTenses.length === 0) {
+      alert("Choisis au moins un verbe et un temps.");
+      return;
+    }
+    const verbData = appData.loadedFiles["fr-verbes"] || FALLBACK_DATA["fr-verbes"];
+    let pool = [];
+
+    verbData.verbs.forEach(v => {
+      if (!state.selectedVerbs.includes(v.infinitive)) return;
+      v.items.forEach(item => {
+        if (state.selectedTenses.includes(item.tense)) {
+          pool.push({
+            ...item,
+            infinitive: v.infinitive,
+            langLabel: "Français",
+            lessonGrade: state.currentUser.grade
+          });
+        }
+      });
+    });
+
+    if (pool.length === 0) {
+      alert("Aucune phrase disponible pour cette combinaison verbe / temps.");
+      return;
+    }
+
+    state.gameMode = "verbs";
+    state.questions = shuffleArray(pool);
+    state.qIndex = 0;
+
+    hideAllScreens();
+    document.getElementById("screenGame").classList.remove("hidden");
+    renderCurrentQuestion();
+  }
+
+  function renderVerbQuestion(q) {
+    const diff = state.verbDifficulty;
+    let promptHelper = "";
+    if (diff === "easy") {
+      document.getElementById("inputInstruction").textContent = "Niveau Facile — Conjugue le verbe au temps indiqué :";
+      promptHelper = `(${q.infinitive}, ${q.tense})`;
+    } else if (diff === "medium") {
+      document.getElementById("inputInstruction").textContent = "Niveau Médium — Trouve le temps grâce à la phrase :";
+      promptHelper = `(${q.infinitive})`;
+    } else {
+      document.getElementById("inputInstruction").textContent = "Niveau Hard — Trouve le verbe et le bon temps :";
+      promptHelper = `( ? )`;
+    }
+
+    document.getElementById("inputPromptText").innerHTML =
+      `${escapeHtml(q.beforeBlank)}<span style="border-bottom:2.5px solid var(--primary); padding:0 14px; color:var(--primary); font-weight:700;">______ ${escapeHtml(promptHelper)}</span>${escapeHtml(q.afterBlank)}`;
+  }
+
+  function formatHighlightedSentence(q) {
+    let full = `${q.beforeBlank}[[VERB]]${q.afterBlank}`;
+    if (q.subjectText && !q.subjectText.startsWith("impératif")) {
+      const reSubj = new RegExp(`\\b(${escapeRegExp(q.subjectText)})\\b`, "i");
+      full = full.replace(reSubj, `<span class="hl-sujet" title="Sujet">$1</span>`);
+    }
+    if (q.timeClueText) {
+      const reTime = new RegExp(`\\b(${escapeRegExp(q.timeClueText)})\\b`, "i");
+      full = full.replace(reTime, `<span class="hl-temps" title="Indice de temps">$1</span>`);
+    }
+    full = full.replace("[[VERB]]", `<span class="hl-verbe-ok">${escapeHtml(q.answer)}</span>`);
+    return full;
+  }
+
+  function evaluateVerbAnswer(q, rawUser, fb) {
+    const isRight = normalizeStr(rawUser) === normalizeStr(q.answer);
+    const basePts = state.verbDifficulty === "hard" ? 5 : (state.verbDifficulty === "medium" ? 4 : 3);
+    const finalBase = state.hintUsed ? Math.max(1, basePts - 1) : basePts;
+    const highlighted = formatHighlightedSentence(q);
+
+    if (isRight) {
+      const pts = computePointsEarned(state.currentUser, q.lessonGrade, finalBase);
+      state.currentUser.points += pts;
+      saveState();
+      fb.classList.add("feedback-ok");
+      fb.innerHTML = `
+        ✅ Bravo ! (+${pts} pts)<br>
+        <div style="margin-top:8px; font-size:1.05rem;">${highlighted}</div>
+        <div style="margin-top:6px; font-size:0.84rem;">
+          <span class="hl-sujet">Sujet (${escapeHtml(q.subjectText)})</span> • <span class="hl-temps">Indice de temps (${escapeHtml(q.tense)})</span> • Verbe : <strong>${escapeHtml(q.infinitive)}</strong>
+        </div>
+      `;
+    } else {
+      fb.classList.add("feedback-ko");
+      fb.innerHTML = `
+        ❌ Incorrect.<br>
+        Ta réponse : <strong>${escapeHtml(rawUser)}</strong><br>
+        Bonne réponse : <strong>${escapeHtml(q.answer)}</strong> (verbe <strong>${escapeHtml(q.infinitive)}</strong>, ${escapeHtml(q.tense)})<br>
+        <div style="margin-top:8px; font-size:1.05rem; color:var(--text);">${highlighted}</div>
+        <div style="margin-top:6px; font-size:0.84rem; color:var(--text);">
+          <span class="hl-sujet">Sujet (${escapeHtml(q.subjectText)})</span> • <span class="hl-temps">Indice qui donne le temps</span>
+        </div>
+      `;
+    }
+  }
+
+  const ALPHABET_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+  function openAlphabetGame() {
+    hideAllScreens();
+    document.getElementById("screenAlphabet").classList.remove("hidden");
+    renderAlphaGrid();
+    nextAlphaRound();
+  }
+
+  function setAlphaLang(langCode) {
+    state.alphaLang = langCode;
+    document.getElementById("alphaLangDe").classList.toggle("active", langCode === "de-DE");
+    document.getElementById("alphaLangEn").classList.toggle("active", langCode === "en-GB");
+    nextAlphaRound();
+  }
+
+  function renderAlphaGrid() {
+    const grid = document.getElementById("alphaGrid");
+    grid.innerHTML = "";
+    ALPHABET_LETTERS.forEach(letter => {
+      const tile = document.createElement("div");
+      tile.className = "alpha-tile";
+      tile.textContent = letter;
+      tile.onclick = () => checkAlphaChoice(letter);
+      grid.appendChild(tile);
+    });
+  }
+
+  function nextAlphaRound() {
+    state.alphaTarget = ALPHABET_LETTERS[Math.floor(Math.random() * ALPHABET_LETTERS.length)];
+    state.alphaAnswered = false;
+    document.getElementById("btnNextAlpha").disabled = true;
+    document.getElementById("btnStartAlphaMic").disabled = false;
+    document.getElementById("alphaSpeakTargetLabel").textContent = state.alphaTarget;
+    document.getElementById("alphaMicStatus").textContent = "Micro prêt : clique sur « Dire la lettre au micro » et prononce la lettre.";
+
+    const bubble = document.getElementById("alphaFeedbackBubble");
+    bubble.className = "feedback-box feedback-info";
+    bubble.innerHTML = `🔊 Écoute la lettre en <strong>${state.alphaLang === "de-DE" ? "Allemand" : "Anglais"}</strong> et clique dessus, ou dis la lettre <strong>${state.alphaTarget}</strong> au micro.`;
+
+    playAlphaTarget();
+  }
+
+  function playAlphaTarget() {
+    speakText(state.alphaTarget.toLowerCase(), state.alphaLang);
+  }
+
+  function checkAlphaChoice(chosenLetter) {
+    if (state.alphaAnswered) return;
+    state.alphaAnswered = true;
+    document.getElementById("btnStartAlphaMic").disabled = true;
+    const bubble = document.getElementById("alphaFeedbackBubble");
+    bubble.className = "feedback-box";
+
+    if (chosenLetter === state.alphaTarget) {
+      const pts = computePointsEarned(state.currentUser, state.currentUser.grade, 1);
+      state.currentUser.points += pts;
+      saveState();
+      bubble.classList.add("feedback-ok");
+      bubble.innerHTML = `✅ <strong>Juste !</strong> La lettre entendue était bien le <strong>${state.alphaTarget}</strong> (+${pts} pt).`;
+    } else {
+      bubble.classList.add("feedback-ko");
+      bubble.innerHTML = `❌ <strong>Faux !</strong> Tu as cliqué sur <strong>${chosenLetter}</strong>, mais la lettre entendue était le <strong>${state.alphaTarget}</strong>.`;
+    }
+    document.getElementById("btnNextAlpha").disabled = false;
+  }
+
+  function startAlphaSpeechRecognition() {
+    if (state.alphaAnswered) return;
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      document.getElementById("alphaMicStatus").textContent = "Reconnaissance vocale non disponible sur ce navigateur.";
+      return;
+    }
+    const rec = new SpeechRec();
+    rec.lang = state.alphaLang;
+    rec.interimResults = false;
+    rec.maxAlternatives = 3;
+
+    document.getElementById("btnStartAlphaMic").disabled = true;
+    document.getElementById("alphaMicStatus").textContent = `🎙️ Écoute... dis la lettre « ${state.alphaTarget} ».`;
+
+    rec.onresult = (event) => {
+      const transcripts = Array.from(event.results[0]).map(r => r.transcript);
+      evaluateSpokenLetter(transcripts);
+    };
+
+    rec.onerror = () => {
+      document.getElementById("alphaMicStatus").textContent = "Micro non détecté ou permission refusée.";
+      document.getElementById("btnStartAlphaMic").disabled = false;
+    };
+
+    rec.onend = () => {
+      if (!state.alphaAnswered) {
+        document.getElementById("btnStartAlphaMic").disabled = false;
+      }
+    };
+
+    try {
+      rec.start();
+    } catch (_) {
+      document.getElementById("btnStartAlphaMic").disabled = false;
+    }
+  }
+
+  function evaluateSpokenLetter(transcripts) {
+    if (state.alphaAnswered) return;
+    state.alphaAnswered = true;
+    const target = state.alphaTarget;
+    const heardRaw = (transcripts[0] || "").trim();
+    const heardUpper = heardRaw.toUpperCase().replace(/[^A-Z]/g, "");
+    const matched = transcripts.some(t => {
+      const clean = t.toUpperCase().replace(/[^A-Z]/g, "");
+      return clean === target || clean.startsWith(target) || t.toUpperCase().includes(target);
+    });
+
+    const bubble = document.getElementById("alphaFeedbackBubble");
+    bubble.className = "feedback-box";
+    document.getElementById("alphaMicStatus").textContent = `Entendu : « ${heardRaw} »`;
+
+    if (matched) {
+      const pts = computePointsEarned(state.currentUser, state.currentUser.grade, 1);
+      state.currentUser.points += pts;
+      saveState();
+      bubble.classList.add("feedback-ok");
+      bubble.innerHTML = `✅ <strong>Bravo !</strong> Tu as bien prononcé <strong>${target}</strong> (+${pts} pt).`;
+    } else {
+      bubble.classList.add("feedback-ko");
+      bubble.innerHTML = `❌ <strong>Entendu :</strong> « ${escapeHtml(heardRaw || heardUpper)} » — la lettre attendue était <strong>${target}</strong>.`;
+    }
+    document.getElementById("btnNextAlpha").disabled = false;
+  }
+
+  let duelSelectedLessons = [];
+
+  function openDuelSetup(mode) {
+    state.duelSetupMode = mode;
+    duelSelectedLessons = [];
+    hideAllScreens();
+    document.getElementById("screenDuelSetup").classList.remove("hidden");
+
+    const isMem = mode === "memory";
+    document.getElementById("duelSetupTitle").textContent = isMem ? "🧠 Configuration Memory" : "⚔️ Configuration Duel";
+    document.getElementById("duelModeTypeRow").classList.toggle("hidden", !isMem);
+
+    if (isMem) {
+      setMemoryPlayers(1);
+    } else {
+      document.getElementById("duelP2Wrapper").classList.remove("hidden");
+    }
+
+    const s1 = document.getElementById("duelP1Select");
+    const s2 = document.getElementById("duelP2Select");
+    s1.innerHTML = "";
+    s2.innerHTML = "";
+
+    appData.users.forEach((u, idx) => {
+      s1.add(new Option(`${u.name} (${u.grade})`, u.id));
+      s2.add(new Option(`${u.name} (${u.grade})`, u.id));
+      if (state.currentUser && u.id === state.currentUser.id) {
+        s1.selectedIndex = idx;
+      }
+    });
+    if (s2.options.length > 1 && s2.selectedIndex === s1.selectedIndex) {
+      s2.selectedIndex = s1.selectedIndex === 0 ? 1 : 0;
+    }
+
+    renderDuelLessons();
+  }
+
+  function setMemoryPlayers(count) {
+    state.memoryPlayersCount = count;
+    document.getElementById("chipMemSolo").classList.toggle("active", count === 1);
+    document.getElementById("chipMemDuel").classList.toggle("active", count === 2);
+    document.getElementById("duelP2Wrapper").classList.toggle("hidden", count === 1);
+    updateDuelLaunchButtonLabel();
+    renderDuelLessons();
+  }
+
+  function updateDuelLaunchButtonLabel() {
+    const isSoloMemory = state.duelSetupMode === "memory" && state.memoryPlayersCount === 1;
+    const p1Id = document.getElementById("duelP1Select").value;
+    const p1AlreadyLoggedIn = Boolean(state.currentUser && state.currentUser.id === p1Id);
+    const btn = document.getElementById("btnLaunchDuelOrMem");
+    if (isSoloMemory && p1AlreadyLoggedIn) {
+      btn.textContent = "Commencer la partie (session active)";
+    } else {
+      btn.textContent = "Valider les PIN et commencer";
+    }
+  }
+
+  function cancelDuelSetup() {
+    if (state.currentUser) backToDashboard();
+    else logoutUser();
+  }
+
+  function renderDuelLessons() {
+    const p1 = appData.users.find(u => u.id === document.getElementById("duelP1Select").value);
+    const isTwoPlayers = state.duelSetupMode === "duel" || state.memoryPlayersCount === 2;
+    const p2 = isTwoPlayers ? appData.users.find(u => u.id === document.getElementById("duelP2Select").value) : null;
+
+    updateDuelLaunchButtonLabel();
+
+    const notice = document.getElementById("duelFilterNotice");
+    if (isTwoPlayers && p1 && p2) {
+      const weakest = p1.levelRank <= p2.levelRank ? p1 : p2;
+      notice.textContent = `Filtrage automatique selon le niveau de ${weakest.name} (${weakest.grade}) pour un duel équitable.`;
+    } else if (p1) {
+      notice.textContent = `Leçons disponibles pour ${p1.name} (${p1.grade}).`;
+    }
+
+    const container = document.getElementById("duelLessonList");
+    container.innerHTML = "";
+    const vocabLessons = appData.catalog.lessons.filter(l => l.lang !== "fr");
+    const lockedLang = getActiveLangFilter(duelSelectedLessons);
+
+    vocabLessons.forEach(lesson => {
+      const okP1 = p1 && p1.allowedLessons.includes(lesson.id);
+      const okP2 = !isTwoPlayers || (p2 && p2.allowedLessons.includes(lesson.id));
+      if (!okP1 || !okP2) return;
+
+      const isSelected = duelSelectedLessons.includes(lesson.id);
+      const wrongLang = lockedLang && lesson.lang !== lockedLang;
+
+      const div = document.createElement("div");
+      div.className = `lesson-item ${isSelected ? "selected" : ""} ${wrongLang ? "disabled" : ""}`;
+      div.innerHTML = `
+        <div>
+          <div style="font-weight:700;">${escapeHtml(lesson.title)}</div>
+          <div class="text-muted">Degré ${escapeHtml(lesson.grade)}</div>
+        </div>
+        <span class="badge ${lesson.lang === "de" ? "badge-de" : "badge-en"}">${escapeHtml(lesson.langLabel)} • ${escapeHtml(lesson.grade)}</span>
+      `;
+      if (!wrongLang) {
+        div.onclick = () => {
+          if (isSelected) {
+            duelSelectedLessons = duelSelectedLessons.filter(id => id !== lesson.id);
+          } else {
+            duelSelectedLessons.push(lesson.id);
+          }
+          renderDuelLessons();
+        };
+      }
+      container.appendChild(div);
+    });
+  }
+
+  function validateAndLaunchDuel() {
+    if (duelSelectedLessons.length === 0) {
+      alert("Choisis au moins une leçon pour la partie.");
+      return;
+    }
+    const p1 = appData.users.find(u => u.id === document.getElementById("duelP1Select").value);
+    const isTwoPlayers = state.duelSetupMode === "duel" || state.memoryPlayersCount === 2;
+    const p2 = isTwoPlayers ? appData.users.find(u => u.id === document.getElementById("duelP2Select").value) : null;
+
+    if (isTwoPlayers && p1.id === p2.id) {
+      alert("Choisis deux joueurs différents pour un duel.");
+      return;
+    }
+
+    const playersToAuth = [];
+    if (!state.currentUser || state.currentUser.id !== p1.id) {
+      playersToAuth.push(p1);
+    }
+    if (isTwoPlayers && p2) {
+      if (!state.currentUser || state.currentUser.id !== p2.id) {
+        playersToAuth.push(p2);
+      }
+    }
+
+    requestPins(playersToAuth, () => {
+      if (!state.currentUser) {
+        state.currentUser = p1;
+      }
+      let pool = [];
+      duelSelectedLessons.forEach(id => {
+        const meta = appData.catalog.lessons.find(l => l.id === id);
+        (appData.loadedFiles[id] || []).forEach(item => {
+          pool.push({
+            ...item,
+            lessonTitle: meta.title,
+            lessonGrade: meta.grade,
+            langLabel: meta.langLabel
+          });
+        });
+      });
+
+      if (state.duelSetupMode === "duel") {
+        state.gameMode = "duel";
+        state.duelP1 = p1;
+        state.duelP2 = p2;
+        state.duelScores = [0, 0];
+        state.duelTurn = 0;
+        state.questions = shuffleArray(pool).slice(0, 10);
+        state.qIndex = 0;
+
+        hideAllScreens();
+        document.getElementById("screenGame").classList.remove("hidden");
+        renderCurrentQuestion();
+      } else {
+        startMemoryGame(p1, isTwoPlayers ? p2 : null, pool);
+      }
+    });
+  }
+
+  function clearMemoryTimer() {
+    if (state.memMismatchTimeout) {
+      clearTimeout(state.memMismatchTimeout);
+      state.memMismatchTimeout = null;
+    }
+  }
+
+  function startMemoryGame(p1, p2, pool) {
+    clearMemoryTimer();
+    const selectedPairs = shuffleArray(pool).slice(0, 6);
+    let cards = [];
+    selectedPairs.forEach((pair, idx) => {
+      cards.push({ pairId: idx, text: pair.fr, side: "fr", langCode: "fr-FR", revealed: false, matched: false });
+      cards.push({ pairId: idx, text: pair.target, side: "target", langCode: pair.langCode, revealed: false, matched: false });
+    });
+
+    state.duelP1 = p1;
+    state.duelP2 = p2;
+    state.memCards = shuffleArray(cards);
+    state.memFlippedIndices = [];
+    state.memLocked = false;
+    state.memScores = [0, 0];
+    state.memTurn = 0;
+
+    hideAllScreens();
+    document.getElementById("screenMemory").classList.remove("hidden");
+    document.getElementById("memEndSummaryBox").classList.add("hidden");
+    document.getElementById("memEndActionsRow").classList.add("hidden");
+    document.getElementById("memFeedback").className = "feedback-box feedback-info";
+    document.getElementById("memFeedback").textContent = "Retourne deux cartes correspondantes.";
+    renderMemoryBoard();
+  }
+
+  function renderMemoryBoard() {
+    const p1 = state.duelP1;
+    const p2 = state.duelP2;
+    document.getElementById("memP1Info").textContent = `${p1.name} : ${state.memScores[0]} paires`;
+    document.getElementById("memP2Info").textContent = p2 ? `${p2.name} : ${state.memScores[1]} paires` : "";
+    const activePlayer = (p2 && state.memTurn === 1) ? p2 : p1;
+    document.getElementById("memTurnInfo").textContent = `Tour de ${activePlayer.name}`;
+
+    const grid = document.getElementById("memoryGrid");
+    grid.innerHTML = "";
+    state.memCards.forEach((card, index) => {
+      const div = document.createElement("div");
+      div.className = `mem-card ${card.revealed ? "revealed" : ""} ${card.matched ? "matched" : ""}`;
+      div.textContent = (card.revealed || card.matched) ? card.text : "?";
+      div.onclick = () => onMemoryCardClick(index);
+      grid.appendChild(div);
+    });
+  }
+
+  function onMemoryCardClick(index) {
+    if (state.memLocked) return;
+    const card = state.memCards[index];
+    if (card.revealed || card.matched) return;
+
+    card.revealed = true;
+    if (card.side === "target") {
+      speakText(card.text, card.langCode);
+    }
+    state.memFlippedIndices.push(index);
+    renderMemoryBoard();
+
+    if (state.memFlippedIndices.length === 2) {
+      const [i1, i2] = state.memFlippedIndices;
+      const c1 = state.memCards[i1];
+      const c2 = state.memCards[i2];
+      const fb = document.getElementById("memFeedback");
+
+      if (c1.pairId === c2.pairId) {
+        c1.matched = true;
+        c2.matched = true;
+        state.memFlippedIndices = [];
+        state.memScores[state.memTurn]++;
+
+        const winner = (state.duelP2 && state.memTurn === 1) ? state.duelP2 : state.duelP1;
+        const pts = computePointsEarned(winner, winner.grade, 2);
+        winner.points += pts;
+        saveState();
+
+        fb.className = "feedback-box feedback-ok";
+        fb.innerHTML = `✅ Paire trouvée par <strong>${escapeHtml(winner.name)}</strong> : <strong>${escapeHtml(c1.text)}</strong> ↔ <strong>${escapeHtml(c2.text)}</strong> (+${pts} pts)`;
+        renderMemoryBoard();
+
+        if (state.memCards.every(c => c.matched)) {
+          showMemoryEndSummary();
+        }
+      } else {
+        state.memLocked = true;
+        fb.className = "feedback-box feedback-ko";
+        fb.innerHTML = `❌ Pas identiques : <strong>${escapeHtml(c1.text)}</strong> et <strong>${escapeHtml(c2.text)}</strong>. Retournement automatique...`;
+
+        clearMemoryTimer();
+        state.memMismatchTimeout = setTimeout(() => {
+          state.memFlippedIndices.forEach(idx => {
+            state.memCards[idx].revealed = false;
+          });
+          state.memFlippedIndices = [];
+          state.memLocked = false;
+          if (state.duelP2) {
+            state.memTurn = state.memTurn === 0 ? 1 : 0;
+          }
+          fb.className = "feedback-box feedback-info";
+          fb.textContent = "À toi de jouer !";
+          renderMemoryBoard();
+        }, 1250);
+      }
+    }
+  }
+
+  function showMemoryEndSummary() {
+    const endBox = document.getElementById("memEndSummaryBox");
+    const endActions = document.getElementById("memEndActionsRow");
+    endBox.classList.remove("hidden");
+    endActions.classList.remove("hidden");
+
+    const p1 = state.duelP1;
+    const p2 = state.duelP2;
+    const s0 = state.memScores[0];
+    const s1 = state.memScores[1];
+
+    if (p2) {
+      let winnerText = "🤝 Égalité parfaite !";
+      if (s0 > s1) winnerText = `🏆 Gagnant du duel Memory : <strong>${escapeHtml(p1.name)}</strong> !`;
+      else if (s1 > s0) winnerText = `🏆 Gagnant du duel Memory : <strong>${escapeHtml(p2.name)}</strong> !`;
+
+      endBox.innerHTML = `
+        <div style="font-size:1.15rem; font-weight:800; margin-bottom:6px;">Fin du Duel Memory !</div>
+        <div style="margin-bottom:6px;">${winnerText}</div>
+        <div><strong>${escapeHtml(p1.name)}</strong> : ${s0} paires — <strong>${escapeHtml(p2.name)}</strong> : ${s1} paires</div>
+      `;
+    } else {
+      endBox.innerHTML = `
+        <div style="font-size:1.15rem; font-weight:800; margin-bottom:6px;">🎉 Memory terminé !</div>
+        <div><strong>${escapeHtml(p1.name)}</strong> a trouvé toutes les paires (${s0} paires) • Total : <strong>${Math.round(p1.points)} pts</strong>.</div>
+      `;
+    }
+  }
+
+  function openAdminAuth() {
+    const parents = appData.users.filter(u => u.grade === "Parent");
+    const adminUser = parents.find(u => u.id === "cedric") || parents[0];
+    requestPins([adminUser], () => {
+      hideAllScreens();
+      document.getElementById("screenAdmin").classList.remove("hidden");
+      document.getElementById("cloudConfigInput").value = JSON.stringify(getActiveFirebaseConfig(), null, 2);
+      document.getElementById("cloudModalMsg").style.color = "var(--muted)";
+      document.getElementById("cloudModalMsg").textContent = cloudConnected
+        ? "✅ Cloud connecté sur famille-weibel-2026."
+        : "Mode Local actif.";
+      renderAdminUsers();
+    });
+  }
+
+  function closeAdmin() {
+    hideAllScreens();
+    document.getElementById("screenProfiles").classList.remove("hidden");
+    renderProfiles();
+  }
+
+  function renderAdminUsers() {
+    const container = document.getElementById("adminUsersList");
+    container.innerHTML = "";
+    const allLessons = appData.catalog.lessons;
+
+    appData.users.forEach((user, uIdx) => {
+      const box = document.createElement("div");
+      box.style.cssText = "border:1.5px solid var(--border); border-radius:12px; padding:12px; background:#fff;";
+
+      let lessonsCheckboxes = allLessons.map(l => {
+        const checked = user.allowedLessons.includes(l.id) ? "checked" : "";
+        return `
+          <label style="display:inline-flex; align-items:center; gap:5px; margin-right:10px; margin-bottom:4px; font-size:0.84rem;">
+            <input type="checkbox" ${checked} onchange="toggleUserLesson(${uIdx}, '${l.id}', this.checked)" />
+            ${escapeHtml(l.title)}
+          </label>
+        `;
+      }).join("");
+
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+          <strong>${user.avatar} ${escapeHtml(user.name)} (${escapeHtml(user.grade)})</strong>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="badge">${Math.round(user.points)} pts</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="adminResetPin(${uIdx})">🔄 Réinitialiser PIN</button>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+          <div>
+            <label class="text-muted">Degré</label>
+            <input type="text" value="${escapeHtml(user.grade)}" onchange="appData.users[${uIdx}].grade = this.value" />
+          </div>
+          <div>
+            <label class="text-muted">Coeff année</label>
+            <input type="text" value="${user.multiplierCurrentYear}" onchange="appData.users[${uIdx}].multiplierCurrentYear = parseFloat(this.value) || 1" />
+          </div>
+        </div>
+        <div class="text-muted" style="margin-bottom:4px;">Code PIN : <em>masqué par sécurité</em></div>
+        <div class="text-muted" style="margin-bottom:4px;">Leçons autorisées :</div>
+        <div>${lessonsCheckboxes}</div>
+      `;
+      container.appendChild(box);
+    });
+  }
+
+  function adminResetPin(uIdx) {
+    const user = appData.users[uIdx];
+    const nextPin = prompt(`Nouveau code PIN à 4 chiffres pour ${user.name} :`);
+    if (!nextPin) return;
+    const trimmed = nextPin.trim();
+    if (!/^\d{4,6}$/.test(trimmed)) {
+      alert("Le code PIN doit contenir entre 4 et 6 chiffres.");
+      return;
+    }
+    user.pin = trimmed;
+    alert(`Nouveau code PIN défini pour ${user.name}. Pense à cliquer sur « Enregistrer & Synchroniser ».`);
+  }
+
+  function toggleUserLesson(userIndex, lessonId, isChecked) {
+    const list = appData.users[userIndex].allowedLessons;
+    if (isChecked && !list.includes(lessonId)) {
+      list.push(lessonId);
+    } else if (!isChecked) {
+      appData.users[userIndex].allowedLessons = list.filter(id => id !== lessonId);
+    }
+  }
+
+  function adminAddPlayer() {
+    const name = document.getElementById("newPlayerName").value.trim();
+    const grade = document.getElementById("newPlayerGrade").value.trim() || "6P";
+    const pin = document.getElementById("newPlayerPin").value.trim() || "0000";
+    const mult = parseFloat(document.getElementById("newPlayerMult").value.trim()) || 1.0;
+
+    if (!name) {
+      alert("Indique un prénom.");
+      return;
+    }
+    const rankNum = parseInt(grade, 10) || 99;
+    appData.users.push({
+      id: name.toLowerCase().replace(/[^a-z0-9]/g, "") + "_" + Date.now(),
+      name,
+      avatar: "🎯",
+      grade,
+      levelRank: rankNum,
+      pin,
+      points: 0,
+      multiplierCurrentYear: mult,
+      multiplierOther: mult,
+      allowedLessons: [...ALL_LESSON_IDS]
+    });
+
+    document.getElementById("newPlayerName").value = "";
+    document.getElementById("newPlayerPin").value = "";
+    renderAdminUsers();
+  }
+
+  async function saveAdminChanges() {
+    await saveState();
+    alert("Modifications enregistrées et synchronisées !");
+    closeAdmin();
+  }
+
+  function speakCurrentWord() {
+    const q = state.questions[state.qIndex];
+    if (q && q.target) {
+      speakText(q.target, q.langCode);
+    }
+  }
+
+  function speakText(text, langCode) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = langCode || "de-DE";
+    utter.rate = 0.92;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function normalizeStr(s) {
+    return s.toLowerCase().replace(/\s+/g, " ").trim();
+  }
+
+  function normalizeWordForSpeech(s) {
+    return String(s || "")
+      .toLowerCase()
+      .replace(/^(der|die|das|den|dem|des|the|a|an|le|la|les|l')\s+/i, "")
+      .replace(/[.,!?;:()"]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function escapeRegExp(s) {
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function startApp() {
+    loadLocalState();
+    renderProfiles();
+    loadModularDataSafe();
+    loadFirebaseSdkAndConnect();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startApp);
+  } else {
+    startApp();
+  }
+</script>
+</body>
+</html>

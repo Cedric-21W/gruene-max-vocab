@@ -1,0 +1,2593 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Junior Langues — Deven, Ethan, Marie & Cédric</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --purple: #7c3aed;
+      --purple-bg: #f3e8ff;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: white;
+      padding: 14px 18px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-top {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+    .sync-badge {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.18);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+    }
+    .sync-badge.online { background: rgba(22, 163, 74, 0.85); }
+    .sync-badge.offline { background: rgba(217, 119, 6, 0.85); }
+
+    .profiles-bar {
+      max-width: 1020px;
+      margin: 10px auto 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 680px) {
+      .profiles-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+    .profile-btn {
+      border: 2px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12);
+      color: white;
+      border-radius: 12px;
+      padding: 8px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: all 0.15s;
+    }
+    .profile-btn.active {
+      background: white;
+      color: var(--primary-dark);
+      border-color: white;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    }
+    .profile-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.2;
+    }
+    .profile-sub {
+      font-size: 0.72rem;
+      opacity: 0.82;
+      font-weight: 600;
+    }
+    .profile-pts {
+      background: rgba(0,0,0,0.18);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+    .profile-btn.active .profile-pts {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 16px auto;
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0;
+    }
+    .badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .course-tabs, .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .pill-btn {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .pill-btn.warn-active {
+      background: var(--warning-bg);
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 8px;
+    }
+    .lesson-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #fff;
+      user-select: none;
+    }
+    .lesson-item.checked {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+    .lesson-item input { accent-color: var(--primary); width: 16px; height: 16px; }
+
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 8px;
+    }
+    .act-btn {
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 14px;
+      padding: 11px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .act-btn .ico { font-size: 1.45rem; }
+    .act-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+    .act-btn.duel-btn.active {
+      border-color: var(--purple);
+      background: var(--purple-bg);
+      color: #5b21b6;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-success { background: var(--success); color: white; }
+    .btn-warning { background: #f59e0b; color: white; }
+    .btn-purple { background: var(--purple); color: white; }
+    .btn-ghost { background: #e2e8f0; color: var(--text); }
+    .btn-outline { background: white; border: 1.5px solid var(--border); color: var(--text); }
+
+    .feedback-box {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .feedback-ok { background: var(--success-bg); color: #166534; border: 1px solid #86efac; }
+    .feedback-ko { background: var(--danger-bg); color: #991b1b; border: 1px solid #fca5a5; }
+    .feedback-info { background: var(--primary-light); color: #1e40af; border: 1px solid #93c5fd; }
+
+    .action-footer {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Flashcards */
+    .flashcard {
+      background: linear-gradient(180deg, #ffffff, #f8fafc);
+      border: 2px solid var(--primary);
+      border-radius: 18px;
+      padding: 28px 18px;
+      text-align: center;
+      cursor: pointer;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      user-select: none;
+    }
+    .fc-lang { font-size: 0.82rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .fc-word { font-size: 1.7rem; font-weight: 800; color: var(--text); }
+    .fc-hint { font-size: 0.82rem; color: var(--primary); font-weight: 600; }
+
+    /* QCM & Choices */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 600px) { .choices-grid { grid-template-columns: 1fr; } }
+    .choice-btn {
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 13px 14px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .choice-btn.correct { background: var(--success-bg); border-color: var(--success); color: #166534; }
+    .choice-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #991b1b; }
+
+    /* Writing & Hints */
+    .text-input {
+      width: 100%;
+      padding: 13px 14px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+    }
+    .text-input:focus { border-color: var(--primary); }
+    .special-chars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .char-btn {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .hints-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .hint-pill {
+      background: var(--warning-bg);
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .scrambled-letters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      justify-content: center;
+    }
+    .letter-tile {
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      color: #78350f;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      min-width: 32px;
+      text-align: center;
+    }
+
+    /* Oral & Mic */
+    .mic-btn {
+      padding: 14px 22px;
+      font-size: 1.05rem;
+      border-radius: 999px;
+    }
+    .mic-btn.listening {
+      background: var(--danger);
+      color: white;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(220,38,38,0.5); }
+      70% { box-shadow: 0 0 0 12px rgba(220,38,38,0); }
+      100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); }
+    }
+    .alpha-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .alpha-tile {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 10px 4px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+    .alpha-tile.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* Clock */
+    .clock-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .clock-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    /* Pairs game */
+    .pairs-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .pair-col { display: flex; flex-direction: column; gap: 8px; }
+    .pair-item {
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      user-select: none;
+    }
+    .pair-item.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
+    .pair-item.matched { border-color: var(--success); background: var(--success-bg); color: #166534; cursor: default; }
+    .pair-item.wrong-flash { border-color: var(--danger); background: var(--danger-bg); }
+
+    /* Grammar / Sentence Ordering */
+    .word-bank, .sentence-slot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      min-height: 52px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 2px dashed var(--border);
+      background: #f8fafc;
+      margin-top: 10px;
+    }
+    .sentence-slot { border-style: solid; border-color: #cbd5e1; background: #fff; }
+    .word-chip {
+      border: 1.5px solid var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .word-chip.subj { background: #dbeafe; border-color: #1d4ed8; }
+    .word-chip.verb { background: #fef3c7; border-color: #d97706; color: #92400e; }
+
+    /* Modal Firebase */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: white;
+      border-radius: 18px;
+      max-width: 520px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    textarea.cfg-area {
+      width: 100%;
+      height: 130px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">🎓 Junior Langues & Famille</div>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span id="syncBadge" class="sync-badge offline" onclick="openSyncModal()">☁️ Stockage local</span>
+    </div>
+  </div>
+  <div class="profiles-bar" id="profilesBar"></div>
+</header>
+
+<div class="container">
+  <!-- SÉLECTION PROGRAMME & LEÇONS -->
+  <section class="card" id="programCard">
+    <div class="card-header">
+      <h2 class="card-title" id="programTitle">Programme</h2>
+      <span class="badge" id="readyCountBadge">0 mot(s) prêt(s)</span>
+    </div>
+    <div class="course-tabs" id="courseTabs"></div>
+    <div class="toolbar-row">
+      <button class="pill-btn" onclick="selectAllLessons()">📚 Toute l'année</button>
+      <button class="pill-btn" onclick="deselectAllLessons()">Tout décocher</button>
+      <button class="pill-btn" id="reworkFilterBtn" onclick="toggleReworkFilter()">⭐ À retravailler uniquement (0)</button>
+      <button class="pill-btn" id="directionBtn" onclick="toggleDirection()">🔄 FR → Langue</button>
+    </div>
+    <div class="lessons-grid" id="lessonsGrid"></div>
+  </section>
+
+  <!-- CHOIX DE L'ACTIVITÉ -->
+  <section class="card">
+    <div class="card-header">
+      <h2 class="card-title">Choisis ton activité</h2>
+      <span class="badge" id="weightBadge">Coefficient : 100%</span>
+    </div>
+    <div class="activities-grid" id="activitiesGrid">
+      <button class="act-btn active" data-act="flashcards" onclick="setActivity('flashcards')"><span class="ico">🃏</span>Cartes Mémoires</button>
+      <button class="act-btn" data-act="qcm" onclick="setActivity('qcm')"><span class="ico">✅</span>QCM Rapide</button>
+      <button class="act-btn" data-act="writing" onclick="setActivity('writing')"><span class="ico">✍️</span>Écriture</button>
+      <button class="act-btn" data-act="oral" onclick="setActivity('oral')"><span class="ico">🎙️</span>Oral & Alphabet</button>
+      <button class="act-btn" data-act="clock" onclick="setActivity('clock')"><span class="ico">🕒</span>Horloges</button>
+      <button class="act-btn" data-act="minigames" onclick="setActivity('minigames')"><span class="ico">🎮</span>Mini-Jeux</button>
+      <button class="act-btn" data-act="grammar" onclick="setActivity('grammar')"><span class="ico">🧩</span>Grammaire</button>
+      <button class="act-btn" data-act="eval" onclick="setActivity('eval')"><span class="ico">📝</span>Évaluation</button>
+      <button class="act-btn duel-btn" data-act="duel" onclick="setActivity('duel')"><span class="ico">⚔️</span>Mode Duel</button>
+    </div>
+  </section>
+
+  <!-- ZONE DE JEU PRINCIPALE -->
+  <main class="card" id="gameContainer"></main>
+</div>
+
+<!-- MODAL CONFIGURATION FIREBASE -->
+<div class="modal-backdrop" id="syncModal">
+  <div class="modal-box">
+    <h3 style="margin-top:0;">☁️ Synchronisation Cloud (Firebase)</h3>
+    <p style="font-size:0.9rem; color:#475569;">
+      Colle ici l'objet <code>firebaseConfig</code> de ton projet Firebase et choisis un code famille identique sur tous tes appareils (tablette, téléphone, PC).
+    </p>
+    <label style="font-weight:700; font-size:0.88rem;">Code Famille (ex: <code>famille-weibel-2026</code>) :</label>
+    <input type="text" id="familyCodeInput" class="text-input" style="margin-top:4px; font-size:0.95rem;" placeholder="famille-weibel-2026" />
+    <label style="font-weight:700; font-size:0.88rem; display:block; margin-top:10px;">Configuration Firebase (JSON ou objet JS) :</label>
+    <textarea id="firebaseCfgInput" class="cfg-area" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "...", "storageBucket": "...", "messagingSenderId": "...", "appId": "..."}'></textarea>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+      <button class="btn btn-ghost" onclick="closeSyncModal()">Fermer</button>
+      <button class="btn btn-primary" onclick="saveFirebaseConfig()">Enregistrer & Connecter</button>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase SDK (Compat pour intégration directe sans build) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+/* ============================================================================
+   1. CONFIGURATION PROFILS & PONDÉRATION DES POINTS
+   ============================================================================ */
+const PROFILES = {
+  deven:  { id: 'deven',  name: 'Deven',  role: '5P',     multiplier: 1.00, allowedCourses: ['de5'], defaultCourse: 'de5' },
+  ethan:  { id: 'ethan',  name: 'Ethan',  role: '7P',     multiplier: 0.75, allowedCourses: ['de7', 'en7', 'de5'], defaultCourse: 'de7' },
+  marie:  { id: 'marie',  name: 'Marie',  role: 'Parent', multiplier: 0.55, allowedCourses: ['de5', 'de7', 'en7'], defaultCourse: 'de7' },
+  cedric: { id: 'cedric', name: 'Cédric', role: 'Parent', multiplier: 0.55, allowedCourses: ['de5', 'de7', 'en7'], defaultCourse: 'en7' }
+};
+
+function calcPoints(basePoints, profileId = state.currentProfile, indicesUsed = 0) {
+  const mult = PROFILES[profileId]?.multiplier || 1;
+  // Chaque indice enlève 35% des points de base, mais on garde toujours au moins 1 point de base si réponse juste
+  const afterHints = Math.max(1, Math.round(basePoints * Math.pow(0.6, indicesUsed)));
+  return Math.max(1, Math.round(afterHints * mult));
+}
+
+/* ============================================================================
+   2. BASE DE DONNÉES PÉDAGOGIQUE (ALLEMAND 5P, ALLEMAND 7P, ANGLAIS 7P)
+   ============================================================================ */
+const COURSES = {
+  de5: {
+    id: 'de5',
+    label: '🇩🇪 Allemand 5P (Der Grüne Max)',
+    lang: 'de-DE',
+    lessons: [
+      { id: 'de5_u1', title: 'Unité 1 — Hallo! Zahlen & Farben' },
+      { id: 'de5_u2', title: 'Unité 2 — In der Schule' },
+      { id: 'de5_u3', title: 'Unité 3 — Meine Familie & Tiere' },
+      { id: 'de5_u4', title: 'Unité 4 — Essen & Trinken' }
+    ]
+  },
+  de7: {
+    id: 'de7',
+    label: '🇩🇪 Allemand 7P (Junior Wort-Schatz)',
+    lang: 'de-DE',
+    lessons: [
+      { id: 'de7_u1', title: 'Unité 1 — Begrüßung & Freizeit' },
+      { id: 'de7_u2', title: 'Unité 2 — Mein Tag & Uhrzeit' },
+      { id: 'de7_u3', title: 'Unité 3 — Wetter & Jahreszeiten' },
+      { id: 'de7_u4', title: 'Unité 4 — Sport & Hobbys' },
+      { id: 'de7_u5', title: 'Unité 5 — Trennbare Verben & Alltag' }
+    ]
+  },
+  en7: {
+    id: 'en7',
+    label: '🇬🇧 Anglais 7P (MORE! 7e)',
+    lang: 'en-GB',
+    lessons: [
+      { id: 'en7_intro', title: 'Intro. In class' },
+      { id: 'en7_u1', title: 'Unit 1. Hello!' },
+      { id: 'en7_u2', title: 'Unit 2. My world' },
+      { id: 'en7_u3', title: 'Unit 3. My friends' },
+      { id: 'en7_u4', title: 'Unit 4. At school' },
+      { id: 'en7_u5', title: 'Unit 5. At home' },
+      { id: 'en7_u6', title: 'Unit 6. Who\'s that?' },
+      { id: 'en7_u7', title: 'Unit 7. What\'s for lunch?' }
+    ]
+  }
+};
+
+const VOCAB = [
+  // ALLEMAND 5P
+  { id: 'v_de5_1', course: 'de5', lesson: 'de5_u1', fr: 'Bonjour / Salut', target: 'Hallo' },
+  { id: 'v_de5_2', course: 'de5', lesson: 'de5_u1', fr: 'Au revoir', target: 'Tschüss' },
+  { id: 'v_de5_3', course: 'de5', lesson: 'de5_u1', fr: 'Comment t\'appelles-tu ?', target: 'Wie heißt du?' },
+  { id: 'v_de5_4', course: 'de5', lesson: 'de5_u1', fr: 'rouge', target: 'rot' },
+  { id: 'v_de5_5', course: 'de5', lesson: 'de5_u1', fr: 'bleu', target: 'blau' },
+  { id: 'v_de5_6', course: 'de5', lesson: 'de5_u1', fr: 'vert', target: 'grün' },
+  { id: 'v_de5_7', course: 'de5', lesson: 'de5_u1', fr: 'jaune', target: 'gelb' },
+  { id: 'v_de5_8', course: 'de5', lesson: 'de5_u2', fr: 'le cahier', target: 'das Heft' },
+  { id: 'v_de5_9', course: 'de5', lesson: 'de5_u2', fr: 'le livre', target: 'das Buch' },
+  { id: 'v_de5_10', course: 'de5', lesson: 'de5_u2', fr: 'le crayon', target: 'der Bleistift' },
+  { id: 'v_de5_11', course: 'de5', lesson: 'de5_u2', fr: 'la gomme', target: 'der Radiergummi' },
+  { id: 'v_de5_12', course: 'de5', lesson: 'de5_u2', fr: 'le sac d\'école', target: 'die Schultasche' },
+  { id: 'v_de5_13', course: 'de5', lesson: 'de5_u3', fr: 'le chien', target: 'der Hund' },
+  { id: 'v_de5_14', course: 'de5', lesson: 'de5_u3', fr: 'le chat', target: 'die Katze' },
+  { id: 'v_de5_15', course: 'de5', lesson: 'de5_u3', fr: 'le frère', target: 'der Bruder' },
+  { id: 'v_de5_16', course: 'de5', lesson: 'de5_u3', fr: 'la sœur', target: 'die Schwester' },
+  { id: 'v_de5_17', course: 'de5', lesson: 'de5_u4', fr: 'la pomme', target: 'der Apfel' },
+  { id: 'v_de5_18', course: 'de5', lesson: 'de5_u4', fr: 'le pain', target: 'das Brot' },
+  { id: 'v_de5_19', course: 'de5', lesson: 'de5_u4', fr: 'l\'eau', target: 'das Wasser' },
+  { id: 'v_de5_20', course: 'de5', lesson: 'de5_u4', fr: 'le fromage', target: 'der Käse' },
+
+  // ALLEMAND 7P
+  { id: 'v_de7_1', course: 'de7', lesson: 'de7_u1', fr: 'les loisirs / le temps libre', target: 'die Freizeit' },
+  { id: 'v_de7_2', course: 'de7', lesson: 'de7_u1', fr: 'Quand as-tu du temps ?', target: 'Wann hast du Zeit?' },
+  { id: 'v_de7_3', course: 'de7', lesson: 'de7_u2', fr: 'se brosser les dents', target: 'sich die Zähne putzen' },
+  { id: 'v_de7_4', course: 'de7', lesson: 'de7_u2', fr: 'prendre le petit déjeuner', target: 'frühstücken' },
+  { id: 'v_de7_5', course: 'de7', lesson: 'de7_u3', fr: 'la météo / le temps', target: 'das Wetter' },
+  { id: 'v_de7_6', course: 'de7', lesson: 'de7_u3', fr: 'au printemps', target: 'im Frühling' },
+  { id: 'v_de7_7', course: 'de7', lesson: 'de7_u3', fr: 'en été', target: 'im Sommer' },
+  { id: 'v_de7_8', course: 'de7', lesson: 'de7_u3', fr: 'en automne', target: 'im Herbst' },
+  { id: 'v_de7_9', course: 'de7', lesson: 'de7_u3', fr: 'en hiver', target: 'im Winter' },
+  { id: 'v_de7_10', course: 'de7', lesson: 'de7_u3', fr: 'Il pleut', target: 'Es regnet' },
+  { id: 'v_de7_11', course: 'de7', lesson: 'de7_u3', fr: 'Il neige', target: 'Es schneit' },
+  { id: 'v_de7_12', course: 'de7', lesson: 'de7_u4', fr: 'nager', target: 'schwimmen' },
+  { id: 'v_de7_13', course: 'de7', lesson: 'de7_u4', fr: 'jouer au hockey sur glace', target: 'Eishockey spielen' },
+  { id: 'v_de7_14', course: 'de7', lesson: 'de7_u4', fr: 'faire du vélo', target: 'Rad fahren' },
+  { id: 'v_de7_15', course: 'de7', lesson: 'de7_u5', fr: 'se lever', target: 'aufstehen' },
+  { id: 'v_de7_16', course: 'de7', lesson: 'de7_u5', fr: 'regarder la télévision', target: 'fernsehen' },
+  { id: 'v_de7_17', course: 'de7', lesson: 'de7_u5', fr: 'faire les courses', target: 'einkaufen' },
+  { id: 'v_de7_18', course: 'de7', lesson: 'de7_u5', fr: 'ranger', target: 'aufräumen' },
+
+  // ANGLAIS 7P (clés strictement alignées avec COURSES.en7.lessons)
+  { id: 'v_en7_1', course: 'en7', lesson: 'en7_intro', fr: 'Écoute !', target: 'Listen!' },
+  { id: 'v_en7_2', course: 'en7', lesson: 'en7_intro', fr: 'Ouvre ton livre', target: 'Open your book' },
+  { id: 'v_en7_3', course: 'en7', lesson: 'en7_intro', fr: 'le tableau', target: 'the board' },
+  { id: 'v_en7_4', course: 'en7', lesson: 'en7_u1', fr: 'Bonjour / Salut', target: 'Hello' },
+  { id: 'v_en7_5', course: 'en7', lesson: 'en7_u1', fr: 'Quel âge as-tu ?', target: 'How old are you?' },
+  { id: 'v_en7_6', course: 'en7', lesson: 'en7_u1', fr: 'D\'où viens-tu ?', target: 'Where are you from?' },
+  { id: 'v_en7_7', course: 'en7', lesson: 'en7_u2', fr: 'le pays', target: 'the country' },
+  { id: 'v_en7_8', course: 'en7', lesson: 'en7_u2', fr: 'la ville', target: 'the city' },
+  { id: 'v_en7_9', course: 'en7', lesson: 'en7_u2', fr: 'le drapeau', target: 'the flag' },
+  { id: 'v_en7_10', course: 'en7', lesson: 'en7_u3', fr: 'mon meilleur ami', target: 'my best friend' },
+  { id: 'v_en7_11', course: 'en7', lesson: 'en7_u3', fr: 'drôle / amusant', target: 'funny' },
+  { id: 'v_en7_12', course: 'en7', lesson: 'en7_u3', fr: 'gentil', target: 'friendly' },
+  { id: 'v_en7_13', course: 'en7', lesson: 'en7_u4', fr: 'la salle de classe', target: 'the classroom' },
+  { id: 'v_en7_14', course: 'en7', lesson: 'en7_u4', fr: 'la trousse', target: 'the pencil case' },
+  { id: 'v_en7_15', course: 'en7', lesson: 'en7_u4', fr: 'les devoirs', target: 'the homework' },
+  { id: 'v_en7_16', course: 'en7', lesson: 'en7_u5', fr: 'la chambre', target: 'the bedroom' },
+  { id: 'v_en7_17', course: 'en7', lesson: 'en7_u5', fr: 'la cuisine', target: 'the kitchen' },
+  { id: 'v_en7_18', course: 'en7', lesson: 'en7_u6', fr: 'Qui est-ce ?', target: 'Who is that?' },
+  { id: 'v_en7_19', course: 'en7', lesson: 'en7_u6', fr: 'les cheveux', target: 'the hair' },
+  { id: 'v_en7_20', course: 'en7', lesson: 'en7_u7', fr: 'le déjeuner (midi)', target: 'lunch' },
+  { id: 'v_en7_21', course: 'en7', lesson: 'en7_u7', fr: 'J\'ai faim', target: 'I am hungry' }
+];
+
+const GRAMMAR_EXERCISES = [
+  { course: 'de7', tokens: ['Am', 'Montag', 'schwimme', 'ich.'], subjectIdx: 3, verbIdx: 2, hint: 'En allemand, après un complément de temps en tête de phrase, le verbe reste en 2e position et le sujet passe après.' },
+  { course: 'de7', tokens: ['Im', 'Frühling', 'scheint', 'die', 'Sonne.'], subjectIdx: 4, verbIdx: 2, hint: 'Le verbe conjugué (scheint) est en 2e position ; le sujet (die Sonne) suit.' },
+  { course: 'de7', tokens: ['Wir', 'spielen', 'gern', 'Eishockey.'], subjectIdx: 0, verbIdx: 1, hint: 'Phrase déclarative classique : Sujet (Wir) en 1re position, Verbe (spielen) en 2e position.' },
+  { course: 'de5', tokens: ['Der', 'Hund', 'ist', 'klein.'], subjectIdx: 1, verbIdx: 2, hint: 'Le sujet est « Der Hund » (noyau : Hund) et le verbe est « ist ».' },
+  { course: 'en7', tokens: ['My', 'friends', 'play', 'football.'], subjectIdx: 1, verbIdx: 2, hint: 'En anglais : Sujet (My friends) puis Verbe (play).' },
+  { course: 'en7', tokens: ['She', 'likes', 'English', 'lessons.'], subjectIdx: 0, verbIdx: 1, hint: 'Sujet (She) + Verbe à la 3e personne (likes).' }
+];
+
+const SENTENCE_ORDER_EXERCISES = [
+  { course: 'de7', fr: 'Le lundi, je nage.', words: ['Am', 'Montag', 'schwimme', 'ich.'] },
+  { course: 'de7', fr: 'Au printemps, il fait beau.', words: ['Im', 'Frühling', 'ist', 'das', 'Wetter', 'schön.'] },
+  { course: 'de5', fr: 'J\'ai un crayon rouge.', words: ['Ich', 'habe', 'einen', 'roten', 'Bleistift.'] },
+  { course: 'en7', fr: 'Mon meilleur ami est très drôle.', words: ['My', 'best', 'friend', 'is', 'very', 'funny.'] },
+  { course: 'en7', fr: 'Ouvre ton livre s\'il te plaît.', words: ['Please', 'open', 'your', 'book.'] }
+];
+
+/* ============================================================================
+   3. ÉTAT GLOBAL, LOCALSTORAGE & SYNCHRONISATION FIREBASE
+   ============================================================================ */
+const STORAGE_KEY = 'junior_langues_v3_state';
+const FB_CFG_STORAGE = 'junior_langues_fb_cfg';
+
+let state = {
+  currentProfile: 'deven',
+  selectedCourse: { deven: 'de5', ethan: 'de7', marie: 'de7', cedric: 'en7' },
+  selectedLessons: {
+    deven:  ['de5_u1', 'de5_u2'],
+    ethan:  ['de7_u3', 'de7_u4', 'de7_u5', 'en7_u1', 'en7_u2', 'en7_u3', 'en7_u4'],
+    marie:  ['de7_u3', 'en7_u1', 'en7_u2'],
+    cedric: ['en7_u1', 'en7_u2', 'de7_u3']
+  },
+  scores: { deven: 0, ethan: 0, marie: 0, cedric: 0 },
+  rework: { deven: [], ethan: [], marie: [], cedric: [] },
+  reworkOnly: false,
+  direction: 'fr2target', // 'fr2target' ou 'target2fr'
+  activity: 'flashcards',
+  updatedAt: 0
+};
+
+let db = null;
+let unsubscribeCloud = null;
+let isApplyingRemote = false;
+
+function loadLocalState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = {
+        ...state,
+        ...parsed,
+        scores: { ...state.scores, ...(parsed.scores || {}) },
+        rework: { ...state.rework, ...(parsed.rework || {}) },
+        selectedLessons: { ...state.selectedLessons, ...(parsed.selectedLessons || {}) },
+        selectedCourse: { ...state.selectedCourse, ...(parsed.selectedCourse || {}) }
+      };
+    }
+  } catch (e) { console.warn('Erreur lecture localStorage', e); }
+}
+
+function saveState(syncToCloud = true) {
+  state.updatedAt = Date.now();
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) { console.warn('Erreur sauvegarde localStorage', e); }
+
+  if (syncToCloud && db && !isApplyingRemote) {
+    const familyCode = getFamilyCode();
+    if (familyCode) {
+      db.collection('families').doc(familyCode).set({
+        scores: state.scores,
+        rework: state.rework,
+        selectedLessons: state.selectedLessons,
+        updatedAt: state.updatedAt
+      }, { merge: true }).catch(err => console.warn('Synchro cloud:', err));
+    }
+  }
+}
+
+function getFamilyCode() {
+  try {
+    const raw = localStorage.getItem(FB_CFG_STORAGE);
+    if (!raw) return '';
+    return JSON.parse(raw).familyCode || '';
+  } catch { return ''; }
+}
+
+function initFirebaseFromStorage() {
+  const badge = document.getElementById('syncBadge');
+  try {
+    const raw = localStorage.getItem(FB_CFG_STORAGE);
+    if (!raw) {
+      badge.className = 'sync-badge offline';
+      badge.textContent = '☁️ Stockage local (Configurer)';
+      return;
+    }
+    const { familyCode, config } = JSON.parse(raw);
+    if (!familyCode || !config || !config.projectId) return;
+
+    if (!firebase.apps.length) {
+      firebase.initializeApp(config);
+    }
+    db = firebase.firestore();
+    badge.className = 'sync-badge online';
+    badge.textContent = `☁️ Synchro : ${familyCode}`;
+
+    if (unsubscribeCloud) unsubscribeCloud();
+    unsubscribeCloud = db.collection('families').doc(familyCode).onSnapshot(doc => {
+      if (!doc.exists) {
+        saveState(true);
+        return;
+      }
+      const remote = doc.data();
+      isApplyingRemote = true;
+      // Fusion intelligente : garder les meilleurs scores et union des mots à retravailler
+      Object.keys(PROFILES).forEach(pid => {
+        const rScore = remote.scores?.[pid] || 0;
+        if (rScore > (state.scores[pid] || 0)) state.scores[pid] = rScore;
+        const localSet = new Set(state.rework[pid] || []);
+        (remote.rework?.[pid] || []).forEach(id => localSet.add(id));
+        state.rework[pid] = Array.from(localSet);
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      isApplyingRemote = false;
+      renderHeader();
+      renderLessons();
+    });
+  } catch (e) {
+    badge.className = 'sync-badge offline';
+    badge.textContent = '☁️ Erreur synchro (Local actif)';
+  }
+}
+
+function openSyncModal() {
+  try {
+    const raw = localStorage.getItem(FB_CFG_STORAGE);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      document.getElementById('familyCodeInput').value = parsed.familyCode || '';
+      document.getElementById('firebaseCfgInput').value = parsed.config ? JSON.stringify(parsed.config, null, 2) : '';
+    }
+  } catch {}
+  document.getElementById('syncModal').classList.add('open');
+}
+function closeSyncModal() {
+  document.getElementById('syncModal').classList.remove('open');
+}
+function saveFirebaseConfig() {
+  const familyCode = document.getElementById('familyCodeInput').value.trim();
+  let cfgText = document.getElementById('firebaseCfgInput').value.trim();
+  if (!familyCode || !cfgText) {
+    alert('Renseigne le code famille et la configuration Firebase.');
+    return;
+  }
+  try {
+    // Nettoie si l'utilisateur colle "const firebaseConfig = { ... };"
+    cfgText = cfgText.replace(/^[^{]*/, '').replace(/;?\s*$/, '');
+    // Convertit clés non-quotées JS en JSON valide
+    const jsonReady = cfgText.replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":').replace(/'/g, '"');
+    const config = JSON.parse(jsonReady);
+    localStorage.setItem(FB_CFG_STORAGE, JSON.stringify({ familyCode, config }));
+    closeSyncModal();
+    initFirebaseFromStorage();
+  } catch (e) {
+    alert('Format de configuration invalide. Colle uniquement l’objet { apiKey: "...", projectId: "..." }.');
+  }
+}
+
+/* ============================================================================
+   4. UTILITAIRES AUDIO, VALIDATION STRICTE, SCROLL & INDICES
+   ============================================================================ */
+function speakText(text, lang) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang || COURSES[getCurrentCourseId()]?.lang || 'de-DE';
+  u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+// Normalisation stricte : conserve les trémas (ä, ö, ü, ß) et accents !
+function normalizeStrict(str) {
+  return (str || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[.,!?;:()"]/g, '')
+    .replace(/\s+/g, ' ');
+}
+
+function isExactMatch(userInput, expectedTarget) {
+  const u = normalizeStrict(userInput);
+  const e = normalizeStrict(expectedTarget);
+  if (!u || !e) return false;
+  return u === e;
+}
+
+function scrambleWord(word) {
+  const chars = word.replace(/\s+/g, '').split('');
+  if (chars.length <= 1) return chars;
+  let shuffled = [...chars];
+  for (let attempt = 0; attempt < 8; attempt++) {
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    if (shuffled.join('') !== chars.join('')) break;
+  }
+  return shuffled;
+}
+
+function scrollToBottomAction(elId = 'actionAnchor') {
+  requestAnimationFrame(() => {
+    const el = document.getElementById(elId) || document.getElementById('gameContainer');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+}
+
+function addScore(points, profileId = state.currentProfile) {
+  state.scores[profileId] = Math.max(0, (state.scores[profileId] || 0) + points);
+  saveState(true);
+  renderHeader();
+}
+
+/* ============================================================================
+   5. RENDU EN-TÊTE, PROFILS & LEÇONS
+   ============================================================================ */
+function getCurrentCourseId() {
+  const p = PROFILES[state.currentProfile];
+  let cid = state.selectedCourse[p.id] || p.defaultCourse;
+  if (!p.allowedCourses.includes(cid)) {
+    cid = p.defaultCourse;
+    state.selectedCourse[p.id] = cid;
+  }
+  return cid;
+}
+
+function getActiveWords() {
+  const pid = state.currentProfile;
+  const cid = getCurrentCourseId();
+  const checked = state.selectedLessons[pid] || [];
+  let list = VOCAB.filter(v => v.course === cid && checked.includes(v.lesson));
+  if (state.reworkOnly) {
+    const rw = new Set(state.rework[pid] || []);
+    list = list.filter(v => rw.has(v.id));
+  }
+  return list;
+}
+
+function renderHeader() {
+  const bar = document.getElementById('profilesBar');
+  bar.innerHTML = Object.values(PROFILES).map(p => {
+    const active = p.id === state.currentProfile ? 'active' : '';
+    const pts = state.scores[p.id] || 0;
+    return `
+      <button class="profile-btn ${active}" onclick="switchProfile('${p.id}')">
+        <div class="profile-meta">
+          <span>${p.name}</span>
+          <span class="profile-sub">${p.role} • ${Math.round(p.multiplier * 100)}% pts</span>
+        </div>
+        <span class="profile-pts">⭐ ${pts}</span>
+      </button>
+    `;
+  }).join('');
+}
+
+function switchProfile(pid) {
+  state.currentProfile = pid;
+  saveState(false);
+  renderHeader();
+  renderProgram();
+  resetActivityState();
+  renderActivity();
+}
+
+function renderProgram() {
+  const p = PROFILES[state.currentProfile];
+  const cid = getCurrentCourseId();
+  document.getElementById('programTitle').textContent = `Programme de ${p.name} (${p.role})`;
+  document.getElementById('weightBadge').textContent = `Coefficient points : ${Math.round(p.multiplier * 100)}%`;
+
+  const tabs = document.getElementById('courseTabs');
+  tabs.innerHTML = p.allowedCourses.map(cKey => {
+    const c = COURSES[cKey];
+    return `<button class="pill-btn ${cKey === cid ? 'active' : ''}" onclick="switchCourse('${cKey}')">${c.label}</button>`;
+  }).join('');
+
+  renderLessons();
+}
+
+function switchCourse(cid) {
+  state.selectedCourse[state.currentProfile] = cid;
+  // Si aucune leçon de ce cours n'est encore cochée pour ce profil, cocher les 2 premières
+  const pid = state.currentProfile;
+  const courseLessonIds = COURSES[cid].lessons.map(l => l.id);
+  const currentChecked = state.selectedLessons[pid] || [];
+  if (!currentChecked.some(id => courseLessonIds.includes(id))) {
+    state.selectedLessons[pid] = [...currentChecked, ...courseLessonIds.slice(0, 2)];
+  }
+  saveState(true);
+  renderProgram();
+  resetActivityState();
+  renderActivity();
+}
+
+function renderLessons() {
+  const pid = state.currentProfile;
+  const cid = getCurrentCourseId();
+  const checked = new Set(state.selectedLessons[pid] || []);
+  const grid = document.getElementById('lessonsGrid');
+
+  grid.innerHTML = COURSES[cid].lessons.map(l => {
+    const isChecked = checked.has(l.id);
+    const count = VOCAB.filter(v => v.lesson === l.id).length;
+    return `
+      <label class="lesson-item ${isChecked ? 'checked' : ''}" onclick="toggleLesson('${l.id}', event)">
+        <input type="checkbox" ${isChecked ? 'checked' : ''} />
+        <span>${l.title} (${count})</span>
+      </label>
+    `;
+  }).join('');
+
+  const rwCount = (state.rework[pid] || []).filter(id => VOCAB.some(v => v.id === id && v.course === cid)).length;
+  const rwBtn = document.getElementById('reworkFilterBtn');
+  rwBtn.textContent = `⭐ À retravailler uniquement (${rwCount})`;
+  rwBtn.classList.toggle('warn-active', state.reworkOnly);
+
+  document.getElementById('directionBtn').textContent = state.direction === 'fr2target' ? '🔄 FR → Langue' : '🔄 Langue → FR';
+
+  const activeWords = getActiveWords();
+  document.getElementById('readyCountBadge').textContent = `${activeWords.length} mot(s) prêt(s)`;
+}
+
+function toggleLesson(lessonId, e) {
+  if (e) e.preventDefault();
+  const pid = state.currentProfile;
+  const set = new Set(state.selectedLessons[pid] || []);
+  if (set.has(lessonId)) set.delete(lessonId);
+  else set.add(lessonId);
+  state.selectedLessons[pid] = Array.from(set);
+  saveState(true);
+  renderLessons();
+  resetActivityState();
+  renderActivity();
+}
+
+function selectAllLessons() {
+  const pid = state.currentProfile;
+  const cid = getCurrentCourseId();
+  const set = new Set(state.selectedLessons[pid] || []);
+  COURSES[cid].lessons.forEach(l => set.add(l.id));
+  state.selectedLessons[pid] = Array.from(set);
+  saveState(true);
+  renderLessons();
+  resetActivityState();
+  renderActivity();
+}
+
+function deselectAllLessons() {
+  const pid = state.currentProfile;
+  const cid = getCurrentCourseId();
+  const courseIds = new Set(COURSES[cid].lessons.map(l => l.id));
+  state.selectedLessons[pid] = (state.selectedLessons[pid] || []).filter(id => !courseIds.has(id));
+  saveState(true);
+  renderLessons();
+  resetActivityState();
+  renderActivity();
+}
+
+function toggleReworkFilter() {
+  state.reworkOnly = !state.reworkOnly;
+  renderLessons();
+  resetActivityState();
+  renderActivity();
+}
+
+function toggleDirection() {
+  state.direction = state.direction === 'fr2target' ? 'target2fr' : 'fr2target';
+  renderLessons();
+  resetActivityState();
+  renderActivity();
+}
+
+function setActivity(act) {
+  state.activity = act;
+  document.querySelectorAll('.act-btn').forEach(b => b.classList.toggle('active', b.dataset.act === act));
+  resetActivityState();
+  renderActivity();
+}
+
+/* ============================================================================
+   6. ÉTAT INTERNE DES ACTIVITÉS
+   ============================================================================ */
+let actState = {};
+
+function resetActivityState() {
+  stopSpeechRecognition();
+  actState = {
+    idx: 0,
+    flipped: false,
+    answered: false,
+    isCorrect: false,
+    selectedChoice: null,
+    hintsUsed: 0,
+    scrambledCache: null,
+    // Oral
+    listening: false,
+    micError: '',
+    oralAttempts: 0,
+    oralHintShown: false,
+    oralLetterMode: false,
+    selectedAlpha: 'A',
+    transcript: '',
+    // Clock
+    clockMode: 'read',
+    targetH: 3,
+    targetM: 0,
+    userH: 12,
+    userM: 0,
+    // Mini-games
+    miniMode: 'missing', // 'missing' | 'pairs'
+    pairsLeft: [],
+    pairsRight: [],
+    selLeft: null,
+    selRight: null,
+    matchedIds: [],
+    // Grammar
+    gramMode: 'subjverb', // 'subjverb' | 'order'
+    selSubj: null,
+    selVerb: null,
+    orderPool: [],
+    orderChosen: [],
+    // Eval
+    evalQueue: [],
+    evalIdx: 0,
+    evalScore: 0,
+    evalActive: false,
+    // Duel
+    duelStep: 'setup', // 'setup' | 'play' | 'result'
+    p1: 'deven',
+    p2: 'cedric',
+    duelTurn: 1,
+    duelQIdx: 0,
+    duelWordsP1: [],
+    duelWordsP2: [],
+    duelScoreP1: 0,
+    duelScoreP2: 0
+  };
+}
+
+function renderActivity() {
+  const container = document.getElementById('gameContainer');
+  const words = getActiveWords();
+
+  // Activités indépendantes de la liste de mots sélectionnés
+  if (state.activity === 'clock') { renderClock(container); return; }
+  if (state.activity === 'grammar') { renderGrammar(container); return; }
+  if (state.activity === 'eval') { renderEval(container); return; }
+  if (state.activity === 'duel') { renderDuel(container); return; }
+  if (state.activity === 'oral' && actState.oralLetterMode) { renderOral(container, words); return; }
+
+  if (!words.length) {
+    container.innerHTML = `
+      <div style="text-align:center; padding:26px 10px;">
+        <h3 style="margin:0 0 8px;">Aucun mot sélectionné</h3>
+        <p style="color:var(--muted); margin:0;">Coche au moins une leçon ci-dessus (ou désactive le filtre « À retravailler »).</p>
+      </div>
+    `;
+    return;
+  }
+
+  if (actState.idx >= words.length) actState.idx = 0;
+
+  switch (state.activity) {
+    case 'flashcards': renderFlashcards(container, words); break;
+    case 'qcm':        renderQCM(container, words); break;
+    case 'writing':    renderWriting(container, words); break;
+    case 'oral':       renderOral(container, words); break;
+    case 'minigames':  renderMiniGames(container, words); break;
+  }
+}
+
+/* ============================================================================
+   7. CARTES MÉMOIRES (Audio auto au retournement + À retravailler sans avancer + Suivante +2 pts)
+   ============================================================================ */
+function renderFlashcards(container, words) {
+  const word = words[actState.idx];
+  const lang = COURSES[word.course].lang;
+  const frontText = state.direction === 'fr2target' ? word.fr : word.target;
+  const backText  = state.direction === 'fr2target' ? word.target : word.fr;
+  const showingTarget = (state.direction === 'fr2target' && actState.flipped) || (state.direction === 'target2fr' && !actState.flipped);
+
+  const isRework = (state.rework[state.currentProfile] || []).includes(word.id);
+
+  container.innerHTML = `
+    <div class="card-header">
+      <h3 class="card-title">🃏 Carte Mémoire ${actState.idx + 1} / ${words.length}</h3>
+      <button class="btn btn-outline" onclick="speakText('${word.target.replace(/'/g, "\\'")}', '${lang}')">🔊 Écouter</button>
+    </div>
+    <div class="flashcard" onclick="flipFlashcard()">
+      <div class="fc-lang">${showingTarget ? 'Langue étudiée' : 'Français'}</div>
+      <div class="fc-word">${actState.flipped ? backText : frontText}</div>
+      <div class="fc-hint">👆 Touche la carte pour la retourner</div>
+    </div>
+    <div class="action-footer" id="actionAnchor">
+      <button class="btn ${isRework ? 'btn-warning' : 'btn-outline'}" onclick="toggleWordRework('${word.id}')">
+        ${isRework ? '⭐ Marqué à retravailler' : '☆ À retravailler'}
+      </button>
+      <button class="btn btn-primary" onclick="nextFlashcard()">Suivante → (+${calcPoints(2)} pts)</button>
+    </div>
+  `;
+
+  if (showingTarget && actState.justFlipped) {
+    actState.justFlipped = false;
+    speakText(word.target, lang);
+  }
+}
+
+function flipFlashcard() {
+  actState.flipped = !actState.flipped;
+  actState.justFlipped = true;
+  renderActivity();
+}
+
+function toggleWordRework(wordId) {
+  const pid = state.currentProfile;
+  const set = new Set(state.rework[pid] || []);
+  if (set.has(wordId)) set.delete(wordId);
+  else set.add(wordId);
+  state.rework[pid] = Array.from(set);
+  // N'avance PAS à la carte suivante, met juste à jour le marquage
+  renderLessons();
+  renderActivity();
+}
+
+function nextFlashcard() {
+  const words = getActiveWords();
+  addScore(calcPoints(2));
+  actState.idx = (actState.idx + 1) % words.length;
+  actState.flipped = false;
+  actState.justFlipped = (state.direction === 'target2fr');
+  renderActivity();
+}
+
+/* ============================================================================
+   8. QCM RAPIDE (avec défilement automatique vers le bouton Continuer)
+   ============================================================================ */
+function renderQCM(container, words) {
+  const word = words[actState.idx];
+  const lang = COURSES[word.course].lang;
+  const promptText = state.direction === 'fr2target' ? word.fr : word.target;
+  const correctAns = state.direction === 'fr2target' ? word.target : word.fr;
+
+  if (!actState.qcmOptions) {
+    const pool = VOCAB.filter(v => v.course === word.course && v.id !== word.id);
+    const distractors = pool.sort(() => Math.random() - 0.5).slice(0, 3).map(v => state.direction === 'fr2target' ? v.target : v.fr);
+    actState.qcmOptions = [correctAns, ...distractors].sort(() => Math.random() - 0.5);
+  }
+
+  container.innerHTML = `
+    <div class="card-header">
+      <h3 class="card-title">✅ Question ${actState.idx + 1} / ${words.length}</h3>
+      <button class="btn btn-outline" onclick="speakText('${word.target.replace(/'/g, "\\'")}', '${lang}')">🔊 Écouter</button>
+    </div>
+    <div style="text-align:center; padding:8px 0;">
+      <div style="color:var(--muted); font-size:0.9rem;">Quelle est la bonne traduction ?</div>
+      <div style="font-size:1.55rem; font-weight:800; margin-top:4px;">${promptText}</div>
+    </div>
+    <div class="choices-grid">
+      ${actState.qcmOptions.map((opt, i) => {
+        let cls = 'choice-btn';
+        if (actState.answered) {
+          if (opt === correctAns) cls += ' correct';
+          else if (opt === actState.selectedChoice) cls += ' wrong';
+        }
+        return `<button class="${cls}" ${actState.answered ? 'disabled' : ''} onclick="answerQCM(${i})">${opt}</button>`;
+      }).join('')}
+    </div>
+    ${actState.answered ? `
+      <div class="feedback-box ${actState.isCorrect ? 'feedback-ok' : 'feedback-ko'}">
+        ${actState.isCorrect ? `Bravo ! +${actState.earnedPts} points` : `Oups ! La bonne réponse était : ${correctAns}`}
+      </div>
+      <div class="action-footer" id="actionAnchor" style="justify-content:flex-end;">
+        <button class="btn btn-primary" onclick="nextQCM()">Continuer →</button>
+      </div>
+    ` : ''}
+  `;
+}
+
+function answerQCM(optionIdx) {
+  const words = getActiveWords();
+  const word = words[actState.idx];
+  const correctAns = state.direction === 'fr2target' ? word.target : word.fr;
+  const chosen = actState.qcmOptions[optionIdx];
+  actState.answered = true;
+  actState.selectedChoice = chosen;
+  actState.isCorrect = (chosen === correctAns);
+  if (actState.isCorrect) {
+    actState.earnedPts = calcPoints(6);
+    addScore(actState.earnedPts);
+  }
+  speakText(word.target, COURSES[word.course].lang);
+  renderActivity();
+  scrollToBottomAction();
+}
+
+function nextQCM() {
+  const words = getActiveWords();
+  actState.idx = (actState.idx + 1) % words.length;
+  actState.answered = false;
+  actState.selectedChoice = null;
+  actState.qcmOptions = null;
+  renderActivity();
+}
+
+/* ============================================================================
+   9. ÉCRITURE (Validation stricte + 2 indices dont lettres mélangées + pénalité)
+   ============================================================================ */
+function renderWriting(container, words) {
+  const word = words[actState.idx];
+  const lang = COURSES[word.course].lang;
+  const expected = state.direction === 'fr2target' ? word.target : word.fr;
+  const prompt = state.direction === 'fr2target' ? word.fr : word.target;
+
+  const potentialPts = calcPoints(10, state.currentProfile, actState.hintsUsed);
+
+  container.innerHTML = `
+    <div class="card-header">
+      <h3 class="card-title">✍️ Écriture ${actState.idx + 1} / ${words.length}</h3>
+      <span class="badge">Gain potentiel : +${potentialPts} pts</span>
+    </div>
+    <div style="text-align:center; margin-bottom:10px;">
+      <div style="color:var(--muted); font-size:0.9rem;">Traduis exactement :</div>
+      <div style="font-size:1.5rem; font-weight:800;">${prompt}</div>
+    </div>
+
+    <div class="hints-bar">
+      <button class="btn btn-outline" onclick="useWritingHint1('${word.target.replace(/'/g, "\\'")}', '${lang}')">
+        🔊 Indice 1 : Audio & 1re lettre ${actState.hint1 ? '✓' : '(-pts)'}
+      </button>
+      <button class="btn btn-outline" onclick="useWritingHint2('${expected.replace(/'/g, "\\'")}')">
+        🔀 Indice 2 : Lettres dans le désordre ${actState.hint2 ? '✓' : '(-pts)'}
+      </button>
+    </div>
+
+    ${actState.hint1 ? `<div class="hint-pill" style="margin-top:8px;">💡 Commence par : <strong>${expected.slice(0, 2)}...</strong> (${expected.length} caractères)</div>` : ''}
+    ${actState.hint2 ? `
+      <div class="scrambled-letters">
+        ${actState.scrambledCache.map(ch => `<span class="letter-tile">${ch}</span>`).join('')}
+      </div>
+    ` : ''}
+
+    <div style="margin-top:12px;">
+      <input type="text" id="writingInput" class="text-input" placeholder="Écris ta réponse ici..." value="${actState.userTyped || ''}" ${actState.answered ? 'disabled' : ''} onkeydown="if(event.key==='Enter') checkWriting()" />
+      <div class="special-chars">
+        ${['ä','ö','ü','ß','Ä','Ö','Ü','\''].map(c => `<button type="button" class="char-btn" onclick="insertSpecialChar('${c}')">${c}</button>`).join('')}
+      </div>
+    </div>
+
+    ${actState.answered ? `
+      <div class="feedback-box ${actState.isCorrect ? 'feedback-ok' : 'feedback-ko'}">
+        ${actState.isCorrect
+          ? `Excellent ! Réponse exacte : ${expected} (+${actState.earnedPts} pts)`
+          : `Incorrect. Réponse attendue : <strong>${expected}</strong>`}
+      </div>
+      <div class="action-footer" id="actionAnchor" style="justify-content:flex-end;">
+        <button class="btn btn-primary" onclick="nextWriting()">Suivant →</button>
+      </div>
+    ` : `
+      <div class="action-footer" id="actionAnchor">
+        <button class="btn btn-ghost" onclick="skipWriting()">Passer</button>
+        <button class="btn btn-primary" onclick="checkWriting()">Vérifier</button>
+      </div>
+    `}
+  `;
+}
+
+function useWritingHint1(target, lang) {
+  speakText(target, lang);
+  if (!actState.hint1) {
+    actState.hint1 = true;
+    actState.hintsUsed++;
+    renderActivity();
+  }
+}
+
+function useWritingHint2(expected) {
+  if (!actState.hint2) {
+    actState.hint2 = true;
+    actState.hintsUsed++;
+    actState.scrambledCache = scrambleWord(expected);
+    renderActivity();
+  }
+}
+
+function insertSpecialChar(ch) {
+  const inp = document.getElementById('writingInput');
+  if (!inp || inp.disabled) return;
+  inp.value += ch;
+  actState.userTyped = inp.value;
+  inp.focus();
+}
+
+function checkWriting() {
+  const words = getActiveWords();
+  const word = words[actState.idx];
+  const expected = state.direction === 'fr2target' ? word.target : word.fr;
+  const inp = document.getElementById('writingInput');
+  const val = inp ? inp.value : '';
+  if (!val.trim()) return;
+
+  actState.userTyped = val;
+  actState.answered = true;
+  actState.isCorrect = isExactMatch(val, expected);
+  if (actState.isCorrect) {
+    actState.earnedPts = calcPoints(10, state.currentProfile, actState.hintsUsed);
+    addScore(actState.earnedPts);
+  }
+  speakText(word.target, COURSES[word.course].lang);
+  renderActivity();
+  scrollToBottomAction();
+}
+
+function skipWriting() {
+  const words = getActiveWords();
+  const word = words[actState.idx];
+  actState.answered = true;
+  actState.isCorrect = false;
+  speakText(word.target, COURSES[word.course].lang);
+  renderActivity();
+  scrollToBottomAction();
+}
+
+function nextWriting() {
+  const words = getActiveWords();
+  actState.idx = (actState.idx + 1) % words.length;
+  actState.answered = false;
+  actState.isCorrect = false;
+  actState.userTyped = '';
+  actState.hintsUsed = 0;
+  actState.hint1 = false;
+  actState.hint2 = false;
+  actState.scrambledCache = null;
+  renderActivity();
+}
+
+/* ============================================================================
+   10. ORAL & ALPHABET (Réinitialisation micro fiable, détection verrouillage, indice masqué)
+   ============================================================================ */
+let activeRecognition = null;
+
+function stopSpeechRecognition() {
+  if (activeRecognition) {
+    try { activeRecognition.abort(); } catch {}
+    activeRecognition = null;
+  }
+  actState.listening = false;
+}
+
+function renderOral(container, words) {
+  const cid = getCurrentCourseId();
+  const lang = COURSES[cid].lang;
+  const word = words[actState.idx] || VOCAB[0];
+  const alphabet = lang === 'de-DE'
+    ? ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z','Ä','Ö','Ü','ß']
+    : 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+  container.innerHTML = `
+    <div class="card-header">
+      <h3 class="card-title">🎙️ Oral & Alphabet</h3>
+      <div style="display:flex; gap:6px;">
+        <button class="pill-btn ${!actState.oralLetterMode ? 'active' : ''}" onclick="setOralMode(false)">Mots</button>
+        <button class="pill-btn ${actState.oralLetterMode ? 'active' : ''}" onclick="setOralMode(true)">Alphabet (${lang === 'de-DE' ? 'DE' : 'EN'})</button>
+      </div>
+    </div>
+
+    ${actState.micError ? `
+      <div class="feedback-box feedback-ko" style="margin-bottom:10px;">
+        ⚠️ ${actState.micError}
+      </div>
+    ` : ''}
+
+    ${actState.oralLetterMode ? `
+      <div style="text-align:center; padding:8px;">
+        <div style="color:var(--muted);">Clique sur une lettre pour l'écouter, puis prononce-la au micro :</div>
+        <div style="font-size:2.4rem; font-weight:900; color:var(--primary); margin:8px 0;">${actState.selectedAlpha}</div>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="speakText('${actState.selectedAlpha}', '${lang}')">🔊 Écouter la lettre</button>
+          <button class="btn btn-primary mic-btn ${actState.listening ? 'listening' : ''}" onclick="startOralRecognition('${actState.selectedAlpha}', '${lang}', true)">
+            ${actState.listening ? '🛑 Écoute en cours... (Parle)' : '🎙️ Prononcer la lettre'}
+          </button>
+        </div>
+        ${actState.transcript ? `<div class="feedback-box feedback-info">Entendu : « ${actState.transcript} »</div>` : ''}
+        <div class="alpha-grid">
+          ${alphabet.map(l => `<div class="alpha-tile ${l === actState.selectedAlpha ? 'active' : ''}" onclick="selectAlpha('${l}', '${lang}')">${l}</div>`).join('')}
+        </div>
+      </div>
+    ` : `
+      <div style="text-align:center; padding:10px 0;">
+        <div style="color:var(--muted); font-size:0.9rem;">Prononce en ${lang === 'de-DE' ? 'allemand' : 'anglais'} :</div>
+        <div style="font-size:1.55rem; font-weight:800; margin:6px 0;">${word.fr}</div>
+
+        ${actState.oralHintShown ? `
+          <div class="hint-pill" style="display:inline-block; margin-bottom:8px;">💡 Mot attendu : <strong>${word.target}</strong></div>
+        ` : ''}
+
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:8px;">
+          <button class="btn btn-primary mic-btn ${actState.listening ? 'listening' : ''}" onclick="startOralRecognition('${word.target.replace(/'/g, "\\'")}', '${lang}', false)">
+            ${actState.listening ? '🛑 Écoute en cours... (Appuie pour stopper)' : (actState.oralAttempts > 0 ? '🔄 Réessayer au micro' : '🎙️ Dire la réponse')}
+          </button>
+          ${actState.oralAttempts >= 1 && !actState.oralHintShown ? `
+            <button class="btn btn-outline" onclick="revealOralHint('${word.target.replace(/'/g, "\\'")}', '${lang}')">👁️ Afficher l'indice (-pts)</button>
+          ` : ''}
+        </div>
+
+        ${actState.transcript ? `
+          <div class="feedback-box ${actState.isCorrect ? 'feedback-ok' : 'feedback-ko'}">
+            Entendu : « ${actState.transcript} » — ${actState.isCorrect ? `Bravo ! +${actState.earnedPts} pts` : 'Pas tout à fait, réessaie !'}
+          </div>
+        ` : ''}
+
+        <div class="action-footer" id="actionAnchor" style="justify-content:flex-end;">
+          <button class="btn btn-primary" onclick="nextOralWord()">Mot suivant →</button>
+        </div>
+      </div>
+    `}
+  `;
+}
+
+function setOralMode(isAlpha) {
+  stopSpeechRecognition();
+  actState.oralLetterMode = isAlpha;
+  actState.transcript = '';
+  actState.micError = '';
+  renderActivity();
+}
+
+function selectAlpha(l, lang) {
+  actState.selectedAlpha = l;
+  actState.transcript = '';
+  speakText(l, lang);
+  renderActivity();
+}
+
+function revealOralHint(target, lang) {
+  actState.oralHintShown = true;
+  actState.hintsUsed = 1;
+  speakText(target, lang);
+  renderActivity();
+}
+
+async function startOralRecognition(expected, lang, isAlpha) {
+  if (actState.listening) {
+    stopSpeechRecognition();
+    renderActivity();
+    return;
+  }
+
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) {
+    actState.micError = 'La reconnaissance vocale n’est pas supportée sur ce navigateur (utilise Chrome ou Edge).';
+    renderActivity();
+    return;
+  }
+
+  // Vérification permission micro si supportée
+  if (navigator.permissions && navigator.permissions.query) {
+    try {
+      const status = await navigator.permissions.query({ name: 'microphone' });
+      if (status.state === 'denied') {
+        actState.micError = 'Le micro est verrouillé dans les paramètres du navigateur. Clique sur le cadenas à gauche de la barre d’adresse pour autoriser le micro.';
+        renderActivity();
+        return;
+      }
+    } catch {}
+  }
+
+  actState.micError = '';
+  actState.listening = true;
+  actState.transcript = '';
+  renderActivity();
+
+  const rec = new SpeechRec();
+  activeRecognition = rec;
+  rec.lang = lang;
+  rec.continuous = false;
+  rec.interimResults = true;
+  rec.maxAlternatives = 3;
+
+  let receivedFinal = false;
+
+  rec.onresult = (event) => {
+    let text = '';
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      text += event.results[i][0].transcript;
+      if (event.results[i].isFinal) {
+        receivedFinal = true;
+        actState.oralAttempts++;
+        actState.transcript = text.trim();
+        if (isAlpha) {
+          actState.isCorrect = normalizeStrict(text).includes(normalizeStrict(expected));
+        } else {
+          actState.isCorrect = isExactMatch(text, expected);
+          if (actState.isCorrect && !actState.answered) {
+            actState.answered = true;
+            actState.earnedPts = calcPoints(8, state.currentProfile, actState.hintsUsed);
+            addScore(actState.earnedPts);
+          }
+        }
+      } else {
+        actState.transcript = text.trim() + '...';
+      }
+    }
+    renderActivity();
+  };
+
+  rec.onerror = (e) => {
+    actState.listening = false;
+    activeRecognition = null;
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+      actState.micError = 'Accès au micro refusé ou verrouillé. Autorise le micro dans les réglages du site (icône cadenas dans la barre d’adresse).';
+    } else if (e.error === 'no-speech') {
+      actState.oralAttempts++;
+      actState.micError = 'Aucun son détecté. Approche-toi du micro et réessaie.';
+    } else if (e.error !== 'aborted') {
+      actState.micError = `Micro interrompu (${e.error}). Clique à nouveau pour réessayer.`;
+    }
+    renderActivity();
+  };
+
+  // Garantit que le bouton rouge se réinitialise TOUJOURS quand le micro coupe
+  rec.onend = () => {
+    actState.listening = false;
+    activeRecognition = null;
+    if (!receivedFinal && !actState.micError) {
+      actState.oralAttempts++;
+    }
+    renderActivity();
+    scrollToBottomAction();
+  };
+
+  try {
+    rec.start();
+  } catch (err) {
+    actState.listening = false;
+    activeRecognition = null;
+    actState.micError = 'Impossible de démarrer le micro. Réessaie.';
+    renderActivity();
+  }
+}
+
+function nextOralWord() {
+  stopSpeechRecognition();
+  const words = getActiveWords();
+  actState.idx = (actState.idx + 1) % words.length;
+  actState.oralAttempts = 0;
+  actState.oralHintShown = false;
+  actState.hintsUsed = 0;
+  actState.answered = false;
+  actState.isCorrect = false;
+  actState.transcript = '';
+  actState.micError = '';
+  renderActivity();
+}
+
+/* ============================================================================
+   11. HORLOGES (Conservation mécanique + bouton Suivant visible + passage après erreur)
+   ============================================================================ */
+function renderClock(container) {
+  const cid = getCurrentCourseId();
+  const isEn = cid === 'en7';
+  const lang = isEn ? 'en-GB' : 'de-DE';
+
+  if (!actState.clockInit) {
+    generateNewClockQuestion();
+  }
+
+  const labelTarget = formatClockPhrase(actState.targetH, actState.targetM, isEn);
+
+  container.innerHTML = `
+    <div class="card-header">
+      <h3 class="card-title">🕒 Horloges (${isEn ? 'Anglais' : 'Allemand'})</h3>
+      <div style="display:flex; gap:6px;">
+        <button class="pill-btn ${actState.clockMode === 'read' ? 'active' : ''}" onclick="setClockMode('read')">👀 Lire l'heure</button>
+        <button class="pill-btn ${actState.clockMode === 'set' ? 'active' : ''}" onclick="setClockMode('set')">🎛️ Régler les aiguilles</button>
+        <button class="btn btn-outline" onclick="speakText('${labelTarget.replace(/'/g, "\\'")}', '${lang}')">🔊 Écouter</button>
+      </div>
+    </div>
+
+    <div class="clock-wrap">
+      ${buildClockSVG(actState.clockMode === 'read' ? actState.targetH : actState.userH, actState.clockMode === 'read' ? actState.targetM : actState.userM)}
+
+      ${actState.clockMode === 'read' ? `
+        <div style="font-weight:700; color:var(--muted);">Quelle heure est-il ?</div>
+        <div class="choices-grid" style="width:100%;">
+          ${actState.clockOptions.map((opt, idx) => {
+            let cls = 'choice-btn';
+            if (actState.answered) {
+              if (opt === labelTarget) cls += ' correct';
+              else if (opt === actState.selectedChoice) cls += ' wrong';
+            }
+            return `<button class="${cls}" ${actState.answered ? 'disabled' : ''} onclick="answerReadClock(${idx})">${opt}</button>`;
+          }).join('')}
+        </div>
+      ` : `
+        <div style="font-size:1.2rem; font-weight:800; color:var(--primary); text-align:center;">
+          Règle l'horloge sur : « ${labelTarget} »
+        </div>
+        <div class="clock-controls">
+          <button class="btn btn-outline" onclick="adjustClock(-1, 0)">-1h</button>
+          <button class="btn btn-outline" onclick="adjustClock(1, 0)">+1h</button>
+          <button class="btn btn-outline" onclick="adjustClock(0, -5)">-5 min</button>
+          <button class="btn btn-outline" onclick="adjustClock(0, 5)">+5 min</button>
+          <button class="btn btn-primary" onclick="validateSetClock()">Valider l'heure</button>
+        </div>
+      `}
+    </div>
+
+    ${actState.answered ? `
+      <div class="feedback-box ${actState.isCorrect ? 'feedback-ok' : 'feedback-ko'}">
+        ${actState.isCorrect
+          ? `Bravo ! +${actState.earnedPts} points`
+          : `Ce n'est pas exact. L'heure attendue était : <strong>${labelTarget}</strong> (${String(actState.targetH).padStart(2,'0')}:${String(actState.targetM).padStart(2,'0')})`}
+      </div>
+      <div class="action-footer" id="actionAnchor" style="justify-content:flex-end;">
+        <button class="btn btn-primary" onclick="nextClockQuestion()">Suivant →</button>
+      </div>
+    ` : ''}
+  `;
+}
+
+function buildClockSVG(h, m) {
+  const minAngle = m * 6;
+  const hourAngle = ((h % 12) + m / 60) * 30;
+  let nums = '';
+  for (let i = 1; i <= 12; i++) {
+    const a = (i * 30 - 90) * Math.PI / 180;
+    const x = 100 + 74 * Math.cos(a);
+    const y = 100 + 74 * Math.sin(a) + 4;
+    nums += `<text x="${x}" y="${y}" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">${i}</text>`;
+  }
+  return `
+    <svg width="190" height="190" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="92" fill="#fff" stroke="#2563eb" stroke-width="5"/>
+      ${nums}
+      <line x1="100" y1="100" x2="100" y2="52" stroke="#0f172a" stroke-width="5" stroke-linecap="round" transform="rotate(${hourAngle} 100 100)"/>
+      <line x1="100" y1="100" x2="100" y2="30" stroke="#dc2626" stroke-width="3" stroke-linecap="round" transform="rotate(${minAngle} 100 100)"/>
+      <circle cx="100" cy="100" r="5" fill="#2563eb"/>
+    </svg>
+  `;
+}
+
+function formatClockPhrase(h, m, isEn) {
+  const hoursDe = ['zwölf','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf'];
+  const hoursEn = ['twelve','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  const nextH = (h12 % 12) + 1;
+
+  if (!isEn) {
+    if (m === 0)  return `Es ist ${hoursDe[h12]} Uhr.`;
+    if (m === 15) return `Es ist Viertel nach ${hoursDe[h12]}.`;
+    if (m === 30) return `Es ist halb ${hoursDe[nextH]}.`;
+    if (m === 45) return `Es ist Viertel vor ${hoursDe[nextH]}.`;
+    if (m === 20) return `Es ist zwanzig nach ${hoursDe[h12]}.`;
+    return `Es ist zehn vor ${hoursDe[nextH]}.`;
+  } else {
+    if (m === 0)  return `It's ${hoursEn[h12]} o'clock.`;
+    if (m === 15) return `It's quarter past ${hoursEn[h12]}.`;
+    if (m === 30) return `It's half past ${hoursEn[h12]}.`;
+    if (m === 45) return `It's quarter to ${hoursEn[nextH]}.`;
+    if (m === 20) return `It's twenty past ${hoursEn[h12]}.`;
+    return `It's ten to ${hoursEn[nextH]}.`;
+  }
+}
+
+function generateNewClockQuestion() {
+  const mins = [0, 15, 20, 30, 45, 50];
+  actState.targetH = Math.floor(Math.random() * 12) + 1;
+  actState.targetM = mins[Math.floor(Math.random() * mins.length)];
+  actState.userH = 12;
+  actState.userM = 0;
+  actState.answered = false;
+  actState.isCorrect = false;
+  actState.selectedChoice = null;
+  actState.clockInit = true;
+
+  const isEn = getCurrentCourseId() === 'en7';
+  const correct = formatClockPhrase(actState.targetH, actState.targetM, isEn);
+  const set = new Set([correct]);
+  while (set.size < 4) {
+    const rh = Math.floor(Math.random() * 12) + 1;
+    const rm = mins[Math.floor(Math.random() * mins.length)];
+    set.add(formatClockPhrase(rh, rm, isEn));
+  }
+  actState.clockOptions = Array.from(set).sort(() => Math.random() - 0.5);
+}
+
+function setClockMode(m) {
+  actState.clockMode = m;
+  generateNewClockQuestion();
+  renderActivity();
+}
+
+function answerReadClock(idx) {
+  const isEn = getCurrentCourseId() === 'en7';
+  const correct = formatClockPhrase(actState.targetH, actState.targetM, isEn);
+  const chosen = actState.clockOptions[idx];
+  actState.answered = true;
+  actState.selectedChoice = chosen;
+  actState.isCorrect = (chosen === correct);
+  if (actState.isCorrect) {
+    actState.earnedPts = calcPoints(6);
+    addScore(actState.earnedPts);
+  }
+  speakText(correct, isEn ? 'en-GB' : 'de-DE');
+  renderActivity();
+  scrollToBottomAction();
+}
+
+function adjustClock(dh, dm) {
+  let totalM = (actState.userH % 12) * 60 + actState.userM + dh * 60 + dm;
+  while (totalM < 0) totalM += 720;
+  totalM %= 720;
+  actState.userH = Math.floor(totalM / 60) || 12;
+  actState.userM = totalM % 60;
+  renderActivity();
+}
+
+function validateSetClock() {
+  const isEn = getCurrentCourseId() === 'en7';
+  const targetH12 = actState.targetH % 12 || 12;
+  const userH12 = actState.userH % 12 || 12;
+  actState.answered = true;
+  actState.isCorrect = (targetH12 === userH12 && actState.targetM === actState.userM);
+  if (actState.isCorrect) {
+    actState.earnedPts = calcPoints(8);
+    addScore(actState.earnedPts);
+  }
+  speakText(formatClockPhrase(actState.targetH, actState.targetM, isEn), isEn ? 'en-GB' : 'de-DE');
+  renderActivity();
+  scrollToBottomAction();
+}
+
+function nextClockQuestion() {
+  generateNewClockQuestion();
+  renderActivity();
+}
+
+/* ============================================================================
+   12. MINI-JEUX (Lettres manquantes identique à Écriture + 2 indices ; Jeu de paires avec désélection & Suivant)
+   ============================================================================ */
+function renderMiniGames(container, words) {
+  const word = words[actState.idx];
+  const lang = COURSES[word.course].lang;
+
+  if (actState.miniMode === 'pairs') {
+    renderPairsGame(container, words);
+    return;
+  }
+
+  // Mode Lettres manquantes (même mécanique exacte que Écriture)
+  const expected = word.target;
+  if (!actState.maskedWord || actState.maskedForId !== word.id) {
+    actState.maskedForId = word.id;
+    actState.maskedWord = expected.split('').map((ch, idx) => {
+      if (ch === ' ' || ch === '?' || ch === '!' || ch === '\'') return ch;
+      return idx % 2 === 1 ? '_' : ch;
+    }).join('');
+  }
+  const potentialPts = calcPoints(8, state.currentProfile, actState.hintsUsed);
+
+  container.innerHTML = `
+    <div class="card-header">
+      <h3 class="card-title">🎮 Mini-Jeux — Lettres manquantes (${actState.idx + 1}/${words.length})</h3>
+      <div style="display:flex; gap:6px;">
+        <button class="pill-btn active" onclick="setMiniMode('missing')">🔤 Lettres manquantes</button>
+        <button class="pill-btn" onclick="setMiniMode('pairs')">🔗 Jeu de paires</button>
+      </div>
+    </div>
+
+    <div style="text-align:center; padding:8px 0;">
+      <div style="color:var(--muted);">Complète le mot entier correspondant à : <strong>${word.fr}</strong></div>
+      <div style="font-size:1.65rem; font-weight:900; letter-spacing:3px; margin:8px 0; color:var(--primary);">${actState.maskedWord}</div>
+      <span class="badge">Gain potentiel : +${potentialPts} pts</span>
+    </div>
+
+    <div class="hints-bar" style="justify-content:center;">
+      <button class="btn btn-outline" onclick="useWritingHint1('${word.target.replace(/'/g, "\\'")}', '${lang}')">
+        🔊 Indice 1 : Audio & début ${actState.hint1 ? '✓' : '(-pts)'}
+      </button>
+      <button class="btn btn-outline" onclick="useWritingHint2('${expected.replace(/'/g, "\\'")}')">
+        🔀 Indice 2 : Toutes les lettres dans le désordre ${actState.hint2 ? '✓' : '(-pts)'}
+      </button>
+    </div>
+
+    ${actState.hint1 ? `<div class="hint-pill" style="margin-top:8px; text-align:center;">💡 Début : <strong>${expected.slice(0, 2)}...</strong></div>` : ''}
+    ${actState.hint2 ? `
+      <div class="scrambled-letters">
+        ${actState.scrambledCache.map(ch => `<span class="letter-tile">${ch}</span>`).join('')}
+      </div>
+    ` : ''}
+
+    <div style="margin-top:12px;">
+      <input type="text" id="missingInput" class="text-input" placeholder="Écris le mot complet..." value="${actState.userTyped || ''}" ${actState.answered ? 'disabled' : ''} onkeydown="if(event.key==='Enter') checkMissingWord()" />
+      <div class="special-chars">
+        ${['ä','ö','ü','ß','Ä','Ö','Ü','\''].map(c => `<button type="button" class="char-btn" onclick="insertMissingChar('${c}')">${c}</button>`).join('')}
+      </div>
+    </div>
+
+    ${actState.answered ? `
+      <div class="feedback-box ${actState.isCorrect ? 'feedback-ok' : 'feedback-ko'}">
+        ${actState.isCorrect
+          ? `Bravo ! Mot complet exact : ${expected} (+${actState.earnedPts} pts)`
+          : `Incorrect ou incomplet. La réponse exacte était : <strong>${expected}</strong>`}
+      </div>
+      <div class="action-footer" id="actionAnchor" style="justify-content:flex-end;">
+        <button class="btn btn-primary" onclick="nextMissingWord()">Suivant →</button>
+      </div>
+    ` : `
+      <div class="action-footer" id="actionAnchor">
+        <button class="btn btn-ghost" onclick="skipMissingWord()">Passer</button>
+        <button class="btn btn-primary" onclick="checkMissingWord()">Vérifier</button>
+      </div>
+    `}
+  `;
+}
+
+function setMiniMode(mode) {
+  actState.miniMode = mode;
+  actState.answered = false;
+  actState.hintsUsed = 0;
+  actState.hint1 = false;
+  actState.hint2 = false;
+  actState.pairsInit = false;
+  renderActivity();
+}
+
+function insertMissingChar(ch) {
+  const inp = document.getElementById('missingInput');
+  if (!inp || inp.disabled) return;
+  inp.value += ch;
+  actState.userTyped = inp.value;
+  inp.focus();
+}
+
+function checkMissingWord() {
+  const words = getActiveWords();
+  const word = words[actState.idx];
+  const inp = document.getElementById('missingInput');
+  const val = inp ? inp.value : '';
+  if (!val.trim()) return;
+
+  actState.userTyped = val;
+  actState.answered = true;
+  // Validation stricte : le mot entier doit correspondre
+  actState.isCorrect = isExactMatch(val, word.target);
+  if (actState.isCorrect) {
+    actState.earnedPts = calcPoints(8, state.currentProfile, actState.hintsUsed);
+    addScore(actState.earnedPts);
+  }
+  speakText(word.target, COURSES[word.course].lang);
+  renderActivity();
+  scrollToBottomAction();
+}
+
+function skipMissingWord() {
+  const words = getActiveWords();
+  const word = words[actState.idx];
+  actState.answered = true;
+  actState.isCorrect = false;
+  speakText(word.target, COURSES[word.course].lang);
+  renderActivity();
+  scrollToBottomAction();
+}
+
+function nextMissingWord() {
+  const words = getActiveWords();
+  actState.idx = (actState.idx + 1) % words.length;
+  actState.answered = false;
+  actState.isCorrect = false;
+  actState.userTyped = '';
+  actState.hintsUsed = 0;
+  actState.hint1 = false;
+  actState.hint2 = false;
+  actState.maskedWord = null;
+  renderActivity();
+}
+
+function renderPairsGame(container, words) {
+  if (!actState.pairsInit) {
+    const sample = [...words].sort(() => Math.random() - 0.5).slice(0, Math.min(5, words.length));
+    actState.pairsLeft = [...sample].sort(() => Math.random() - 0.5);
+    actState.pairsRight = [...sample].sort(() => Math.random() - 0.5);
+    actState.selLeft = null;
+    actState.selRight = null;
+    actState.matchedIds = [];
+    actState.pairsInit = true;
+  }
+
+  const allDone = actState.matchedIds.length === actState.pairsLeft.length;
+
+  container.innerHTML = `
+    <div class="card-header">
+      <h3 class="card-title">🎮 Mini-Jeux — Jeu de paires</h3>
+      <div style="display:flex; gap:6px;">
+        <button class="pill-btn" onclick="setMiniMode('missing')">🔤 Lettres manquantes</button>
+        <button class="pill-btn active" onclick="setMiniMode('pairs')">🔗 Jeu de paires</button>
+      </div>
+    </div>
+    <p style="margin:0; font-size:0.9rem; color:var(--muted);">
+      Associe chaque mot à sa traduction (re-clique sur un mot sélectionné pour le désélectionner).
+    </p>
+    <div class="pairs-cols">
+      <div class="pair-col">
+        ${actState.pairsLeft.map(w => {
+          const matched = actState.matchedIds.includes(w.id);
+          const sel = actState.selLeft === w.id;
+          return `<div class="pair-item ${matched ? 'matched' : ''} ${sel ? 'selected' : ''}" onclick="clickPairSide('left', '${w.id}')">${w.fr}</div>`;
+        }).join('')}
+      </div>
+      <div class="pair-col">
+        ${actState.pairsRight.map(w => {
+          const matched = actState.matchedIds.includes(w.id);
+          const sel = actState.selRight === w.id;
+          return `<div class="pair-item ${matched ? 'matched' : ''} ${sel ? 'selected' : ''}" onclick="clickPairSide('right', '${w.id}')">${w.target}</div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    ${allDone ? `
+      <div class="feedback-box feedback-ok">
+        Toutes les paires sont trouvées ! (+${actState.earnedPts} points)
+      </div>
+      <div class="action-footer" id="actionAnchor" style="justify-content:flex-end;">
+        <button class="btn btn-primary" onclick="nextPairsRound()">Suivant →</button>
+      </div>
+    ` : ''}
+  `;
+}
+
+function clickPairSide(side, id) {
+  if (actState.matchedIds.includes(id)) return;
+  if (side === 'left') {
+    // Désélection si on re-clique sur le même élément
+    actState.selLeft = (actState.selLeft === id) ? null : id;
+  } else {
+    actState.selRight = (actState.selRight === id) ? null : id;
+  }
+
+  if (actState.selLeft && actState.selRight) {
+    if (actState.selLeft === actState.selRight) {
+      actState.matchedIds.push(id);
+      const w = VOCAB.find(v => v.id === id);
+      if (w) speakText(w.target, COURSES[w.course].lang);
+      actState.selLeft = null;
+      actState.selRight = null;
+      if (actState.matchedIds.length === actState.pairsLeft.length) {
+        actState.earnedPts = calcPoints(8);
+        addScore(actState.earnedPts);
+        renderActivity();
+        scrollToBottomAction();
+        return;
+      }
+    } else {
+      // Mauvaise paire : on réinitialise la sélection après un court instant
+      renderActivity();
+      setTimeout(() => {
+        actState.selLeft = null;
+        actState.selRight = null;
+        renderActivity();
+      }, 450);
+      return;
+    }
+  }
+  renderActivity();
+}
+
+function nextPairsRound() {
+  actState.pairsInit = false;
+  renderActivity();
+}
+
+/* ============================================================================
+   13. GRAMMAIRE & PHRASES (Entraînement libre : Sujet & Verbe + Ordre des mots)
+   ============================================================================ */
+function renderGrammar(container) {
+  const cid = getCurrentCourseId();
+  const svList = GRAMMAR_EXERCISES.filter(g => g.course === cid);
+  const ordList = SENTENCE_ORDER_EXERCISES.filter(s => s.course === cid);
+
+  if (actState.gramMode === 'order') {
+    const item = ordList[actState.idx % ordList.length];
+    if (!actState.orderInit || actState.orderFor !== item.fr) {
+      actState.orderFor = item.fr;
+      actState.orderPool = item.words.map((w, i) => ({ id: i, text: w })).sort(() => Math.random() - 0.5);
+      actState.orderChosen = [];
+      actState.orderInit = true;
+      actState.answered = false;
+    }
+
+    container.innerHTML = `
+      <div class="card-header">
+        <h3 class="card-title">🧩 Entraînement Grammaire</h3>
+        <div style="display:flex; gap:6px;">
+          <button class="pill-btn" onclick="setGramMode('subjverb')">🎯 Sujet & Verbe</button>
+          <button class="pill-btn active" onclick="setGramMode('order')">🧱 Phrases dans l'ordre</button>
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <div style="color:var(--muted);">Remets tous les mots dans le bon ordre pour traduire :</div>
+        <div style="font-size:1.3rem; font-weight:800; margin:6px 0;">« ${item.fr} »</div>
+      </div>
+
+      <div class="sentence-slot">
+        ${actState.orderChosen.length
+          ? actState.orderChosen.map((w, i) => `<button class="word-chip" ${actState.answered ? 'disabled' : ''} onclick="removeOrderWord(${i})">${w.text}</button>`).join('')
+          : '<span style="color:var(--muted); font-size:0.9rem;">Clique sur les mots ci-dessous pour construire la phrase...</span>'}
+      </div>
+
+      <div class="word-bank">
+        ${actState.orderPool.map((w, i) => `<button class="word-chip" ${actState.answered ? 'disabled' : ''} onclick="pickOrderWord(${i})">${w.text}</button>`).join('')}
+      </div>
+
+      ${actState.answered ? `
+        <div class="feedback-box ${actState.isCorrect ? 'feedback-ok' : 'feedback-ko'}">
+          ${actState.isCorrect
+            ? `Parfait ! Phrase exacte : ${item.words.join(' ')} (+${actState.earnedPts} pts)`
+            : `Ordre attendu : <strong>${item.words.join(' ')}</strong>`}
+        </div>
+        <div class="action-footer" id="actionAnchor" style="justify-content:flex-end;">
+          <button class="btn btn-primary" onclick="nextGrammar()">Suivant →</button>
+        </div>
+      ` : `
+        <div class="action-footer" id="actionAnchor" style="justify-content:flex-end;">
+          <button class="btn btn-primary" ${actState.orderPool.length > 0 ? 'disabled' : ''} onclick="checkOrderSentence()">Valider la phrase</button>
+        </div>
+      `}
+    `;
+    return;
+  }
+
+  // Mode Sujet & Verbe
+  const item = svList[actState.idx % svList.length];
+  container.innerHTML = `
+    <div class="card-header">
+      <h3 class="card-title">🧩 Entraînement Grammaire</h3>
+      <div style="display:flex; gap:6px;">
+        <button class="pill-btn active" onclick="setGramMode('subjverb')">🎯 Sujet & Verbe</button>
+        <button class="pill-btn" onclick="setGramMode('order')">🧱 Phrases dans l'ordre</button>
+      </div>
+    </div>
+    <p style="text-align:center; color:var(--muted);">Clique d'abord sur le <strong>SUJET</strong>, puis sur le <strong>VERBE</strong> :</p>
+    <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:14px 0;">
+      ${item.tokens.map((tok, i) => {
+        let cls = 'word-chip';
+        if (actState.selSubj === i) cls += ' subj';
+        if (actState.selVerb === i) cls += ' verb';
+        return `<button class="${cls}" ${actState.answered ? 'disabled' : ''} onclick="selectSubjVerb(${i})">${tok}</button>`;
+      }).join('')}
+    </div>
+    <div style="text-align:center; font-weight:700;">
+      Sujet : ${actState.selSubj !== null ? item.tokens[actState.selSubj] : '?'} &nbsp;|&nbsp;
+      Verbe : ${actState.selVerb !== null ? item.tokens[actState.selVerb] : '?'}
+    </div>
+
+    ${actState.answered ? `
+      <div class="feedback-box ${actState.isCorrect ? 'feedback-ok' : 'feedback-ko'}">
+        ${actState.isCorrect
+          ? `Bravo ! Sujet = « ${item.tokens[item.subjectIdx]} », Verbe = « ${item.tokens[item.verbIdx]} » (+${actState.earnedPts} pts)`
+          : `Correction : Sujet = <strong>${item.tokens[item.subjectIdx]}</strong>, Verbe = <strong>${item.tokens[item.verbIdx]}</strong>. ${item.hint}`}
+      </div>
+      <div class="action-footer" id="actionAnchor" style="justify-content:flex-end;">
+        <button class="btn btn-primary" onclick="nextGrammar()">Suivant →</button>
+      </div>
+    ` : `
+      <div class="action-footer" id="actionAnchor" style="justify-content:center;">
+        <button class="btn btn-primary" ${actState.selSubj === null || actState.selVerb === null ? 'disabled' : ''} onclick="checkSubjVerb()">Valider</button>
+      </div>
+    `}
+  `;
+}
+
+function setGramMode(mode) {
+  actState.gramMode = mode;
+  actState.idx = 0;
+  actState.answered = false;
+  actState.selSubj = null;
+  actState.selVerb = null;
+  actState.orderInit = false;
+  renderActivity();
+}
+
+function selectSubjVerb(idx) {
+  if (actState.selSubj === idx) { actState.selSubj = null; }
+  else if (actState.selVerb === idx) { actState.selVerb = null; }
+  else if (actState.selSubj === null) { actState.selSubj = idx; }
+  else { actState.selVerb = idx; }
+  renderActivity();
+}
+
+function checkSubjVerb() {
+  const cid = getCurrentCourseId();
+  const svList = GRAMMAR_EXERCISES.filter(g => g.course === cid);
+  const item = svList[actState.idx % svList.length];
+  actState.answered = true;
+  actState.isCorrect = (actState.selSubj === item.subjectIdx && actState.selVerb === item.verbIdx);
+  if (actState.isCorrect) {
+    actState.earnedPts = calcPoints(7);
+    addScore(actState.earnedPts);
+  }
+  renderActivity();
+  scrollToBottomAction();
+}
+
+function pickOrderWord(poolIdx) {
+  const [picked] = actState.orderPool.splice(poolIdx, 1);
+  actState.orderChosen.push(picked);
+  renderActivity();
+}
+
+function removeOrderWord(chosenIdx) {
+  const [removed] = actState.orderChosen.splice(chosenIdx, 1);
+  actState.orderPool.push(removed);
+  renderActivity();
+}
+
+function checkOrderSentence() {
+  const cid = getCurrentCourseId();
+  const ordList = SENTENCE_ORDER_EXERCISES.filter(s => s.course === cid);
+  const item = ordList[actState.idx % ordList.length];
+  const built = actState.orderChosen.map(w => w.text).join(' ');
+  const target = item.words.join(' ');
+  actState.answered = true;
+  actState.isCorrect = (built === target);
+  if (actState.isCorrect) {
+    actState.earnedPts = calcPoints(9);
+    addScore(actState.earnedPts);
+  }
+  speakText(target, COURSES[cid].lang);
+  renderActivity();
+  scrollToBottomAction();
+}
+
+function nextGrammar() {
+  actState.idx++;
+  actState.answered = false;
+  actState.selSubj = null;
+  actState.selVerb = null;
+  actState.orderInit = false;
+  renderActivity();
+}
+
+/* ============================================================================
+   14. ÉVALUATION (Filtrée strictement selon le profil actif)
+   ============================================================================ */
+function renderEval(container) {
+  const pid = state.currentProfile;
+  const presets = [
+    { id: 'de5_bilan', owner: 'deven', course: 'de5', lessons: ['de5_u1','de5_u2','de5_u3','de5_u4'], label: '🇩🇪 Deven 5P — Bilan Leçons 1–4' },
+    { id: 'de7_eval',  owner: 'ethan', course: 'de7', lessons: ['de7_u3','de7_u4','de7_u5'], label: '🇩🇪 Ethan 7P — Éval Allemand (Unités 3–5)' },
+    { id: 'en7_eval',  owner: 'ethan', course: 'en7', lessons: ['en7_u1','en7_u2','en7_u3','en7_u4'], label: '🇬🇧 Ethan 7P — Éval Anglais (Units 1–4)' }
+  ];
+
+  const visiblePresets = (pid === 'marie' || pid === 'cedric')
+    ? presets
+    : presets.filter(pr => pr.owner === pid);
+
+  if (!actState.evalActive) {
+    container.innerHTML = `
+      <div class="card-header">
+        <h3 class="card-title">📝 Préparation d'Évaluation (${PROFILES[pid].name})</h3>
+      </div>
+      <p style="color:var(--muted); margin-top:0;">Choisis une évaluation adaptée à ton profil ou teste ta sélection actuelle :</p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        ${visiblePresets.map(pr => `<button class="btn btn-outline" onclick="startPresetEval('${pr.id}')">${pr.label}</button>`).join('')}
+        <button class="btn btn-primary" onclick="startSelectionEval()">🎯 Test sur ma sélection actuelle</button>
+      </div>
+    `;
+    return;
+  }
+
+  if (actState.evalIdx >= actState.evalQueue.length) {
+    container.innerHTML = `
+      <div style="text-align:center; padding:18px;">
+        <h3>🎉 Évaluation terminée !</h3>
+        <p style="font-size:1.2rem; font-weight:800;">Score : ${actState.evalScore} / ${actState.evalQueue.length}</p>
+        <button class="btn btn-primary" onclick="actState.evalActive=false; renderActivity();">Retour aux évaluations</button>
+      </div>
+    `;
+    return;
+  }
+
+  const q = actState.evalQueue[actState.evalIdx];
+  container.innerHTML = `
+    <div class="card-header">
+      <h3 class="card-title">📝 Question ${actState.evalIdx + 1} / ${actState.evalQueue.length}</h3>
+      <span class="badge">Bonnes réponses : ${actState.evalScore}</span>
+    </div>
+    <div style="text-align:center; margin:10px 0;">
+      <div style="color:var(--muted);">Traduis :</div>
+      <div style="font-size:1.5rem; font-weight:800;">${q.fr}</div>
+    </div>
+    <input type="text" id="evalInput" class="text-input" placeholder="Ta réponse..." ${actState.answered ? 'disabled' : ''} onkeydown="if(event.key==='Enter') submitEvalAnswer()" />
+    <div class="special-chars">
+      ${['ä','ö','ü','ß','Ä','Ö','Ü','\''].map(c => `<button type="button" class="char-btn" onclick="document.getElementById('evalInput').value+='${c}'">${c}</button>`).join('')}
+    </div>
+    ${actState.answered ? `
+      <div class="feedback-box ${actState.isCorrect ? 'feedback-ok' : 'feedback-ko'}">
+        ${actState.isCorrect ? `Correct ! (+${actState.earnedPts} pts)` : `Attendu : <strong>${q.target}</strong>`}
+      </div>
+      <div class="action-footer" id="actionAnchor" style="justify-content:flex-end;">
+        <button class="btn btn-primary" onclick="nextEvalQuestion()">Suivant →</button>
+      </div>
+    ` : `
+      <div class="action-footer" id="actionAnchor" style="justify-content:flex-end;">
+        <button class="btn btn-primary" onclick="submitEvalAnswer()">Valider</button>
+      </div>
+    `}
+  `;
+}
+
+function startPresetEval(presetId) {
+  const map = {
+    de5_bilan: VOCAB.filter(v => v.course === 'de5'),
+    de7_eval:  VOCAB.filter(v => v.course === 'de7' && ['de7_u3','de7_u4','de7_u5'].includes(v.lesson)),
+    en7_eval:  VOCAB.filter(v => v.course === 'en7' && ['en7_u1','en7_u2','en7_u3','en7_u4'].includes(v.lesson))
+  };
+  const pool = map[presetId] || [];
+  actState.evalQueue = [...pool].sort(() => Math.random() - 0.5).slice(0, 10);
+  actState.evalIdx = 0;
+  actState.evalScore = 0;
+  actState.evalActive = true;
+  actState.answered = false;
+  renderActivity();
+}
+
+function startSelectionEval() {
+  const words = getActiveWords();
+  if (!words.length) {
+    alert('Coche d’abord au moins une leçon ci-dessus !');
+    return;
+  }
+  actState.evalQueue = [...words].sort(() => Math.random() - 0.5).slice(0, 10);
+  actState.evalIdx = 0;
+  actState.evalScore = 0;
+  actState.evalActive = true;
+  actState.answered = false;
+  renderActivity();
+}
+
+function submitEvalAnswer() {
+  const q = actState.evalQueue[actState.evalIdx];
+  const val = document.getElementById('evalInput')?.value || '';
+  if (!val.trim()) return;
+  actState.answered = true;
+  actState.isCorrect = isExactMatch(val, q.target);
+  if (actState.isCorrect) {
+    actState.evalScore++;
+    actState.earnedPts = calcPoints(10);
+    addScore(actState.earnedPts);
+  }
+  renderActivity();
+  scrollToBottomAction();
+}
+
+function nextEvalQuestion() {
+  actState.evalIdx++;
+  actState.answered = false;
+  renderActivity();
+}
+
+/* ============================================================================
+   15. MODE DUEL (2 Joueurs, 10 mots chacun selon son niveau, indices déduits de la manche)
+   ============================================================================ */
+function getWordsForProfileLevel(pid) {
+  if (pid === 'deven') return VOCAB.filter(v => v.course === 'de5');
+  if (pid === 'ethan') return VOCAB.filter(v => v.course === 'de7' || v.course === 'en7');
+  return VOCAB; // Parents : toutes langues et niveaux
+}
+
+function renderDuel(container) {
+  if (actState.duelStep === 'setup') {
+    const opts = Object.values(PROFILES).map(p => `<option value="${p.id}">${p.name} (${p.role})</option>`).join('');
+    container.innerHTML = `
+      <div class="card-header">
+        <h3 class="card-title">⚔️ Mode Duel Famille (10 mots chacun)</h3>
+      </div>
+      <p style="color:var(--muted); margin-top:0;">
+        Chaque joueur reçoit <strong>10 mots adaptés à son niveau</strong>. Utiliser un indice réduit les points gagnés sur la manche en cours !
+      </p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 0;">
+        <div>
+          <label style="font-weight:700;">Joueur 1 :</label>
+          <select id="duelP1" class="text-input" style="margin-top:4px;">${opts}</select>
+        </div>
+        <div>
+          <label style="font-weight:700;">Joueur 2 :</label>
+          <select id="duelP2" class="text-input" style="margin-top:4px;">${opts}</select>
+        </div>
+      </div>
+      <button class="btn btn-purple" onclick="startDuelMatch()">🚀 Lancer le Duel</button>
+    `;
+    document.getElementById('duelP1').value = actState.p1 || 'deven';
+    document.getElementById('duelP2').value = actState.p2 || 'cedric';
+    return;
+  }
+
+  if (actState.duelStep === 'result') {
+    const n1 = PROFILES[actState.p1].name;
+    const n2 = PROFILES[actState.p2].name;
+    const winner = actState.duelScoreP1 > actState.duelScoreP2
+      ? `🏆 Victoire de ${n1} !`
+      : actState.duelScoreP2 > actState.duelScoreP1
+        ? `🏆 Victoire de ${n2} !`
+        : '🤝 Égalité parfaite !';
+
+    container.innerHTML = `
+      <div style="text-align:center; padding:18px;">
+        <h2>${winner}</h2>
+        <p style="font-size:1.15rem; font-weight:800;">
+          ${n1} : ${actState.duelScoreP1} pts &nbsp;—&nbsp; ${n2} : ${actState.duelScoreP2} pts
+        </p>
+        <p style="color:var(--muted);">Les points remportés ont été ajoutés aux compteurs respectifs.</p>
+        <button class="btn btn-purple" onclick="actState.duelStep='setup'; renderActivity();">Rejouer un Duel</button>
+      </div>
+    `;
+    return;
+  }
+
+  // Tour de jeu actif
+  const activePid = actState.duelTurn === 1 ? actState.p1 : actState.p2;
+  const activePlayer = PROFILES[activePid];
+  const queue = actState.duelTurn === 1 ? actState.duelWordsP1 : actState.duelWordsP2;
+  const word = queue[actState.duelQIdx];
+  const lang = COURSES[word.course].lang;
+  const potentialPts = calcPoints(10, activePid, actState.hintsUsed);
+
+  container.innerHTML = `
+    <div class="card-header">
+      <h3 class="card-title">⚔️ Tour de ${activePlayer.name} (${activePlayer.role}) — Mot ${actState.duelQIdx + 1} / 10</h3>
+      <span class="badge">Manche : ${PROFILES[actState.p1].name} ${actState.duelScoreP1} | ${PROFILES[actState.p2].name} ${actState.duelScoreP2}</span>
+    </div>
+
+    <div style="text-align:center; margin:8px 0;">
+      <div style="color:var(--muted);">Traduis en ${lang === 'de-DE' ? 'allemand' : 'anglais'} (Gain : +${potentialPts} pts) :</div>
+      <div style="font-size:1.5rem; font-weight:800;">${word.fr}</div>
+    </div>
+
+    <div class="hints-bar" style="justify-content:center;">
+      <button class="btn btn-outline" onclick="useWritingHint1('${word.target.replace(/'/g, "\\'")}', '${lang}')">
+        🔊 Indice 1 : Audio & 1re lettre ${actState.hint1 ? '✓' : '(-pts manche)'}
+      </button>
+      <button class="btn btn-outline" onclick="useWritingHint2('${word.target.replace(/'/g, "\\'")}')">
+        🔀 Indice 2 : Lettres mélangées ${actState.hint2 ? '✓' : '(-pts manche)'}
+      </button>
+    </div>
+
+    ${actState.hint1 ? `<div class="hint-pill" style="margin-top:8px; text-align:center;">💡 Commence par : <strong>${word.target.slice(0, 2)}...</strong></div>` : ''}
+    ${actState.hint2 ? `
+      <div class="scrambled-letters">
+        ${actState.scrambledCache.map(ch => `<span class="letter-tile">${ch}</span>`).join('')}
+      </div>
+    ` : ''}
+
+    <div style="margin-top:12px;">
+      <input type="text" id="duelInput" class="text-input" placeholder="Réponse de ${activePlayer.name}..." ${actState.answered ? 'disabled' : ''} onkeydown="if(event.key==='Enter') submitDuelWord()" />
+      <div class="special-chars">
+        ${['ä','ö','ü','ß','Ä','Ö','Ü','\''].map(c => `<button type="button" class="char-btn" onclick="document.getElementById('duelInput').value+='${c}'">${c}</button>`).join('')}
+      </div>
+    </div>
+
+    ${actState.answered ? `
+      <div class="feedback-box ${actState.isCorrect ? 'feedback-ok' : 'feedback-ko'}">
+        ${actState.isCorrect ? `Bravo ${activePlayer.name} ! +${actState.earnedPts} pts` : `Dommage ! Réponse attendue : <strong>${word.target}</strong>`}
+      </div>
+      <div class="action-footer" id="actionAnchor" style="justify-content:flex-end;">
+        <button class="btn btn-purple" onclick="nextDuelTurn()">Suivant →</button>
+      </div>
+    ` : `
+      <div class="action-footer" id="actionAnchor" style="justify-content:flex-end;">
+        <button class="btn btn-purple" onclick="submitDuelWord()">Valider</button>
+      </div>
+    `}
+  `;
+}
+
+function startDuelMatch() {
+  const p1 = document.getElementById('duelP1').value;
+  const p2 = document.getElementById('duelP2').value;
+  if (p1 === p2) {
+    alert('Choisis deux joueurs différents pour le duel !');
+    return;
+  }
+  actState.p1 = p1;
+  actState.p2 = p2;
+  actState.duelTurn = 1;
+  actState.duelQIdx = 0;
+  actState.duelScoreP1 = 0;
+  actState.duelScoreP2 = 0;
+  actState.duelWordsP1 = [...getWordsForProfileLevel(p1)].sort(() => Math.random() - 0.5).slice(0, 10);
+  actState.duelWordsP2 = [...getWordsForProfileLevel(p2)].sort(() => Math.random() - 0.5).slice(0, 10);
+  actState.duelStep = 'play';
+  actState.answered = false;
+  actState.hintsUsed = 0;
+  actState.hint1 = false;
+  actState.hint2 = false;
+  renderActivity();
+}
+
+function submitDuelWord() {
+  const activePid = actState.duelTurn === 1 ? actState.p1 : actState.p2;
+  const queue = actState.duelTurn === 1 ? actState.duelWordsP1 : actState.duelWordsP2;
+  const word = queue[actState.duelQIdx];
+  const val = document.getElementById('duelInput')?.value || '';
+  if (!val.trim()) return;
+
+  actState.answered = true;
+  actState.isCorrect = isExactMatch(val, word.target);
+  if (actState.isCorrect) {
+    const pts = calcPoints(10, activePid, actState.hintsUsed);
+    actState.earnedPts = pts;
+    if (actState.duelTurn === 1) actState.duelScoreP1 += pts;
+    else actState.duelScoreP2 += pts;
+    addScore(pts, activePid);
+  }
+  speakText(word.target, COURSES[word.course].lang);
+  renderActivity();
+  scrollToBottomAction();
+}
+
+function nextDuelTurn() {
+  actState.answered = false;
+  actState.hintsUsed = 0;
+  actState.hint1 = false;
+  actState.hint2 = false;
+  actState.scrambledCache = null;
+
+  if (actState.duelQIdx < 9) {
+    actState.duelQIdx++;
+  } else if (actState.duelTurn === 1) {
+    actState.duelTurn = 2;
+    actState.duelQIdx = 0;
+    alert(`Fin du tour de ${PROFILES[actState.p1].name} ! Passe la tablette à ${PROFILES[actState.p2].name} !`);
+  } else {
+    actState.duelStep = 'result';
+  }
+  renderActivity();
+}
+
+/* ============================================================================
+   16. DÉMARRAGE INITIAL
+   ============================================================================ */
+loadLocalState();
+renderHeader();
+renderProgram();
+resetActivityState();
+renderActivity();
+initFirebaseFromStorage();
+</script>
+</body>
+</html>
