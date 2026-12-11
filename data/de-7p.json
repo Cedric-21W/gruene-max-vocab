@@ -1,8 +1,0 @@
-[
-  { "fr": "la patinoire", "target": "die Eisbahn", "hint": "Sport sur glace (die)", "langCode": "de-DE" },
-  { "fr": "s'entraîner", "target": "trainieren", "hint": "Verbe régulier", "langCode": "de-DE" },
-  { "fr": "toujours", "target": "immer", "hint": "Adverbe de fréquence", "langCode": "de-DE" },
-  { "fr": "l'équipe", "target": "die Mannschaft", "hint": "Féminin (die)", "langCode": "de-DE" },
-  { "fr": "rapide", "target": "schnell", "hint": "Adjectif", "langCode": "de-DE" },
-  { "fr": "comprendre", "target": "verstehen", "hint": "Verbe inséparable", "langCode": "de-DE" }
-]

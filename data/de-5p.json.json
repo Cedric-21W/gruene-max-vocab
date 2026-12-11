@@ -1,8 +1,0 @@
-[
-  { "fr": "bonjour", "target": "Guten Tag", "hint": "Salutation polie", "langCode": "de-DE" },
-  { "fr": "l'école", "target": "die Schule", "hint": "Féminin (die)", "langCode": "de-DE" },
-  { "fr": "le livre", "target": "das Buch", "hint": "Neutre (das)", "langCode": "de-DE" },
-  { "fr": "le crayon", "target": "der Bleistift", "hint": "Masculin (der)", "langCode": "de-DE" },
-  { "fr": "merci", "target": "danke", "hint": "Politesse", "langCode": "de-DE" },
-  { "fr": "le chien", "target": "der Hund", "hint": "Animal (der)", "langCode": "de-DE" }
-]
