@@ -1,0 +1,446 @@
+{
+  "de-5p-u1": [
+    {
+      "fr": "bonjour",
+      "target": "hallo",
+      "hint": "Salutation courante",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "au revoir",
+      "target": "tschüss",
+      "hint": "Salutation familière pour partir",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "merci",
+      "target": "danke",
+      "hint": "Remerciement",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "s'il te plaît",
+      "target": "bitte",
+      "hint": "Formule de politesse",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "oui",
+      "target": "ja",
+      "hint": "Affirmation",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "non",
+      "target": "nein",
+      "hint": "Négation",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "le nom / le prénom",
+      "target": "der Name",
+      "hint": "Masculin : der",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "le garçon",
+      "target": "der Junge",
+      "hint": "Masculin : der",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "la fille",
+      "target": "das Mädchen",
+      "hint": "Neutre : das",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "l'école",
+      "target": "die Schule",
+      "hint": "Féminin : die",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "la classe",
+      "target": "die Klasse",
+      "hint": "Féminin : die",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "le professeur / l'enseignant",
+      "target": "der Lehrer",
+      "hint": "Masculin : der",
+      "langCode": "de-DE"
+    }
+  ],
+  "de-5p-u2": [
+    {
+      "fr": "le livre",
+      "target": "das Buch",
+      "hint": "Neutre : das",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "le cahier",
+      "target": "das Heft",
+      "hint": "Neutre : das",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "le crayon gris",
+      "target": "der Bleistift",
+      "hint": "Masculin : der",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "le stylo / le feutre",
+      "target": "der Stift",
+      "hint": "Masculin : der",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "la gomme",
+      "target": "der Radiergummi",
+      "hint": "Masculin : der",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "la règle",
+      "target": "das Lineal",
+      "hint": "Neutre : das",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "les ciseaux",
+      "target": "die Schere",
+      "hint": "Féminin : die",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "la colle",
+      "target": "der Klebstoff",
+      "hint": "Masculin : der",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "le sac d'école",
+      "target": "die Schultasche",
+      "hint": "Féminin : die",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "la trousse",
+      "target": "das Etui",
+      "hint": "Neutre : das (terme suisse)",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "la table",
+      "target": "der Tisch",
+      "hint": "Masculin : der",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "la chaise",
+      "target": "der Stuhl",
+      "hint": "Masculin : der",
+      "langCode": "de-DE"
+    }
+  ],
+  "de-5p-u3": [
+    {
+      "fr": "la famille",
+      "target": "die Familie",
+      "hint": "Féminin : die",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "la mère",
+      "target": "die Mutter",
+      "hint": "Féminin : die",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "le père",
+      "target": "der Vater",
+      "hint": "Masculin : der",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "la sœur",
+      "target": "die Schwester",
+      "hint": "Féminin : die",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "le frère",
+      "target": "der Bruder",
+      "hint": "Masculin : der",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "la grand-mère",
+      "target": "die Grossmutter",
+      "hint": "Féminin : die (graphie suisse ss)",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "le grand-père",
+      "target": "der Grossvater",
+      "hint": "Masculin : der (graphie suisse ss)",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "l'enfant",
+      "target": "das Kind",
+      "hint": "Neutre : das",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "le bébé",
+      "target": "das Baby",
+      "hint": "Neutre : das",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "l'ami / le copain",
+      "target": "der Freund",
+      "hint": "Masculin : der",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "l'amie / la copine",
+      "target": "die Freundin",
+      "hint": "Féminin : die",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "la maison",
+      "target": "das Haus",
+      "hint": "Neutre : das",
+      "langCode": "de-DE"
+    }
+  ],
+  "de-5p-u4": [
+    {
+      "fr": "l'animal",
+      "target": "das Tier",
+      "hint": "Neutre : das",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "le chien",
+      "target": "der Hund",
+      "hint": "Masculin : der",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "le chat",
+      "target": "die Katze",
+      "hint": "Féminin : die",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "le cheval",
+      "target": "das Pferd",
+      "hint": "Neutre : das",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "la vache",
+      "target": "die Kuh",
+      "hint": "Féminin : die",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "le cochon",
+      "target": "das Schwein",
+      "hint": "Neutre : das",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "le lapin",
+      "target": "das Kaninchen",
+      "hint": "Neutre : das",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "la souris",
+      "target": "die Maus",
+      "hint": "Féminin : die",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "l'oiseau",
+      "target": "der Vogel",
+      "hint": "Masculin : der",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "le poisson",
+      "target": "der Fisch",
+      "hint": "Masculin : der",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "le lion",
+      "target": "der Löwe",
+      "hint": "Masculin : der",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "l'ours",
+      "target": "der Bär",
+      "hint": "Masculin : der",
+      "langCode": "de-DE"
+    }
+  ],
+  "de-5p-u5": [
+    {
+      "fr": "la couleur",
+      "target": "die Farbe",
+      "hint": "Féminin : die",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "rouge",
+      "target": "rot",
+      "hint": "Couleur",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "bleu",
+      "target": "blau",
+      "hint": "Couleur",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "vert",
+      "target": "grün",
+      "hint": "Couleur avec ü",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "jaune",
+      "target": "gelb",
+      "hint": "Couleur",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "noir",
+      "target": "schwarz",
+      "hint": "Couleur",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "blanc",
+      "target": "weiss",
+      "hint": "Couleur (graphie suisse ss)",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "brun / marron",
+      "target": "braun",
+      "hint": "Couleur",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "grand",
+      "target": "gross",
+      "hint": "Adjectif (graphie suisse ss)",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "petit",
+      "target": "klein",
+      "hint": "Adjectif",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "la tête",
+      "target": "der Kopf",
+      "hint": "Partie du corps (der)",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "la main",
+      "target": "die Hand",
+      "hint": "Partie du corps (die)",
+      "langCode": "de-DE"
+    }
+  ],
+  "de-5p-u6": [
+    {
+      "fr": "la pomme",
+      "target": "der Apfel",
+      "hint": "Masculin : der",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "la banane",
+      "target": "die Banane",
+      "hint": "Féminin : die",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "le pain",
+      "target": "das Brot",
+      "hint": "Neutre : das",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "le fromage",
+      "target": "der Käse",
+      "hint": "Masculin : der",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "le chocolat",
+      "target": "die Schokolade",
+      "hint": "Féminin : die",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "le gâteau",
+      "target": "der Kuchen",
+      "hint": "Masculin : der",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "l'eau",
+      "target": "das Wasser",
+      "hint": "Neutre : das",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "le lait",
+      "target": "die Milch",
+      "hint": "Féminin : die",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "le jus",
+      "target": "der Saft",
+      "hint": "Masculin : der",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "manger",
+      "target": "essen",
+      "hint": "Verbe à l'infinitif",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "boire",
+      "target": "trinken",
+      "hint": "Verbe à l'infinitif",
+      "langCode": "de-DE"
+    },
+    {
+      "fr": "avoir faim",
+      "target": "Hunger haben",
+      "hint": "Expression avec haben",
+      "langCode": "de-DE"
+    }
+  ]
+}

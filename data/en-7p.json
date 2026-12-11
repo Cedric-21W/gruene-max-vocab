@@ -1,0 +1,446 @@
+{
+  "en-7p-u1": [
+    {
+      "fr": "ravi de te rencontrer",
+      "target": "nice to meet you",
+      "hint": "Salutation",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "la matière scolaire",
+      "target": "school subject",
+      "hint": "Nom composé",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "la bibliothèque",
+      "target": "library",
+      "hint": "Lieu à l'école",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "la cour de récréation",
+      "target": "playground",
+      "hint": "Extérieur de l'école",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "les devoirs",
+      "target": "homework",
+      "hint": "Indénombrable (sans -s)",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "le camarade de classe",
+      "target": "classmate",
+      "hint": "Personne",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "l'emploi du temps",
+      "target": "timetable",
+      "hint": "Anglais britannique",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "écouter",
+      "target": "listen",
+      "hint": "Suivi de 'to'",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "répondre",
+      "target": "answer",
+      "hint": "Verbe ou nom",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "comprendre",
+      "target": "understand",
+      "hint": "Verbe irrégulier",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "épeler",
+      "target": "spell",
+      "hint": "Donner les lettres",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "le cartable / le sac à dos",
+      "target": "schoolbag",
+      "hint": "Affaires d'école",
+      "langCode": "en-GB"
+    }
+  ],
+  "en-7p-u2": [
+    {
+      "fr": "se lever",
+      "target": "get up",
+      "hint": "Phrasal verb du matin",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "se réveiller",
+      "target": "wake up",
+      "hint": "Phrasal verb",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "prendre le petit-déjeuner",
+      "target": "have breakfast",
+      "hint": "Expression avec have",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "se brosser les dents",
+      "target": "brush teeth",
+      "hint": "Routine du matin",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "s'habiller",
+      "target": "get dressed",
+      "hint": "Routine du matin",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "rentrer à la maison",
+      "target": "go home",
+      "hint": "Sans préposition 'to'",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "faire ses devoirs",
+      "target": "do homework",
+      "hint": "Expression avec do",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "aller au lit / se coucher",
+      "target": "go to bed",
+      "hint": "Routine du soir",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "parfois",
+      "target": "sometimes",
+      "hint": "Adverbe de fréquence",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "habituellement",
+      "target": "usually",
+      "hint": "Adverbe de fréquence",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "jamais",
+      "target": "never",
+      "hint": "Adverbe de fréquence",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "en retard",
+      "target": "late",
+      "hint": "Contraire de early",
+      "langCode": "en-GB"
+    }
+  ],
+  "en-7p-u3": [
+    {
+      "fr": "faire du patin à glace",
+      "target": "go ice skating",
+      "hint": "Loisir d'hiver",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "jouer de la guitare",
+      "target": "play the guitar",
+      "hint": "Instrument avec 'the'",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "jouer au hockey sur glace",
+      "target": "play ice hockey",
+      "hint": "Sport sans 'the'",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "nager",
+      "target": "swim",
+      "hint": "Verbe irrégulier",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "dessiner",
+      "target": "draw",
+      "hint": "Verbe irrégulier",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "cuisiner",
+      "target": "cook",
+      "hint": "Activité",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "collectionner",
+      "target": "collect",
+      "hint": "Verbe régulier",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "passionnant",
+      "target": "exciting",
+      "hint": "Adjectif",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "ennuyeux",
+      "target": "boring",
+      "hint": "Adjectif",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "le week-end",
+      "target": "weekend",
+      "hint": "Fin de semaine",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "ensemble",
+      "target": "together",
+      "hint": "Adverbe",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "préféré",
+      "target": "favourite",
+      "hint": "Orthographe britannique avec -our",
+      "langCode": "en-GB"
+    }
+  ],
+  "en-7p-u4": [
+    {
+      "fr": "la cuisine",
+      "target": "kitchen",
+      "hint": "Pièce de la maison",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "la chambre",
+      "target": "bedroom",
+      "hint": "Pièce de la maison",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "le salon",
+      "target": "living room",
+      "hint": "Pièce de la maison",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "la salle de bains",
+      "target": "bathroom",
+      "hint": "Pièce de la maison",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "le jardin",
+      "target": "garden",
+      "hint": "Extérieur",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "à l'étage",
+      "target": "upstairs",
+      "hint": "Localisation",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "au rez-de-chaussée",
+      "target": "downstairs",
+      "hint": "Localisation",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "l'armoire",
+      "target": "wardrobe",
+      "hint": "Meuble de chambre",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "le bureau (meuble)",
+      "target": "desk",
+      "hint": "Meuble pour travailler",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "le miroir",
+      "target": "mirror",
+      "hint": "Objet",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "à côté de",
+      "target": "next to",
+      "hint": "Préposition de lieu",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "entre",
+      "target": "between",
+      "hint": "Préposition de lieu",
+      "langCode": "en-GB"
+    }
+  ],
+  "en-7p-u5": [
+    {
+      "fr": "les légumes",
+      "target": "vegetables",
+      "hint": "Alimentation",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "le poulet",
+      "target": "chicken",
+      "hint": "Alimentation",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "la fraise",
+      "target": "strawberry",
+      "hint": "Fruit",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "le beurre",
+      "target": "butter",
+      "hint": "Produit laitier",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "la farine",
+      "target": "flour",
+      "hint": "Ingrédient",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "délicieux",
+      "target": "delicious",
+      "hint": "Adjectif",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "sain / bon pour la santé",
+      "target": "healthy",
+      "hint": "Adjectif",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "avoir soif",
+      "target": "be thirsty",
+      "hint": "Expression avec be",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "avoir faim",
+      "target": "be hungry",
+      "hint": "Expression avec be",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "commander",
+      "target": "order",
+      "hint": "Au restaurant",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "le serveur",
+      "target": "waiter",
+      "hint": "Au restaurant",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "l'addition",
+      "target": "the bill",
+      "hint": "Anglais britannique",
+      "langCode": "en-GB"
+    }
+  ],
+  "en-7p-u6": [
+    {
+      "fr": "ensoleillé",
+      "target": "sunny",
+      "hint": "Météo",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "nuageux",
+      "target": "cloudy",
+      "hint": "Météo",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "venteux",
+      "target": "windy",
+      "hint": "Météo",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "pluvieux",
+      "target": "rainy",
+      "hint": "Météo",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "l'orage",
+      "target": "thunderstorm",
+      "hint": "Météo",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "la plage",
+      "target": "beach",
+      "hint": "Vacances",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "la montagne",
+      "target": "mountain",
+      "hint": "Paysage",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "la valise",
+      "target": "suitcase",
+      "hint": "Bagage",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "le passeport",
+      "target": "passport",
+      "hint": "Document de voyage",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "l'aéroport",
+      "target": "airport",
+      "hint": "Transport",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "prendre des photos",
+      "target": "take photos",
+      "hint": "Expression avec take",
+      "langCode": "en-GB"
+    },
+    {
+      "fr": "faire du camping",
+      "target": "go camping",
+      "hint": "Vacances",
+      "langCode": "en-GB"
+    }
+  ]
+}
