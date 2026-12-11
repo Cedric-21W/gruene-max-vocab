@@ -1,0 +1,194 @@
+{
+  "version": "2026-12",
+  "lessons": [
+    {
+      "id": "de-5p-u1",
+      "title": "Allemand 5P — Unité 1 : Salutations & École",
+      "lang": "de",
+      "langLabel": "Allemand",
+      "grade": "5P",
+      "levelRank": 5,
+      "file": "data/de-5p.json"
+    },
+    {
+      "id": "de-5p-u2",
+      "title": "Allemand 5P — Unité 2 : Matériel scolaire",
+      "lang": "de",
+      "langLabel": "Allemand",
+      "grade": "5P",
+      "levelRank": 5,
+      "file": "data/de-5p.json"
+    },
+    {
+      "id": "de-5p-u3",
+      "title": "Allemand 5P — Unité 3 : La famille & La maison",
+      "lang": "de",
+      "langLabel": "Allemand",
+      "grade": "5P",
+      "levelRank": 5,
+      "file": "data/de-5p.json"
+    },
+    {
+      "id": "de-5p-u4",
+      "title": "Allemand 5P — Unité 4 : Les animaux",
+      "lang": "de",
+      "langLabel": "Allemand",
+      "grade": "5P",
+      "levelRank": 5,
+      "file": "data/de-5p.json"
+    },
+    {
+      "id": "de-5p-u5",
+      "title": "Allemand 5P — Unité 5 : Couleurs, tailles & corps",
+      "lang": "de",
+      "langLabel": "Allemand",
+      "grade": "5P",
+      "levelRank": 5,
+      "file": "data/de-5p.json"
+    },
+    {
+      "id": "de-5p-u6",
+      "title": "Allemand 5P — Unité 6 : Nourriture & boissons",
+      "lang": "de",
+      "langLabel": "Allemand",
+      "grade": "5P",
+      "levelRank": 5,
+      "file": "data/de-5p.json"
+    },
+    {
+      "id": "de-7p-u1",
+      "title": "Allemand 7P — Unité 1 : Se présenter & loisirs",
+      "lang": "de",
+      "langLabel": "Allemand",
+      "grade": "7P",
+      "levelRank": 7,
+      "file": "data/de-7p.json"
+    },
+    {
+      "id": "de-7p-u2",
+      "title": "Allemand 7P — Unité 2 : L'école & les matières",
+      "lang": "de",
+      "langLabel": "Allemand",
+      "grade": "7P",
+      "levelRank": 7,
+      "file": "data/de-7p.json"
+    },
+    {
+      "id": "de-7p-u3",
+      "title": "Allemand 7P — Unité 3 : En ville & directions",
+      "lang": "de",
+      "langLabel": "Allemand",
+      "grade": "7P",
+      "levelRank": 7,
+      "file": "data/de-7p.json"
+    },
+    {
+      "id": "de-7p-u4",
+      "title": "Allemand 7P — Unité 4 : La météo & les saisons",
+      "lang": "de",
+      "langLabel": "Allemand",
+      "grade": "7P",
+      "levelRank": 7,
+      "file": "data/de-7p.json"
+    },
+    {
+      "id": "de-7p-u5",
+      "title": "Allemand 7P — Unité 5 : Achats, prix & vêtements",
+      "lang": "de",
+      "langLabel": "Allemand",
+      "grade": "7P",
+      "levelRank": 7,
+      "file": "data/de-7p.json"
+    },
+    {
+      "id": "de-7p-u6",
+      "title": "Allemand 7P — Unité 6 : Vacances & transports",
+      "lang": "de",
+      "langLabel": "Allemand",
+      "grade": "7P",
+      "levelRank": 7,
+      "file": "data/de-7p.json"
+    },
+    {
+      "id": "en-7p-u1",
+      "title": "Anglais 7P — Unit 1 : School & introductions",
+      "lang": "en",
+      "langLabel": "Anglais",
+      "grade": "7P",
+      "levelRank": 7,
+      "file": "data/en-7p.json"
+    },
+    {
+      "id": "en-7p-u2",
+      "title": "Anglais 7P — Unit 2 : Daily routine & frequency",
+      "lang": "en",
+      "langLabel": "Anglais",
+      "grade": "7P",
+      "levelRank": 7,
+      "file": "data/en-7p.json"
+    },
+    {
+      "id": "en-7p-u3",
+      "title": "Anglais 7P — Unit 3 : Hobbies & sports",
+      "lang": "en",
+      "langLabel": "Anglais",
+      "grade": "7P",
+      "levelRank": 7,
+      "file": "data/en-7p.json"
+    },
+    {
+      "id": "en-7p-u4",
+      "title": "Anglais 7P — Unit 4 : House & rooms",
+      "lang": "en",
+      "langLabel": "Anglais",
+      "grade": "7P",
+      "levelRank": 7,
+      "file": "data/en-7p.json"
+    },
+    {
+      "id": "en-7p-u5",
+      "title": "Anglais 7P — Unit 5 : Food & restaurant",
+      "lang": "en",
+      "langLabel": "Anglais",
+      "grade": "7P",
+      "levelRank": 7,
+      "file": "data/en-7p.json"
+    },
+    {
+      "id": "en-7p-u6",
+      "title": "Anglais 7P — Unit 6 : Weather & holidays",
+      "lang": "en",
+      "langLabel": "Anglais",
+      "grade": "7P",
+      "levelRank": 7,
+      "file": "data/en-7p.json"
+    },
+    {
+      "id": "fr-verbes-g1",
+      "title": "Français — Verbes 1er groupe (-er)",
+      "lang": "fr",
+      "langLabel": "Français",
+      "grade": "5P-7P",
+      "levelRank": 5,
+      "file": "data/fr-verbes-g1.json"
+    },
+    {
+      "id": "fr-verbes-g2",
+      "title": "Français — Verbes 2e groupe (-ir / -issant)",
+      "lang": "fr",
+      "langLabel": "Français",
+      "grade": "5P-7P",
+      "levelRank": 5,
+      "file": "data/fr-verbes-g2.json"
+    },
+    {
+      "id": "fr-verbes-g3",
+      "title": "Français — Verbes 3e groupe (courants)",
+      "lang": "fr",
+      "langLabel": "Français",
+      "grade": "5P-7P",
+      "levelRank": 7,
+      "file": "data/fr-verbes-g3.json"
+    }
+  ]
+}

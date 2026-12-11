@@ -1,0 +1,2722 @@
+[
+  {
+    "type": "verb",
+    "infinitive": "chanter",
+    "tense": "présent",
+    "pronoun": "je",
+    "prompt": "chanter (présent) : je ___",
+    "answer": "chante",
+    "fullAnswer": "je chante",
+    "choices": [
+      "chantez",
+      "chantiez",
+      "chante",
+      "ont chanté"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "chanter",
+    "tense": "présent",
+    "pronoun": "tu",
+    "prompt": "chanter (présent) : tu ___",
+    "answer": "chantes",
+    "fullAnswer": "tu chantes",
+    "choices": [
+      "chantes",
+      "avons chanté",
+      "ai chanté",
+      "chantais"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "chanter",
+    "tense": "présent",
+    "pronoun": "il / elle",
+    "prompt": "chanter (présent) : il / elle ___",
+    "answer": "chante",
+    "fullAnswer": "il / elle chante",
+    "choices": [
+      "avons chanté",
+      "chantons",
+      "chante",
+      "ai chanté"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "chanter",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "chanter (présent) : nous ___",
+    "answer": "chantons",
+    "fullAnswer": "nous chantons",
+    "choices": [
+      "chanteront",
+      "chantaient",
+      "chantais",
+      "chantons"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "chanter",
+    "tense": "présent",
+    "pronoun": "vous",
+    "prompt": "chanter (présent) : vous ___",
+    "answer": "chantez",
+    "fullAnswer": "vous chantez",
+    "choices": [
+      "chantez",
+      "ont chanté",
+      "chanteras",
+      "chantions"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "chanter",
+    "tense": "présent",
+    "pronoun": "ils / elles",
+    "prompt": "chanter (présent) : ils / elles ___",
+    "answer": "chantent",
+    "fullAnswer": "ils / elles chantent",
+    "choices": [
+      "chantent",
+      "chantons",
+      "chantes",
+      "chante"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "chanter",
+    "tense": "imparfait",
+    "pronoun": "je",
+    "prompt": "chanter (imparfait) : je ___",
+    "answer": "chantais",
+    "fullAnswer": "je chantais",
+    "choices": [
+      "chantais",
+      "chantez",
+      "chantions",
+      "chanterons"
+    ],
+    "hint": "1er groupe (régulier) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "chanter",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "chanter (imparfait) : nous ___",
+    "answer": "chantions",
+    "fullAnswer": "nous chantions",
+    "choices": [
+      "chantons",
+      "chanteras",
+      "chantais",
+      "chantions"
+    ],
+    "hint": "1er groupe (régulier) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "chanter",
+    "tense": "imparfait",
+    "pronoun": "vous",
+    "prompt": "chanter (imparfait) : vous ___",
+    "answer": "chantiez",
+    "fullAnswer": "vous chantiez",
+    "choices": [
+      "chantions",
+      "chantent",
+      "chanterai",
+      "chantiez"
+    ],
+    "hint": "1er groupe (régulier) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "chanter",
+    "tense": "imparfait",
+    "pronoun": "ils / elles",
+    "prompt": "chanter (imparfait) : ils / elles ___",
+    "answer": "chantaient",
+    "fullAnswer": "ils / elles chantaient",
+    "choices": [
+      "ai chanté",
+      "chanteront",
+      "chantaient",
+      "chantent"
+    ],
+    "hint": "1er groupe (régulier) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "chanter",
+    "tense": "futur simple",
+    "pronoun": "je",
+    "prompt": "chanter (futur simple) : je ___",
+    "answer": "chanterai",
+    "fullAnswer": "je chanterai",
+    "choices": [
+      "chante",
+      "chantions",
+      "chantais",
+      "chanterai"
+    ],
+    "hint": "1er groupe (régulier) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "chanter",
+    "tense": "futur simple",
+    "pronoun": "tu",
+    "prompt": "chanter (futur simple) : tu ___",
+    "answer": "chanteras",
+    "fullAnswer": "tu chanteras",
+    "choices": [
+      "chantes",
+      "chantez",
+      "chanteras",
+      "ai chanté"
+    ],
+    "hint": "1er groupe (régulier) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "chanter",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "chanter (futur simple) : nous ___",
+    "answer": "chanterons",
+    "fullAnswer": "nous chanterons",
+    "choices": [
+      "chantais",
+      "avons chanté",
+      "chantes",
+      "chanterons"
+    ],
+    "hint": "1er groupe (régulier) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "chanter",
+    "tense": "futur simple",
+    "pronoun": "ils / elles",
+    "prompt": "chanter (futur simple) : ils / elles ___",
+    "answer": "chanteront",
+    "fullAnswer": "ils / elles chanteront",
+    "choices": [
+      "chanteront",
+      "chantiez",
+      "chantes",
+      "chantaient"
+    ],
+    "hint": "1er groupe (régulier) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "chanter",
+    "tense": "passé composé",
+    "pronoun": "j'",
+    "prompt": "chanter (passé composé) : j'___",
+    "answer": "ai chanté",
+    "fullAnswer": "j'ai chanté",
+    "choices": [
+      "avons chanté",
+      "chanteront",
+      "chantes",
+      "ai chanté"
+    ],
+    "hint": "1er groupe (régulier) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "chanter",
+    "tense": "passé composé",
+    "pronoun": "nous",
+    "prompt": "chanter (passé composé) : nous ___",
+    "answer": "avons chanté",
+    "fullAnswer": "nous avons chanté",
+    "choices": [
+      "chantez",
+      "chantais",
+      "avons chanté",
+      "chanteras"
+    ],
+    "hint": "1er groupe (régulier) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "chanter",
+    "tense": "passé composé",
+    "pronoun": "ils / elles",
+    "prompt": "chanter (passé composé) : ils / elles ___",
+    "answer": "ont chanté",
+    "fullAnswer": "ils / elles ont chanté",
+    "choices": [
+      "ai chanté",
+      "chanterons",
+      "ont chanté",
+      "chantaient"
+    ],
+    "hint": "1er groupe (régulier) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "jouer",
+    "tense": "présent",
+    "pronoun": "je",
+    "prompt": "jouer (présent) : je ___",
+    "answer": "joue",
+    "fullAnswer": "je joue",
+    "choices": [
+      "joue",
+      "jouent",
+      "jouiez",
+      "a joué"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "jouer",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "jouer (présent) : nous ___",
+    "answer": "jouons",
+    "fullAnswer": "nous jouons",
+    "choices": [
+      "jouais",
+      "jouons",
+      "jouiez",
+      "avez joué"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "jouer",
+    "tense": "présent",
+    "pronoun": "vous",
+    "prompt": "jouer (présent) : vous ___",
+    "answer": "jouez",
+    "fullAnswer": "vous jouez",
+    "choices": [
+      "jouez",
+      "a joué",
+      "jouerai",
+      "jouerez"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "jouer",
+    "tense": "présent",
+    "pronoun": "ils / elles",
+    "prompt": "jouer (présent) : ils / elles ___",
+    "answer": "jouent",
+    "fullAnswer": "ils / elles jouent",
+    "choices": [
+      "jouons",
+      "jouiez",
+      "jouais",
+      "jouent"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "jouer",
+    "tense": "imparfait",
+    "pronoun": "tu",
+    "prompt": "jouer (imparfait) : tu ___",
+    "answer": "jouais",
+    "fullAnswer": "tu jouais",
+    "choices": [
+      "jouais",
+      "jouez",
+      "joue",
+      "jouent"
+    ],
+    "hint": "1er groupe (régulier) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "jouer",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "jouer (imparfait) : nous ___",
+    "answer": "jouions",
+    "fullAnswer": "nous jouions",
+    "choices": [
+      "jouent",
+      "jouerez",
+      "jouions",
+      "as joué"
+    ],
+    "hint": "1er groupe (régulier) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "jouer",
+    "tense": "imparfait",
+    "pronoun": "vous",
+    "prompt": "jouer (imparfait) : vous ___",
+    "answer": "jouiez",
+    "fullAnswer": "vous jouiez",
+    "choices": [
+      "joue",
+      "avez joué",
+      "jouiez",
+      "jouerez"
+    ],
+    "hint": "1er groupe (régulier) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "jouer",
+    "tense": "futur simple",
+    "pronoun": "je",
+    "prompt": "jouer (futur simple) : je ___",
+    "answer": "jouerai",
+    "fullAnswer": "je jouerai",
+    "choices": [
+      "jouerai",
+      "jouerez",
+      "jouais",
+      "jouerons"
+    ],
+    "hint": "1er groupe (régulier) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "jouer",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "jouer (futur simple) : nous ___",
+    "answer": "jouerons",
+    "fullAnswer": "nous jouerons",
+    "choices": [
+      "jouerons",
+      "jouerai",
+      "jouez",
+      "joue"
+    ],
+    "hint": "1er groupe (régulier) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "jouer",
+    "tense": "futur simple",
+    "pronoun": "vous",
+    "prompt": "jouer (futur simple) : vous ___",
+    "answer": "jouerez",
+    "fullAnswer": "vous jouerez",
+    "choices": [
+      "jouons",
+      "as joué",
+      "jouerez",
+      "jouez"
+    ],
+    "hint": "1er groupe (régulier) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "jouer",
+    "tense": "passé composé",
+    "pronoun": "tu",
+    "prompt": "jouer (passé composé) : tu ___",
+    "answer": "as joué",
+    "fullAnswer": "tu as joué",
+    "choices": [
+      "jouerons",
+      "jouerez",
+      "as joué",
+      "jouons"
+    ],
+    "hint": "1er groupe (régulier) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "jouer",
+    "tense": "passé composé",
+    "pronoun": "il / elle",
+    "prompt": "jouer (passé composé) : il / elle ___",
+    "answer": "a joué",
+    "fullAnswer": "il / elle a joué",
+    "choices": [
+      "avez joué",
+      "joue",
+      "jouerez",
+      "a joué"
+    ],
+    "hint": "1er groupe (régulier) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "jouer",
+    "tense": "passé composé",
+    "pronoun": "vous",
+    "prompt": "jouer (passé composé) : vous ___",
+    "answer": "avez joué",
+    "fullAnswer": "vous avez joué",
+    "choices": [
+      "jouez",
+      "as joué",
+      "avez joué",
+      "jouerez"
+    ],
+    "hint": "1er groupe (régulier) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "parler",
+    "tense": "présent",
+    "pronoun": "tu",
+    "prompt": "parler (présent) : tu ___",
+    "answer": "parles",
+    "fullAnswer": "tu parles",
+    "choices": [
+      "parlez",
+      "parles",
+      "ai parlé",
+      "parlaient"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "parler",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "parler (présent) : nous ___",
+    "answer": "parlons",
+    "fullAnswer": "nous parlons",
+    "choices": [
+      "parlez",
+      "parlons",
+      "parleront",
+      "parlaient"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "parler",
+    "tense": "présent",
+    "pronoun": "vous",
+    "prompt": "parler (présent) : vous ___",
+    "answer": "parlez",
+    "fullAnswer": "vous parlez",
+    "choices": [
+      "ai parlé",
+      "parlez",
+      "parleras",
+      "parlaient"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "parler",
+    "tense": "imparfait",
+    "pronoun": "je",
+    "prompt": "parler (imparfait) : je ___",
+    "answer": "parlais",
+    "fullAnswer": "je parlais",
+    "choices": [
+      "parlais",
+      "parlera",
+      "parleront",
+      "avons parlé"
+    ],
+    "hint": "1er groupe (régulier) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "parler",
+    "tense": "imparfait",
+    "pronoun": "il / elle",
+    "prompt": "parler (imparfait) : il / elle ___",
+    "answer": "parlait",
+    "fullAnswer": "il / elle parlait",
+    "choices": [
+      "parlaient",
+      "parlait",
+      "avons parlé",
+      "parleront"
+    ],
+    "hint": "1er groupe (régulier) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "parler",
+    "tense": "imparfait",
+    "pronoun": "ils / elles",
+    "prompt": "parler (imparfait) : ils / elles ___",
+    "answer": "parlaient",
+    "fullAnswer": "ils / elles parlaient",
+    "choices": [
+      "parlais",
+      "parleront",
+      "avons parlé",
+      "parlaient"
+    ],
+    "hint": "1er groupe (régulier) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "parler",
+    "tense": "futur simple",
+    "pronoun": "tu",
+    "prompt": "parler (futur simple) : tu ___",
+    "answer": "parleras",
+    "fullAnswer": "tu parleras",
+    "choices": [
+      "parleront",
+      "parlera",
+      "parleras",
+      "parlons"
+    ],
+    "hint": "1er groupe (régulier) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "parler",
+    "tense": "futur simple",
+    "pronoun": "il / elle",
+    "prompt": "parler (futur simple) : il / elle ___",
+    "answer": "parlera",
+    "fullAnswer": "il / elle parlera",
+    "choices": [
+      "avons parlé",
+      "parlons",
+      "parlera",
+      "parleras"
+    ],
+    "hint": "1er groupe (régulier) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "parler",
+    "tense": "futur simple",
+    "pronoun": "ils / elles",
+    "prompt": "parler (futur simple) : ils / elles ___",
+    "answer": "parleront",
+    "fullAnswer": "ils / elles parleront",
+    "choices": [
+      "ai parlé",
+      "parlais",
+      "parleront",
+      "parlait"
+    ],
+    "hint": "1er groupe (régulier) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "parler",
+    "tense": "passé composé",
+    "pronoun": "j'",
+    "prompt": "parler (passé composé) : j'___",
+    "answer": "ai parlé",
+    "fullAnswer": "j'ai parlé",
+    "choices": [
+      "parlez",
+      "parlera",
+      "parlait",
+      "ai parlé"
+    ],
+    "hint": "1er groupe (régulier) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "parler",
+    "tense": "passé composé",
+    "pronoun": "nous",
+    "prompt": "parler (passé composé) : nous ___",
+    "answer": "avons parlé",
+    "fullAnswer": "nous avons parlé",
+    "choices": [
+      "parles",
+      "parlait",
+      "avons parlé",
+      "parleront"
+    ],
+    "hint": "1er groupe (régulier) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "aimer",
+    "tense": "présent",
+    "pronoun": "j'",
+    "prompt": "aimer (présent) : j'___",
+    "answer": "aime",
+    "fullAnswer": "j'aime",
+    "choices": [
+      "ai aimé",
+      "aime",
+      "ont aimé",
+      "aimerons"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "aimer",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "aimer (présent) : nous ___",
+    "answer": "aimons",
+    "fullAnswer": "nous aimons",
+    "choices": [
+      "aimons",
+      "ai aimé",
+      "aimerai",
+      "aimions"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "aimer",
+    "tense": "présent",
+    "pronoun": "ils / elles",
+    "prompt": "aimer (présent) : ils / elles ___",
+    "answer": "aiment",
+    "fullAnswer": "ils / elles aiment",
+    "choices": [
+      "aime",
+      "aiment",
+      "ont aimé",
+      "aimais"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "aimer",
+    "tense": "imparfait",
+    "pronoun": "j'",
+    "prompt": "aimer (imparfait) : j'___",
+    "answer": "aimais",
+    "fullAnswer": "j'aimais",
+    "choices": [
+      "aimerai",
+      "aiment",
+      "aimiez",
+      "aimais"
+    ],
+    "hint": "1er groupe (régulier) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "aimer",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "aimer (imparfait) : nous ___",
+    "answer": "aimions",
+    "fullAnswer": "nous aimions",
+    "choices": [
+      "aimions",
+      "aimerons",
+      "aimiez",
+      "aime"
+    ],
+    "hint": "1er groupe (régulier) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "aimer",
+    "tense": "imparfait",
+    "pronoun": "vous",
+    "prompt": "aimer (imparfait) : vous ___",
+    "answer": "aimiez",
+    "fullAnswer": "vous aimiez",
+    "choices": [
+      "aimais",
+      "aimiez",
+      "ont aimé",
+      "aimerai"
+    ],
+    "hint": "1er groupe (régulier) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "aimer",
+    "tense": "futur simple",
+    "pronoun": "j'",
+    "prompt": "aimer (futur simple) : j'___",
+    "answer": "aimerai",
+    "fullAnswer": "j'aimerai",
+    "choices": [
+      "ont aimé",
+      "ai aimé",
+      "aime",
+      "aimerai"
+    ],
+    "hint": "1er groupe (régulier) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "aimer",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "aimer (futur simple) : nous ___",
+    "answer": "aimerons",
+    "fullAnswer": "nous aimerons",
+    "choices": [
+      "ai aimé",
+      "aime",
+      "aimerons",
+      "aimerai"
+    ],
+    "hint": "1er groupe (régulier) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "aimer",
+    "tense": "passé composé",
+    "pronoun": "j'",
+    "prompt": "aimer (passé composé) : j'___",
+    "answer": "ai aimé",
+    "fullAnswer": "j'ai aimé",
+    "choices": [
+      "aimerons",
+      "aimais",
+      "aiment",
+      "ai aimé"
+    ],
+    "hint": "1er groupe (régulier) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "aimer",
+    "tense": "passé composé",
+    "pronoun": "ils / elles",
+    "prompt": "aimer (passé composé) : ils / elles ___",
+    "answer": "ont aimé",
+    "fullAnswer": "ils / elles ont aimé",
+    "choices": [
+      "ai aimé",
+      "aimais",
+      "ont aimé",
+      "aimons"
+    ],
+    "hint": "1er groupe (régulier) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "donner",
+    "tense": "présent",
+    "pronoun": "je",
+    "prompt": "donner (présent) : je ___",
+    "answer": "donne",
+    "fullAnswer": "je donne",
+    "choices": [
+      "a donné",
+      "donnerai",
+      "donnions",
+      "donne"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "donner",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "donner (présent) : nous ___",
+    "answer": "donnons",
+    "fullAnswer": "nous donnons",
+    "choices": [
+      "donnons",
+      "avons donné",
+      "donnais",
+      "donnez"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "donner",
+    "tense": "présent",
+    "pronoun": "vous",
+    "prompt": "donner (présent) : vous ___",
+    "answer": "donnez",
+    "fullAnswer": "vous donnez",
+    "choices": [
+      "donnons",
+      "donne",
+      "donnions",
+      "donnez"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "donner",
+    "tense": "imparfait",
+    "pronoun": "tu",
+    "prompt": "donner (imparfait) : tu ___",
+    "answer": "donnais",
+    "fullAnswer": "tu donnais",
+    "choices": [
+      "donnions",
+      "donnerai",
+      "donnais",
+      "a donné"
+    ],
+    "hint": "1er groupe (régulier) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "donner",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "donner (imparfait) : nous ___",
+    "answer": "donnions",
+    "fullAnswer": "nous donnions",
+    "choices": [
+      "donnions",
+      "donnerai",
+      "donne",
+      "donnais"
+    ],
+    "hint": "1er groupe (régulier) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "donner",
+    "tense": "futur simple",
+    "pronoun": "je",
+    "prompt": "donner (futur simple) : je ___",
+    "answer": "donnerai",
+    "fullAnswer": "je donnerai",
+    "choices": [
+      "donnerai",
+      "donnerez",
+      "donnons",
+      "donnions"
+    ],
+    "hint": "1er groupe (régulier) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "donner",
+    "tense": "futur simple",
+    "pronoun": "vous",
+    "prompt": "donner (futur simple) : vous ___",
+    "answer": "donnerez",
+    "fullAnswer": "vous donnerez",
+    "choices": [
+      "a donné",
+      "donnerez",
+      "donnerai",
+      "donnais"
+    ],
+    "hint": "1er groupe (régulier) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "donner",
+    "tense": "passé composé",
+    "pronoun": "il / elle",
+    "prompt": "donner (passé composé) : il / elle ___",
+    "answer": "a donné",
+    "fullAnswer": "il / elle a donné",
+    "choices": [
+      "donnerez",
+      "donnerai",
+      "donnions",
+      "a donné"
+    ],
+    "hint": "1er groupe (régulier) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "donner",
+    "tense": "passé composé",
+    "pronoun": "nous",
+    "prompt": "donner (passé composé) : nous ___",
+    "answer": "avons donné",
+    "fullAnswer": "nous avons donné",
+    "choices": [
+      "donnerai",
+      "a donné",
+      "avons donné",
+      "donnez"
+    ],
+    "hint": "1er groupe (régulier) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "regarder",
+    "tense": "présent",
+    "pronoun": "tu",
+    "prompt": "regarder (présent) : tu ___",
+    "answer": "regardes",
+    "fullAnswer": "tu regardes",
+    "choices": [
+      "regardes",
+      "regardent",
+      "ai regardé",
+      "regardais"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "regarder",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "regarder (présent) : nous ___",
+    "answer": "regardons",
+    "fullAnswer": "nous regardons",
+    "choices": [
+      "regarderas",
+      "regardons",
+      "regardais",
+      "avez regardé"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "regarder",
+    "tense": "présent",
+    "pronoun": "ils / elles",
+    "prompt": "regarder (présent) : ils / elles ___",
+    "answer": "regardent",
+    "fullAnswer": "ils / elles regardent",
+    "choices": [
+      "regarderont",
+      "regardons",
+      "regardent",
+      "regardes"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "regarder",
+    "tense": "imparfait",
+    "pronoun": "je",
+    "prompt": "regarder (imparfait) : je ___",
+    "answer": "regardais",
+    "fullAnswer": "je regardais",
+    "choices": [
+      "regardais",
+      "regardes",
+      "regardions",
+      "regarderont"
+    ],
+    "hint": "1er groupe (régulier) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "regarder",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "regarder (imparfait) : nous ___",
+    "answer": "regardions",
+    "fullAnswer": "nous regardions",
+    "choices": [
+      "regardent",
+      "regardes",
+      "ai regardé",
+      "regardions"
+    ],
+    "hint": "1er groupe (régulier) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "regarder",
+    "tense": "futur simple",
+    "pronoun": "tu",
+    "prompt": "regarder (futur simple) : tu ___",
+    "answer": "regarderas",
+    "fullAnswer": "tu regarderas",
+    "choices": [
+      "regarderas",
+      "avez regardé",
+      "regardent",
+      "regardes"
+    ],
+    "hint": "1er groupe (régulier) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "regarder",
+    "tense": "futur simple",
+    "pronoun": "ils / elles",
+    "prompt": "regarder (futur simple) : ils / elles ___",
+    "answer": "regarderont",
+    "fullAnswer": "ils / elles regarderont",
+    "choices": [
+      "regardent",
+      "regardons",
+      "regardions",
+      "regarderont"
+    ],
+    "hint": "1er groupe (régulier) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "regarder",
+    "tense": "passé composé",
+    "pronoun": "j'",
+    "prompt": "regarder (passé composé) : j'___",
+    "answer": "ai regardé",
+    "fullAnswer": "j'ai regardé",
+    "choices": [
+      "regardes",
+      "regardent",
+      "ai regardé",
+      "regarderas"
+    ],
+    "hint": "1er groupe (régulier) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "regarder",
+    "tense": "passé composé",
+    "pronoun": "vous",
+    "prompt": "regarder (passé composé) : vous ___",
+    "answer": "avez regardé",
+    "fullAnswer": "vous avez regardé",
+    "choices": [
+      "ai regardé",
+      "regardes",
+      "regardions",
+      "avez regardé"
+    ],
+    "hint": "1er groupe (régulier) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "écouter",
+    "tense": "présent",
+    "pronoun": "j'",
+    "prompt": "écouter (présent) : j'___",
+    "answer": "écoute",
+    "fullAnswer": "j'écoute",
+    "choices": [
+      "écoutons",
+      "écoute",
+      "as écouté",
+      "écouterai"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "écouter",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "écouter (présent) : nous ___",
+    "answer": "écoutons",
+    "fullAnswer": "nous écoutons",
+    "choices": [
+      "écoutez",
+      "as écouté",
+      "écoutons",
+      "écoutions"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "écouter",
+    "tense": "présent",
+    "pronoun": "vous",
+    "prompt": "écouter (présent) : vous ___",
+    "answer": "écoutez",
+    "fullAnswer": "vous écoutez",
+    "choices": [
+      "écoutait",
+      "écoutez",
+      "écoute",
+      "écouterai"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "écouter",
+    "tense": "imparfait",
+    "pronoun": "il / elle",
+    "prompt": "écouter (imparfait) : il / elle ___",
+    "answer": "écoutait",
+    "fullAnswer": "il / elle écoutait",
+    "choices": [
+      "écoutait",
+      "as écouté",
+      "écoutons",
+      "écouterai"
+    ],
+    "hint": "1er groupe (régulier) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "écouter",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "écouter (imparfait) : nous ___",
+    "answer": "écoutions",
+    "fullAnswer": "nous écoutions",
+    "choices": [
+      "écoutons",
+      "écoutions",
+      "écoutait",
+      "écouterai"
+    ],
+    "hint": "1er groupe (régulier) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "écouter",
+    "tense": "futur simple",
+    "pronoun": "j'",
+    "prompt": "écouter (futur simple) : j'___",
+    "answer": "écouterai",
+    "fullAnswer": "j'écouterai",
+    "choices": [
+      "écouterai",
+      "écoutait",
+      "écoutez",
+      "écoute"
+    ],
+    "hint": "1er groupe (régulier) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "écouter",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "écouter (futur simple) : nous ___",
+    "answer": "écouterons",
+    "fullAnswer": "nous écouterons",
+    "choices": [
+      "écoutait",
+      "écouterons",
+      "écoutons",
+      "écouterai"
+    ],
+    "hint": "1er groupe (régulier) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "écouter",
+    "tense": "passé composé",
+    "pronoun": "tu",
+    "prompt": "écouter (passé composé) : tu ___",
+    "answer": "as écouté",
+    "fullAnswer": "tu as écouté",
+    "choices": [
+      "ont écouté",
+      "as écouté",
+      "écoutait",
+      "écoutions"
+    ],
+    "hint": "1er groupe (régulier) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "écouter",
+    "tense": "passé composé",
+    "pronoun": "ils / elles",
+    "prompt": "écouter (passé composé) : ils / elles ___",
+    "answer": "ont écouté",
+    "fullAnswer": "ils / elles ont écouté",
+    "choices": [
+      "ont écouté",
+      "écoutez",
+      "as écouté",
+      "écoutait"
+    ],
+    "hint": "1er groupe (régulier) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "travailler",
+    "tense": "présent",
+    "pronoun": "je",
+    "prompt": "travailler (présent) : je ___",
+    "answer": "travaille",
+    "fullAnswer": "je travaille",
+    "choices": [
+      "travaille",
+      "travailliez",
+      "travaillons",
+      "travaillent"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "travailler",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "travailler (présent) : nous ___",
+    "answer": "travaillons",
+    "fullAnswer": "nous travaillons",
+    "choices": [
+      "travaillerai",
+      "ai travaillé",
+      "travaillerons",
+      "travaillons"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "travailler",
+    "tense": "présent",
+    "pronoun": "ils / elles",
+    "prompt": "travailler (présent) : ils / elles ___",
+    "answer": "travaillent",
+    "fullAnswer": "ils / elles travaillent",
+    "choices": [
+      "travaillons",
+      "travaillions",
+      "travaillerons",
+      "travaillent"
+    ],
+    "hint": "1er groupe (régulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "travailler",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "travailler (imparfait) : nous ___",
+    "answer": "travaillions",
+    "fullAnswer": "nous travaillions",
+    "choices": [
+      "travaillions",
+      "travailliez",
+      "travaillent",
+      "travaillons"
+    ],
+    "hint": "1er groupe (régulier) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "travailler",
+    "tense": "imparfait",
+    "pronoun": "vous",
+    "prompt": "travailler (imparfait) : vous ___",
+    "answer": "travailliez",
+    "fullAnswer": "vous travailliez",
+    "choices": [
+      "avons travaillé",
+      "travaillerai",
+      "travailliez",
+      "travaillerons"
+    ],
+    "hint": "1er groupe (régulier) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "travailler",
+    "tense": "futur simple",
+    "pronoun": "je",
+    "prompt": "travailler (futur simple) : je ___",
+    "answer": "travaillerai",
+    "fullAnswer": "je travaillerai",
+    "choices": [
+      "avons travaillé",
+      "ai travaillé",
+      "travaillerons",
+      "travaillerai"
+    ],
+    "hint": "1er groupe (régulier) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "travailler",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "travailler (futur simple) : nous ___",
+    "answer": "travaillerons",
+    "fullAnswer": "nous travaillerons",
+    "choices": [
+      "travaillerons",
+      "travaillerai",
+      "avons travaillé",
+      "travailliez"
+    ],
+    "hint": "1er groupe (régulier) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "travailler",
+    "tense": "passé composé",
+    "pronoun": "j'",
+    "prompt": "travailler (passé composé) : j'___",
+    "answer": "ai travaillé",
+    "fullAnswer": "j'ai travaillé",
+    "choices": [
+      "travaillions",
+      "avons travaillé",
+      "ai travaillé",
+      "travaillerai"
+    ],
+    "hint": "1er groupe (régulier) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "travailler",
+    "tense": "passé composé",
+    "pronoun": "nous",
+    "prompt": "travailler (passé composé) : nous ___",
+    "answer": "avons travaillé",
+    "fullAnswer": "nous avons travaillé",
+    "choices": [
+      "travaillons",
+      "avons travaillé",
+      "travaillent",
+      "travaillions"
+    ],
+    "hint": "1er groupe (régulier) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "manger",
+    "tense": "présent",
+    "pronoun": "je",
+    "prompt": "manger (présent) : je ___",
+    "answer": "mange",
+    "fullAnswer": "je mange",
+    "choices": [
+      "mangeait",
+      "avons mangé",
+      "mangeaient",
+      "mange"
+    ],
+    "hint": "1er groupe (-ger : garder le 'e' devant a/o) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "manger",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "manger (présent) : nous ___",
+    "answer": "mangeons",
+    "fullAnswer": "nous mangeons",
+    "choices": [
+      "ai mangé",
+      "avons mangé",
+      "mangerai",
+      "mangeons"
+    ],
+    "hint": "1er groupe (-ger : garder le 'e' devant a/o) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "manger",
+    "tense": "présent",
+    "pronoun": "vous",
+    "prompt": "manger (présent) : vous ___",
+    "answer": "mangez",
+    "fullAnswer": "vous mangez",
+    "choices": [
+      "mangerai",
+      "mangeons",
+      "mangeait",
+      "mangez"
+    ],
+    "hint": "1er groupe (-ger : garder le 'e' devant a/o) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "manger",
+    "tense": "présent",
+    "pronoun": "ils / elles",
+    "prompt": "manger (présent) : ils / elles ___",
+    "answer": "mangent",
+    "fullAnswer": "ils / elles mangent",
+    "choices": [
+      "mangeait",
+      "mangions",
+      "mangent",
+      "mangerai"
+    ],
+    "hint": "1er groupe (-ger : garder le 'e' devant a/o) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "manger",
+    "tense": "imparfait",
+    "pronoun": "je",
+    "prompt": "manger (imparfait) : je ___",
+    "answer": "mangeais",
+    "fullAnswer": "je mangeais",
+    "choices": [
+      "mangeais",
+      "mangeaient",
+      "mangeons",
+      "ai mangé"
+    ],
+    "hint": "1er groupe (-ger : garder le 'e' devant a/o) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "manger",
+    "tense": "imparfait",
+    "pronoun": "tu",
+    "prompt": "manger (imparfait) : tu ___",
+    "answer": "mangeais",
+    "fullAnswer": "tu mangeais",
+    "choices": [
+      "mangez",
+      "mangeais",
+      "mange",
+      "mangerons"
+    ],
+    "hint": "1er groupe (-ger : garder le 'e' devant a/o) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "manger",
+    "tense": "imparfait",
+    "pronoun": "il / elle",
+    "prompt": "manger (imparfait) : il / elle ___",
+    "answer": "mangeait",
+    "fullAnswer": "il / elle mangeait",
+    "choices": [
+      "mangions",
+      "mangeais",
+      "mangeait",
+      "avons mangé"
+    ],
+    "hint": "1er groupe (-ger : garder le 'e' devant a/o) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "manger",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "manger (imparfait) : nous ___",
+    "answer": "mangions",
+    "fullAnswer": "nous mangions",
+    "choices": [
+      "mangions",
+      "ai mangé",
+      "mangeais",
+      "mangeons"
+    ],
+    "hint": "1er groupe (-ger : garder le 'e' devant a/o) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "manger",
+    "tense": "imparfait",
+    "pronoun": "ils / elles",
+    "prompt": "manger (imparfait) : ils / elles ___",
+    "answer": "mangeaient",
+    "fullAnswer": "ils / elles mangeaient",
+    "choices": [
+      "mangeaient",
+      "mangez",
+      "mangeons",
+      "mangeais"
+    ],
+    "hint": "1er groupe (-ger : garder le 'e' devant a/o) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "manger",
+    "tense": "futur simple",
+    "pronoun": "je",
+    "prompt": "manger (futur simple) : je ___",
+    "answer": "mangerai",
+    "fullAnswer": "je mangerai",
+    "choices": [
+      "mangerai",
+      "ai mangé",
+      "mangerons",
+      "mange"
+    ],
+    "hint": "1er groupe (-ger : garder le 'e' devant a/o) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "manger",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "manger (futur simple) : nous ___",
+    "answer": "mangerons",
+    "fullAnswer": "nous mangerons",
+    "choices": [
+      "ai mangé",
+      "mangeait",
+      "mange",
+      "mangerons"
+    ],
+    "hint": "1er groupe (-ger : garder le 'e' devant a/o) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "manger",
+    "tense": "passé composé",
+    "pronoun": "j'",
+    "prompt": "manger (passé composé) : j'___",
+    "answer": "ai mangé",
+    "fullAnswer": "j'ai mangé",
+    "choices": [
+      "ai mangé",
+      "mangions",
+      "mangez",
+      "mangeait"
+    ],
+    "hint": "1er groupe (-ger : garder le 'e' devant a/o) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "manger",
+    "tense": "passé composé",
+    "pronoun": "nous",
+    "prompt": "manger (passé composé) : nous ___",
+    "answer": "avons mangé",
+    "fullAnswer": "nous avons mangé",
+    "choices": [
+      "ai mangé",
+      "mange",
+      "mangez",
+      "avons mangé"
+    ],
+    "hint": "1er groupe (-ger : garder le 'e' devant a/o) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "nager",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "nager (présent) : nous ___",
+    "answer": "nageons",
+    "fullAnswer": "nous nageons",
+    "choices": [
+      "nageras",
+      "nagez",
+      "nageait",
+      "nageons"
+    ],
+    "hint": "1er groupe (-ger : garder le 'e' devant a/o) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "nager",
+    "tense": "présent",
+    "pronoun": "vous",
+    "prompt": "nager (présent) : vous ___",
+    "answer": "nagez",
+    "fullAnswer": "vous nagez",
+    "choices": [
+      "ai nagé",
+      "ont nagé",
+      "nagez",
+      "nageras"
+    ],
+    "hint": "1er groupe (-ger : garder le 'e' devant a/o) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "nager",
+    "tense": "imparfait",
+    "pronoun": "je",
+    "prompt": "nager (imparfait) : je ___",
+    "answer": "nageais",
+    "fullAnswer": "je nageais",
+    "choices": [
+      "nageais",
+      "nageras",
+      "ont nagé",
+      "nageons"
+    ],
+    "hint": "1er groupe (-ger : garder le 'e' devant a/o) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "nager",
+    "tense": "imparfait",
+    "pronoun": "il / elle",
+    "prompt": "nager (imparfait) : il / elle ___",
+    "answer": "nageait",
+    "fullAnswer": "il / elle nageait",
+    "choices": [
+      "nagions",
+      "nageras",
+      "nageait",
+      "ai nagé"
+    ],
+    "hint": "1er groupe (-ger : garder le 'e' devant a/o) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "nager",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "nager (imparfait) : nous ___",
+    "answer": "nagions",
+    "fullAnswer": "nous nagions",
+    "choices": [
+      "ai nagé",
+      "nageras",
+      "ont nagé",
+      "nagions"
+    ],
+    "hint": "1er groupe (-ger : garder le 'e' devant a/o) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "nager",
+    "tense": "futur simple",
+    "pronoun": "tu",
+    "prompt": "nager (futur simple) : tu ___",
+    "answer": "nageras",
+    "fullAnswer": "tu nageras",
+    "choices": [
+      "nageait",
+      "nageons",
+      "nageras",
+      "nagez"
+    ],
+    "hint": "1er groupe (-ger : garder le 'e' devant a/o) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "nager",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "nager (futur simple) : nous ___",
+    "answer": "nagerons",
+    "fullAnswer": "nous nagerons",
+    "choices": [
+      "nageait",
+      "nageras",
+      "nagerons",
+      "nageais"
+    ],
+    "hint": "1er groupe (-ger : garder le 'e' devant a/o) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "nager",
+    "tense": "passé composé",
+    "pronoun": "j'",
+    "prompt": "nager (passé composé) : j'___",
+    "answer": "ai nagé",
+    "fullAnswer": "j'ai nagé",
+    "choices": [
+      "nagions",
+      "ai nagé",
+      "nageras",
+      "ont nagé"
+    ],
+    "hint": "1er groupe (-ger : garder le 'e' devant a/o) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "nager",
+    "tense": "passé composé",
+    "pronoun": "ils / elles",
+    "prompt": "nager (passé composé) : ils / elles ___",
+    "answer": "ont nagé",
+    "fullAnswer": "ils / elles ont nagé",
+    "choices": [
+      "ont nagé",
+      "nagions",
+      "nagerons",
+      "nagez"
+    ],
+    "hint": "1er groupe (-ger : garder le 'e' devant a/o) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "lancer",
+    "tense": "présent",
+    "pronoun": "je",
+    "prompt": "lancer (présent) : je ___",
+    "answer": "lance",
+    "fullAnswer": "je lance",
+    "choices": [
+      "lançaient",
+      "lancez",
+      "as lancé",
+      "lance"
+    ],
+    "hint": "1er groupe (-cer : 'ç' devant a/o) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "lancer",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "lancer (présent) : nous ___",
+    "answer": "lançons",
+    "fullAnswer": "nous lançons",
+    "choices": [
+      "lancerai",
+      "lance",
+      "lancez",
+      "lançons"
+    ],
+    "hint": "1er groupe (-cer : 'ç' devant a/o) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "lancer",
+    "tense": "présent",
+    "pronoun": "vous",
+    "prompt": "lancer (présent) : vous ___",
+    "answer": "lancez",
+    "fullAnswer": "vous lancez",
+    "choices": [
+      "lancez",
+      "lançons",
+      "avons lancé",
+      "lançait"
+    ],
+    "hint": "1er groupe (-cer : 'ç' devant a/o) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "lancer",
+    "tense": "imparfait",
+    "pronoun": "je",
+    "prompt": "lancer (imparfait) : je ___",
+    "answer": "lançais",
+    "fullAnswer": "je lançais",
+    "choices": [
+      "lancerons",
+      "lançais",
+      "avons lancé",
+      "lance"
+    ],
+    "hint": "1er groupe (-cer : 'ç' devant a/o) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "lancer",
+    "tense": "imparfait",
+    "pronoun": "il / elle",
+    "prompt": "lancer (imparfait) : il / elle ___",
+    "answer": "lançait",
+    "fullAnswer": "il / elle lançait",
+    "choices": [
+      "lancez",
+      "lançait",
+      "lançais",
+      "lance"
+    ],
+    "hint": "1er groupe (-cer : 'ç' devant a/o) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "lancer",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "lancer (imparfait) : nous ___",
+    "answer": "lancions",
+    "fullAnswer": "nous lancions",
+    "choices": [
+      "lancions",
+      "avons lancé",
+      "lancerai",
+      "lançaient"
+    ],
+    "hint": "1er groupe (-cer : 'ç' devant a/o) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "lancer",
+    "tense": "imparfait",
+    "pronoun": "ils / elles",
+    "prompt": "lancer (imparfait) : ils / elles ___",
+    "answer": "lançaient",
+    "fullAnswer": "ils / elles lançaient",
+    "choices": [
+      "lançaient",
+      "as lancé",
+      "lancerai",
+      "lancerons"
+    ],
+    "hint": "1er groupe (-cer : 'ç' devant a/o) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "lancer",
+    "tense": "futur simple",
+    "pronoun": "je",
+    "prompt": "lancer (futur simple) : je ___",
+    "answer": "lancerai",
+    "fullAnswer": "je lancerai",
+    "choices": [
+      "lançaient",
+      "lancerai",
+      "lance",
+      "lançais"
+    ],
+    "hint": "1er groupe (-cer : 'ç' devant a/o) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "lancer",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "lancer (futur simple) : nous ___",
+    "answer": "lancerons",
+    "fullAnswer": "nous lancerons",
+    "choices": [
+      "lancions",
+      "lançait",
+      "as lancé",
+      "lancerons"
+    ],
+    "hint": "1er groupe (-cer : 'ç' devant a/o) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "lancer",
+    "tense": "passé composé",
+    "pronoun": "tu",
+    "prompt": "lancer (passé composé) : tu ___",
+    "answer": "as lancé",
+    "fullAnswer": "tu as lancé",
+    "choices": [
+      "as lancé",
+      "lançons",
+      "lancerai",
+      "lancez"
+    ],
+    "hint": "1er groupe (-cer : 'ç' devant a/o) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "lancer",
+    "tense": "passé composé",
+    "pronoun": "nous",
+    "prompt": "lancer (passé composé) : nous ___",
+    "answer": "avons lancé",
+    "fullAnswer": "nous avons lancé",
+    "choices": [
+      "lançons",
+      "avons lancé",
+      "lance",
+      "lançait"
+    ],
+    "hint": "1er groupe (-cer : 'ç' devant a/o) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "commencer",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "commencer (présent) : nous ___",
+    "answer": "commençons",
+    "fullAnswer": "nous commençons",
+    "choices": [
+      "ai commencé",
+      "commencions",
+      "commençons",
+      "commencent"
+    ],
+    "hint": "1er groupe (-cer : 'ç' devant a/o) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "commencer",
+    "tense": "présent",
+    "pronoun": "ils / elles",
+    "prompt": "commencer (présent) : ils / elles ___",
+    "answer": "commencent",
+    "fullAnswer": "ils / elles commencent",
+    "choices": [
+      "commençais",
+      "commencent",
+      "commençait",
+      "ai commencé"
+    ],
+    "hint": "1er groupe (-cer : 'ç' devant a/o) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "commencer",
+    "tense": "imparfait",
+    "pronoun": "je",
+    "prompt": "commencer (imparfait) : je ___",
+    "answer": "commençais",
+    "fullAnswer": "je commençais",
+    "choices": [
+      "commencerons",
+      "commencions",
+      "avons commencé",
+      "commençais"
+    ],
+    "hint": "1er groupe (-cer : 'ç' devant a/o) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "commencer",
+    "tense": "imparfait",
+    "pronoun": "il / elle",
+    "prompt": "commencer (imparfait) : il / elle ___",
+    "answer": "commençait",
+    "fullAnswer": "il / elle commençait",
+    "choices": [
+      "commencera",
+      "commencions",
+      "commencent",
+      "commençait"
+    ],
+    "hint": "1er groupe (-cer : 'ç' devant a/o) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "commencer",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "commencer (imparfait) : nous ___",
+    "answer": "commencions",
+    "fullAnswer": "nous commencions",
+    "choices": [
+      "commencions",
+      "commencent",
+      "ai commencé",
+      "avons commencé"
+    ],
+    "hint": "1er groupe (-cer : 'ç' devant a/o) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "commencer",
+    "tense": "futur simple",
+    "pronoun": "il / elle",
+    "prompt": "commencer (futur simple) : il / elle ___",
+    "answer": "commencera",
+    "fullAnswer": "il / elle commencera",
+    "choices": [
+      "avons commencé",
+      "commençait",
+      "commencera",
+      "commencerons"
+    ],
+    "hint": "1er groupe (-cer : 'ç' devant a/o) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "commencer",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "commencer (futur simple) : nous ___",
+    "answer": "commencerons",
+    "fullAnswer": "nous commencerons",
+    "choices": [
+      "commencera",
+      "commençait",
+      "commencerons",
+      "commencions"
+    ],
+    "hint": "1er groupe (-cer : 'ç' devant a/o) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "commencer",
+    "tense": "passé composé",
+    "pronoun": "j'",
+    "prompt": "commencer (passé composé) : j'___",
+    "answer": "ai commencé",
+    "fullAnswer": "j'ai commencé",
+    "choices": [
+      "commençais",
+      "ai commencé",
+      "commencera",
+      "commencerons"
+    ],
+    "hint": "1er groupe (-cer : 'ç' devant a/o) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "commencer",
+    "tense": "passé composé",
+    "pronoun": "nous",
+    "prompt": "commencer (passé composé) : nous ___",
+    "answer": "avons commencé",
+    "fullAnswer": "nous avons commencé",
+    "choices": [
+      "commencions",
+      "avons commencé",
+      "commencera",
+      "ai commencé"
+    ],
+    "hint": "1er groupe (-cer : 'ç' devant a/o) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "appeler",
+    "tense": "présent",
+    "pronoun": "j'",
+    "prompt": "appeler (présent) : j'___",
+    "answer": "appelle",
+    "fullAnswer": "j'appelle",
+    "choices": [
+      "appellent",
+      "appelons",
+      "appelle",
+      "ai appelé"
+    ],
+    "hint": "1er groupe (double 'l' devant e muet) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "appeler",
+    "tense": "présent",
+    "pronoun": "tu",
+    "prompt": "appeler (présent) : tu ___",
+    "answer": "appelles",
+    "fullAnswer": "tu appelles",
+    "choices": [
+      "appelons",
+      "ont appelé",
+      "appelles",
+      "appelle"
+    ],
+    "hint": "1er groupe (double 'l' devant e muet) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "appeler",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "appeler (présent) : nous ___",
+    "answer": "appelons",
+    "fullAnswer": "nous appelons",
+    "choices": [
+      "appelles",
+      "appelions",
+      "appelais",
+      "appelons"
+    ],
+    "hint": "1er groupe (double 'l' devant e muet) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "appeler",
+    "tense": "présent",
+    "pronoun": "vous",
+    "prompt": "appeler (présent) : vous ___",
+    "answer": "appelez",
+    "fullAnswer": "vous appelez",
+    "choices": [
+      "appelle",
+      "appelions",
+      "appelais",
+      "appelez"
+    ],
+    "hint": "1er groupe (double 'l' devant e muet) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "appeler",
+    "tense": "présent",
+    "pronoun": "ils / elles",
+    "prompt": "appeler (présent) : ils / elles ___",
+    "answer": "appellent",
+    "fullAnswer": "ils / elles appellent",
+    "choices": [
+      "appelles",
+      "appellent",
+      "appelle",
+      "appellerai"
+    ],
+    "hint": "1er groupe (double 'l' devant e muet) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "appeler",
+    "tense": "imparfait",
+    "pronoun": "j'",
+    "prompt": "appeler (imparfait) : j'___",
+    "answer": "appelais",
+    "fullAnswer": "j'appelais",
+    "choices": [
+      "appellerons",
+      "appelais",
+      "ai appelé",
+      "ont appelé"
+    ],
+    "hint": "1er groupe (double 'l' devant e muet) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "appeler",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "appeler (imparfait) : nous ___",
+    "answer": "appelions",
+    "fullAnswer": "nous appelions",
+    "choices": [
+      "appelle",
+      "appellent",
+      "appelez",
+      "appelions"
+    ],
+    "hint": "1er groupe (double 'l' devant e muet) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "appeler",
+    "tense": "futur simple",
+    "pronoun": "j'",
+    "prompt": "appeler (futur simple) : j'___",
+    "answer": "appellerai",
+    "fullAnswer": "j'appellerai",
+    "choices": [
+      "appelez",
+      "appelle",
+      "appellerai",
+      "appelions"
+    ],
+    "hint": "1er groupe (double 'l' devant e muet) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "appeler",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "appeler (futur simple) : nous ___",
+    "answer": "appellerons",
+    "fullAnswer": "nous appellerons",
+    "choices": [
+      "appellerai",
+      "appelles",
+      "appellerons",
+      "ai appelé"
+    ],
+    "hint": "1er groupe (double 'l' devant e muet) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "appeler",
+    "tense": "passé composé",
+    "pronoun": "j'",
+    "prompt": "appeler (passé composé) : j'___",
+    "answer": "ai appelé",
+    "fullAnswer": "j'ai appelé",
+    "choices": [
+      "appelons",
+      "appellent",
+      "appelions",
+      "ai appelé"
+    ],
+    "hint": "1er groupe (double 'l' devant e muet) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "appeler",
+    "tense": "passé composé",
+    "pronoun": "ils / elles",
+    "prompt": "appeler (passé composé) : ils / elles ___",
+    "answer": "ont appelé",
+    "fullAnswer": "ils / elles ont appelé",
+    "choices": [
+      "appellerons",
+      "ont appelé",
+      "appelons",
+      "appelais"
+    ],
+    "hint": "1er groupe (double 'l' devant e muet) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "jeter",
+    "tense": "présent",
+    "pronoun": "je",
+    "prompt": "jeter (présent) : je ___",
+    "answer": "jette",
+    "fullAnswer": "je jette",
+    "choices": [
+      "jettent",
+      "jette",
+      "jetais",
+      "jetez"
+    ],
+    "hint": "1er groupe (double 't' devant e muet) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "jeter",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "jeter (présent) : nous ___",
+    "answer": "jetons",
+    "fullAnswer": "nous jetons",
+    "choices": [
+      "as jeté",
+      "jetterai",
+      "jettent",
+      "jetons"
+    ],
+    "hint": "1er groupe (double 't' devant e muet) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "jeter",
+    "tense": "présent",
+    "pronoun": "vous",
+    "prompt": "jeter (présent) : vous ___",
+    "answer": "jetez",
+    "fullAnswer": "vous jetez",
+    "choices": [
+      "jettent",
+      "jetons",
+      "jetez",
+      "jetterai"
+    ],
+    "hint": "1er groupe (double 't' devant e muet) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "jeter",
+    "tense": "présent",
+    "pronoun": "ils / elles",
+    "prompt": "jeter (présent) : ils / elles ___",
+    "answer": "jettent",
+    "fullAnswer": "ils / elles jettent",
+    "choices": [
+      "jetais",
+      "jettent",
+      "jetterai",
+      "avons jeté"
+    ],
+    "hint": "1er groupe (double 't' devant e muet) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "jeter",
+    "tense": "imparfait",
+    "pronoun": "je",
+    "prompt": "jeter (imparfait) : je ___",
+    "answer": "jetais",
+    "fullAnswer": "je jetais",
+    "choices": [
+      "as jeté",
+      "jetais",
+      "jettent",
+      "jetions"
+    ],
+    "hint": "1er groupe (double 't' devant e muet) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "jeter",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "jeter (imparfait) : nous ___",
+    "answer": "jetions",
+    "fullAnswer": "nous jetions",
+    "choices": [
+      "jetais",
+      "jetions",
+      "jette",
+      "jetterons"
+    ],
+    "hint": "1er groupe (double 't' devant e muet) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "jeter",
+    "tense": "futur simple",
+    "pronoun": "je",
+    "prompt": "jeter (futur simple) : je ___",
+    "answer": "jetterai",
+    "fullAnswer": "je jetterai",
+    "choices": [
+      "jetterai",
+      "as jeté",
+      "jetez",
+      "jetais"
+    ],
+    "hint": "1er groupe (double 't' devant e muet) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "jeter",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "jeter (futur simple) : nous ___",
+    "answer": "jetterons",
+    "fullAnswer": "nous jetterons",
+    "choices": [
+      "jetons",
+      "jetterons",
+      "avons jeté",
+      "as jeté"
+    ],
+    "hint": "1er groupe (double 't' devant e muet) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "jeter",
+    "tense": "passé composé",
+    "pronoun": "tu",
+    "prompt": "jeter (passé composé) : tu ___",
+    "answer": "as jeté",
+    "fullAnswer": "tu as jeté",
+    "choices": [
+      "jetons",
+      "jetterons",
+      "as jeté",
+      "avons jeté"
+    ],
+    "hint": "1er groupe (double 't' devant e muet) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "jeter",
+    "tense": "passé composé",
+    "pronoun": "nous",
+    "prompt": "jeter (passé composé) : nous ___",
+    "answer": "avons jeté",
+    "fullAnswer": "nous avons jeté",
+    "choices": [
+      "jette",
+      "avons jeté",
+      "jetais",
+      "jetez"
+    ],
+    "hint": "1er groupe (double 't' devant e muet) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "payer",
+    "tense": "présent",
+    "pronoun": "je",
+    "prompt": "payer (présent) : je ___",
+    "answer": "paie",
+    "fullAnswer": "je paie",
+    "choices": [
+      "payais",
+      "paie",
+      "payons",
+      "ai payé"
+    ],
+    "hint": "1er groupe (-yer : 'y' devient 'i' devant e muet) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "payer",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "payer (présent) : nous ___",
+    "answer": "payons",
+    "fullAnswer": "nous payons",
+    "choices": [
+      "payez",
+      "payons",
+      "avons payé",
+      "paient"
+    ],
+    "hint": "1er groupe (-yer : 'y' devient 'i' devant e muet) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "payer",
+    "tense": "présent",
+    "pronoun": "vous",
+    "prompt": "payer (présent) : vous ___",
+    "answer": "payez",
+    "fullAnswer": "vous payez",
+    "choices": [
+      "payez",
+      "paierons",
+      "avons payé",
+      "payions"
+    ],
+    "hint": "1er groupe (-yer : 'y' devient 'i' devant e muet) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "payer",
+    "tense": "présent",
+    "pronoun": "ils / elles",
+    "prompt": "payer (présent) : ils / elles ___",
+    "answer": "paient",
+    "fullAnswer": "ils / elles paient",
+    "choices": [
+      "payez",
+      "avons payé",
+      "paient",
+      "payons"
+    ],
+    "hint": "1er groupe (-yer : 'y' devient 'i' devant e muet) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "payer",
+    "tense": "imparfait",
+    "pronoun": "je",
+    "prompt": "payer (imparfait) : je ___",
+    "answer": "payais",
+    "fullAnswer": "je payais",
+    "choices": [
+      "ai payé",
+      "payais",
+      "avons payé",
+      "paie"
+    ],
+    "hint": "1er groupe (-yer : 'y' devient 'i' devant e muet) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "payer",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "payer (imparfait) : nous ___",
+    "answer": "payions",
+    "fullAnswer": "nous payions",
+    "choices": [
+      "avons payé",
+      "ai payé",
+      "payions",
+      "payez"
+    ],
+    "hint": "1er groupe (-yer : 'y' devient 'i' devant e muet) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "payer",
+    "tense": "futur simple",
+    "pronoun": "je",
+    "prompt": "payer (futur simple) : je ___",
+    "answer": "paierai",
+    "fullAnswer": "je paierai",
+    "choices": [
+      "paient",
+      "payons",
+      "ai payé",
+      "paierai"
+    ],
+    "hint": "1er groupe (-yer : 'y' devient 'i' devant e muet) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "payer",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "payer (futur simple) : nous ___",
+    "answer": "paierons",
+    "fullAnswer": "nous paierons",
+    "choices": [
+      "payez",
+      "payons",
+      "paierons",
+      "avons payé"
+    ],
+    "hint": "1er groupe (-yer : 'y' devient 'i' devant e muet) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "payer",
+    "tense": "passé composé",
+    "pronoun": "j'",
+    "prompt": "payer (passé composé) : j'___",
+    "answer": "ai payé",
+    "fullAnswer": "j'ai payé",
+    "choices": [
+      "payions",
+      "paierai",
+      "ai payé",
+      "paierons"
+    ],
+    "hint": "1er groupe (-yer : 'y' devient 'i' devant e muet) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "payer",
+    "tense": "passé composé",
+    "pronoun": "nous",
+    "prompt": "payer (passé composé) : nous ___",
+    "answer": "avons payé",
+    "fullAnswer": "nous avons payé",
+    "choices": [
+      "avons payé",
+      "payez",
+      "paient",
+      "payons"
+    ],
+    "hint": "1er groupe (-yer : 'y' devient 'i' devant e muet) — temps : passé composé",
+    "langCode": "fr-FR"
+  }
+]

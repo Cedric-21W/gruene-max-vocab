@@ -1,0 +1,3385 @@
+[
+  {
+    "type": "verb",
+    "infinitive": "être",
+    "tense": "présent",
+    "pronoun": "je",
+    "prompt": "être (présent) : je ___",
+    "answer": "suis",
+    "fullAnswer": "je suis",
+    "choices": [
+      "suis",
+      "serai",
+      "sommes",
+      "étaient"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "être",
+    "tense": "présent",
+    "pronoun": "tu",
+    "prompt": "être (présent) : tu ___",
+    "answer": "es",
+    "fullAnswer": "tu es",
+    "choices": [
+      "serons",
+      "es",
+      "seront",
+      "ont été"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "être",
+    "tense": "présent",
+    "pronoun": "il / elle",
+    "prompt": "être (présent) : il / elle ___",
+    "answer": "est",
+    "fullAnswer": "il / elle est",
+    "choices": [
+      "est",
+      "avons été",
+      "serai",
+      "étions"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "être",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "être (présent) : nous ___",
+    "answer": "sommes",
+    "fullAnswer": "nous sommes",
+    "choices": [
+      "étaient",
+      "seront",
+      "est",
+      "sommes"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "être",
+    "tense": "présent",
+    "pronoun": "vous",
+    "prompt": "être (présent) : vous ___",
+    "answer": "êtes",
+    "fullAnswer": "vous êtes",
+    "choices": [
+      "avons été",
+      "êtes",
+      "était",
+      "seront"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "être",
+    "tense": "présent",
+    "pronoun": "ils / elles",
+    "prompt": "être (présent) : ils / elles ___",
+    "answer": "sont",
+    "fullAnswer": "ils / elles sont",
+    "choices": [
+      "étions",
+      "ont été",
+      "sont",
+      "seront"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "être",
+    "tense": "imparfait",
+    "pronoun": "j'",
+    "prompt": "être (imparfait) : j'___",
+    "answer": "étais",
+    "fullAnswer": "j'étais",
+    "choices": [
+      "étais",
+      "avons été",
+      "êtes",
+      "serez"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "être",
+    "tense": "imparfait",
+    "pronoun": "tu",
+    "prompt": "être (imparfait) : tu ___",
+    "answer": "étais",
+    "fullAnswer": "tu étais",
+    "choices": [
+      "sommes",
+      "étais",
+      "étions",
+      "était"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "être",
+    "tense": "imparfait",
+    "pronoun": "il / elle",
+    "prompt": "être (imparfait) : il / elle ___",
+    "answer": "était",
+    "fullAnswer": "il / elle était",
+    "choices": [
+      "était",
+      "serons",
+      "étaient",
+      "êtes"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "être",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "être (imparfait) : nous ___",
+    "answer": "étions",
+    "fullAnswer": "nous étions",
+    "choices": [
+      "serai",
+      "sommes",
+      "était",
+      "étions"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "être",
+    "tense": "imparfait",
+    "pronoun": "vous",
+    "prompt": "être (imparfait) : vous ___",
+    "answer": "étiez",
+    "fullAnswer": "vous étiez",
+    "choices": [
+      "ai été",
+      "étiez",
+      "suis",
+      "serez"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "être",
+    "tense": "imparfait",
+    "pronoun": "ils / elles",
+    "prompt": "être (imparfait) : ils / elles ___",
+    "answer": "étaient",
+    "fullAnswer": "ils / elles étaient",
+    "choices": [
+      "sommes",
+      "ai été",
+      "étions",
+      "étaient"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "être",
+    "tense": "futur simple",
+    "pronoun": "je",
+    "prompt": "être (futur simple) : je ___",
+    "answer": "serai",
+    "fullAnswer": "je serai",
+    "choices": [
+      "est",
+      "sont",
+      "serai",
+      "étiez"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "être",
+    "tense": "futur simple",
+    "pronoun": "tu",
+    "prompt": "être (futur simple) : tu ___",
+    "answer": "seras",
+    "fullAnswer": "tu seras",
+    "choices": [
+      "sommes",
+      "seras",
+      "ai été",
+      "ont été"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "être",
+    "tense": "futur simple",
+    "pronoun": "il / elle",
+    "prompt": "être (futur simple) : il / elle ___",
+    "answer": "sera",
+    "fullAnswer": "il / elle sera",
+    "choices": [
+      "étais",
+      "sera",
+      "serez",
+      "sommes"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "être",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "être (futur simple) : nous ___",
+    "answer": "serons",
+    "fullAnswer": "nous serons",
+    "choices": [
+      "serons",
+      "était",
+      "es",
+      "sont"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "être",
+    "tense": "futur simple",
+    "pronoun": "vous",
+    "prompt": "être (futur simple) : vous ___",
+    "answer": "serez",
+    "fullAnswer": "vous serez",
+    "choices": [
+      "suis",
+      "sommes",
+      "serez",
+      "ai été"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "être",
+    "tense": "futur simple",
+    "pronoun": "ils / elles",
+    "prompt": "être (futur simple) : ils / elles ___",
+    "answer": "seront",
+    "fullAnswer": "ils / elles seront",
+    "choices": [
+      "était",
+      "seront",
+      "ai été",
+      "étions"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "être",
+    "tense": "passé composé",
+    "pronoun": "j'",
+    "prompt": "être (passé composé) : j'___",
+    "answer": "ai été",
+    "fullAnswer": "j'ai été",
+    "choices": [
+      "serons",
+      "ai été",
+      "seront",
+      "étais"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "être",
+    "tense": "passé composé",
+    "pronoun": "nous",
+    "prompt": "être (passé composé) : nous ___",
+    "answer": "avons été",
+    "fullAnswer": "nous avons été",
+    "choices": [
+      "suis",
+      "avons été",
+      "seras",
+      "étions"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "être",
+    "tense": "passé composé",
+    "pronoun": "ils / elles",
+    "prompt": "être (passé composé) : ils / elles ___",
+    "answer": "ont été",
+    "fullAnswer": "ils / elles ont été",
+    "choices": [
+      "ai été",
+      "seras",
+      "ont été",
+      "est"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "avoir",
+    "tense": "présent",
+    "pronoun": "j'",
+    "prompt": "avoir (présent) : j'___",
+    "answer": "ai",
+    "fullAnswer": "j'ai",
+    "choices": [
+      "a",
+      "ai",
+      "avaient",
+      "avions"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "avoir",
+    "tense": "présent",
+    "pronoun": "tu",
+    "prompt": "avoir (présent) : tu ___",
+    "answer": "as",
+    "fullAnswer": "tu as",
+    "choices": [
+      "aurons",
+      "ont",
+      "avaient",
+      "as"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "avoir",
+    "tense": "présent",
+    "pronoun": "il / elle",
+    "prompt": "avoir (présent) : il / elle ___",
+    "answer": "a",
+    "fullAnswer": "il / elle a",
+    "choices": [
+      "auras",
+      "ai eu",
+      "avions",
+      "a"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "avoir",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "avoir (présent) : nous ___",
+    "answer": "avons",
+    "fullAnswer": "nous avons",
+    "choices": [
+      "avions",
+      "avons",
+      "aurons",
+      "auras"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "avoir",
+    "tense": "présent",
+    "pronoun": "vous",
+    "prompt": "avoir (présent) : vous ___",
+    "answer": "avez",
+    "fullAnswer": "vous avez",
+    "choices": [
+      "auras",
+      "avez",
+      "ai",
+      "as"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "avoir",
+    "tense": "présent",
+    "pronoun": "ils / elles",
+    "prompt": "avoir (présent) : ils / elles ___",
+    "answer": "ont",
+    "fullAnswer": "ils / elles ont",
+    "choices": [
+      "a",
+      "as",
+      "ont",
+      "ai"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "avoir",
+    "tense": "imparfait",
+    "pronoun": "j'",
+    "prompt": "avoir (imparfait) : j'___",
+    "answer": "avais",
+    "fullAnswer": "j'avais",
+    "choices": [
+      "aurai",
+      "auront",
+      "avais",
+      "ai eu"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "avoir",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "avoir (imparfait) : nous ___",
+    "answer": "avions",
+    "fullAnswer": "nous avions",
+    "choices": [
+      "avaient",
+      "avions",
+      "auront",
+      "as"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "avoir",
+    "tense": "imparfait",
+    "pronoun": "vous",
+    "prompt": "avoir (imparfait) : vous ___",
+    "answer": "aviez",
+    "fullAnswer": "vous aviez",
+    "choices": [
+      "avions",
+      "avons",
+      "aurons",
+      "aviez"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "avoir",
+    "tense": "imparfait",
+    "pronoun": "ils / elles",
+    "prompt": "avoir (imparfait) : ils / elles ___",
+    "answer": "avaient",
+    "fullAnswer": "ils / elles avaient",
+    "choices": [
+      "avons",
+      "as",
+      "auras",
+      "avaient"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "avoir",
+    "tense": "futur simple",
+    "pronoun": "j'",
+    "prompt": "avoir (futur simple) : j'___",
+    "answer": "aurai",
+    "fullAnswer": "j'aurai",
+    "choices": [
+      "ai eu",
+      "aurons",
+      "aurai",
+      "as"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "avoir",
+    "tense": "futur simple",
+    "pronoun": "tu",
+    "prompt": "avoir (futur simple) : tu ___",
+    "answer": "auras",
+    "fullAnswer": "tu auras",
+    "choices": [
+      "aurai",
+      "auras",
+      "avons eu",
+      "ai"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "avoir",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "avoir (futur simple) : nous ___",
+    "answer": "aurons",
+    "fullAnswer": "nous aurons",
+    "choices": [
+      "aurons",
+      "avions",
+      "aviez",
+      "ont"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "avoir",
+    "tense": "futur simple",
+    "pronoun": "ils / elles",
+    "prompt": "avoir (futur simple) : ils / elles ___",
+    "answer": "auront",
+    "fullAnswer": "ils / elles auront",
+    "choices": [
+      "avez",
+      "ai eu",
+      "avons eu",
+      "auront"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "avoir",
+    "tense": "passé composé",
+    "pronoun": "j'",
+    "prompt": "avoir (passé composé) : j'___",
+    "answer": "ai eu",
+    "fullAnswer": "j'ai eu",
+    "choices": [
+      "a",
+      "ai",
+      "ai eu",
+      "avions"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "avoir",
+    "tense": "passé composé",
+    "pronoun": "nous",
+    "prompt": "avoir (passé composé) : nous ___",
+    "answer": "avons eu",
+    "fullAnswer": "nous avons eu",
+    "choices": [
+      "avons eu",
+      "avons",
+      "as",
+      "auront"
+    ],
+    "hint": "3e groupe (auxiliaire) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "aller",
+    "tense": "présent",
+    "pronoun": "je",
+    "prompt": "aller (présent) : je ___",
+    "answer": "vais",
+    "fullAnswer": "je vais",
+    "choices": [
+      "allais",
+      "allions",
+      "vais",
+      "irons"
+    ],
+    "hint": "3e groupe (verbe en -er irrégulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "aller",
+    "tense": "présent",
+    "pronoun": "tu",
+    "prompt": "aller (présent) : tu ___",
+    "answer": "vas",
+    "fullAnswer": "tu vas",
+    "choices": [
+      "iront",
+      "vont",
+      "allaient",
+      "vas"
+    ],
+    "hint": "3e groupe (verbe en -er irrégulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "aller",
+    "tense": "présent",
+    "pronoun": "il / elle",
+    "prompt": "aller (présent) : il / elle ___",
+    "answer": "va",
+    "fullAnswer": "il / elle va",
+    "choices": [
+      "sommes allés",
+      "iront",
+      "vont",
+      "va"
+    ],
+    "hint": "3e groupe (verbe en -er irrégulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "aller",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "aller (présent) : nous ___",
+    "answer": "allons",
+    "fullAnswer": "nous allons",
+    "choices": [
+      "va",
+      "allons",
+      "suis allé",
+      "vais"
+    ],
+    "hint": "3e groupe (verbe en -er irrégulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "aller",
+    "tense": "présent",
+    "pronoun": "vous",
+    "prompt": "aller (présent) : vous ___",
+    "answer": "allez",
+    "fullAnswer": "vous allez",
+    "choices": [
+      "vais",
+      "sont allés",
+      "allez",
+      "irons"
+    ],
+    "hint": "3e groupe (verbe en -er irrégulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "aller",
+    "tense": "présent",
+    "pronoun": "ils / elles",
+    "prompt": "aller (présent) : ils / elles ___",
+    "answer": "vont",
+    "fullAnswer": "ils / elles vont",
+    "choices": [
+      "irons",
+      "vont",
+      "allions",
+      "sont allés"
+    ],
+    "hint": "3e groupe (verbe en -er irrégulier) — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "aller",
+    "tense": "imparfait",
+    "pronoun": "j'",
+    "prompt": "aller (imparfait) : j'___",
+    "answer": "allais",
+    "fullAnswer": "j'allais",
+    "choices": [
+      "allons",
+      "vont",
+      "allais",
+      "allions"
+    ],
+    "hint": "3e groupe (verbe en -er irrégulier) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "aller",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "aller (imparfait) : nous ___",
+    "answer": "allions",
+    "fullAnswer": "nous allions",
+    "choices": [
+      "allaient",
+      "allons",
+      "allions",
+      "vais"
+    ],
+    "hint": "3e groupe (verbe en -er irrégulier) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "aller",
+    "tense": "imparfait",
+    "pronoun": "ils / elles",
+    "prompt": "aller (imparfait) : ils / elles ___",
+    "answer": "allaient",
+    "fullAnswer": "ils / elles allaient",
+    "choices": [
+      "iront",
+      "sommes allés",
+      "irai",
+      "allaient"
+    ],
+    "hint": "3e groupe (verbe en -er irrégulier) — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "aller",
+    "tense": "futur simple",
+    "pronoun": "j'",
+    "prompt": "aller (futur simple) : j'___",
+    "answer": "irai",
+    "fullAnswer": "j'irai",
+    "choices": [
+      "suis allé",
+      "irai",
+      "iront",
+      "allaient"
+    ],
+    "hint": "3e groupe (verbe en -er irrégulier) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "aller",
+    "tense": "futur simple",
+    "pronoun": "tu",
+    "prompt": "aller (futur simple) : tu ___",
+    "answer": "iras",
+    "fullAnswer": "tu iras",
+    "choices": [
+      "allez",
+      "iras",
+      "allais",
+      "vas"
+    ],
+    "hint": "3e groupe (verbe en -er irrégulier) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "aller",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "aller (futur simple) : nous ___",
+    "answer": "irons",
+    "fullAnswer": "nous irons",
+    "choices": [
+      "irai",
+      "irons",
+      "allons",
+      "vas"
+    ],
+    "hint": "3e groupe (verbe en -er irrégulier) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "aller",
+    "tense": "futur simple",
+    "pronoun": "ils / elles",
+    "prompt": "aller (futur simple) : ils / elles ___",
+    "answer": "iront",
+    "fullAnswer": "ils / elles iront",
+    "choices": [
+      "vont",
+      "irons",
+      "allais",
+      "iront"
+    ],
+    "hint": "3e groupe (verbe en -er irrégulier) — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "aller",
+    "tense": "passé composé",
+    "pronoun": "je",
+    "prompt": "aller (passé composé) : je ___",
+    "answer": "suis allé",
+    "fullAnswer": "je suis allé",
+    "choices": [
+      "va",
+      "irai",
+      "suis allé",
+      "iront"
+    ],
+    "hint": "3e groupe (verbe en -er irrégulier) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "aller",
+    "tense": "passé composé",
+    "pronoun": "nous",
+    "prompt": "aller (passé composé) : nous ___",
+    "answer": "sommes allés",
+    "fullAnswer": "nous sommes allés",
+    "choices": [
+      "irai",
+      "vais",
+      "sommes allés",
+      "allais"
+    ],
+    "hint": "3e groupe (verbe en -er irrégulier) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "aller",
+    "tense": "passé composé",
+    "pronoun": "ils / elles",
+    "prompt": "aller (passé composé) : ils / elles ___",
+    "answer": "sont allés",
+    "fullAnswer": "ils / elles sont allés",
+    "choices": [
+      "sont allés",
+      "allons",
+      "vas",
+      "allaient"
+    ],
+    "hint": "3e groupe (verbe en -er irrégulier) — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "faire",
+    "tense": "présent",
+    "pronoun": "je",
+    "prompt": "faire (présent) : je ___",
+    "answer": "fais",
+    "fullAnswer": "je fais",
+    "choices": [
+      "faisons",
+      "fais",
+      "faisaient",
+      "ont fait"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "faire",
+    "tense": "présent",
+    "pronoun": "tu",
+    "prompt": "faire (présent) : tu ___",
+    "answer": "fais",
+    "fullAnswer": "tu fais",
+    "choices": [
+      "ont fait",
+      "fais",
+      "faisaient",
+      "avons fait"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "faire",
+    "tense": "présent",
+    "pronoun": "il / elle",
+    "prompt": "faire (présent) : il / elle ___",
+    "answer": "fait",
+    "fullAnswer": "il / elle fait",
+    "choices": [
+      "ont fait",
+      "faisaient",
+      "ai fait",
+      "fait"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "faire",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "faire (présent) : nous ___",
+    "answer": "faisons",
+    "fullAnswer": "nous faisons",
+    "choices": [
+      "faisions",
+      "faisais",
+      "faisons",
+      "ferai"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "faire",
+    "tense": "présent",
+    "pronoun": "vous",
+    "prompt": "faire (présent) : vous ___",
+    "answer": "faites",
+    "fullAnswer": "vous faites",
+    "choices": [
+      "faisons",
+      "faites",
+      "ont fait",
+      "ferons"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "faire",
+    "tense": "présent",
+    "pronoun": "ils / elles",
+    "prompt": "faire (présent) : ils / elles ___",
+    "answer": "font",
+    "fullAnswer": "ils / elles font",
+    "choices": [
+      "feront",
+      "faites",
+      "font",
+      "faisais"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "faire",
+    "tense": "imparfait",
+    "pronoun": "je",
+    "prompt": "faire (imparfait) : je ___",
+    "answer": "faisais",
+    "fullAnswer": "je faisais",
+    "choices": [
+      "feront",
+      "faisaient",
+      "faisais",
+      "faites"
+    ],
+    "hint": "3e groupe — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "faire",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "faire (imparfait) : nous ___",
+    "answer": "faisions",
+    "fullAnswer": "nous faisions",
+    "choices": [
+      "faisions",
+      "feront",
+      "fait",
+      "ai fait"
+    ],
+    "hint": "3e groupe — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "faire",
+    "tense": "imparfait",
+    "pronoun": "ils / elles",
+    "prompt": "faire (imparfait) : ils / elles ___",
+    "answer": "faisaient",
+    "fullAnswer": "ils / elles faisaient",
+    "choices": [
+      "fais",
+      "faisons",
+      "fait",
+      "faisaient"
+    ],
+    "hint": "3e groupe — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "faire",
+    "tense": "futur simple",
+    "pronoun": "je",
+    "prompt": "faire (futur simple) : je ___",
+    "answer": "ferai",
+    "fullAnswer": "je ferai",
+    "choices": [
+      "font",
+      "feras",
+      "feront",
+      "ferai"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "faire",
+    "tense": "futur simple",
+    "pronoun": "tu",
+    "prompt": "faire (futur simple) : tu ___",
+    "answer": "feras",
+    "fullAnswer": "tu feras",
+    "choices": [
+      "faisaient",
+      "feront",
+      "faites",
+      "feras"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "faire",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "faire (futur simple) : nous ___",
+    "answer": "ferons",
+    "fullAnswer": "nous ferons",
+    "choices": [
+      "faisais",
+      "ferons",
+      "faisons",
+      "avons fait"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "faire",
+    "tense": "futur simple",
+    "pronoun": "ils / elles",
+    "prompt": "faire (futur simple) : ils / elles ___",
+    "answer": "feront",
+    "fullAnswer": "ils / elles feront",
+    "choices": [
+      "faites",
+      "ferons",
+      "avons fait",
+      "feront"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "faire",
+    "tense": "passé composé",
+    "pronoun": "j'",
+    "prompt": "faire (passé composé) : j'___",
+    "answer": "ai fait",
+    "fullAnswer": "j'ai fait",
+    "choices": [
+      "ai fait",
+      "faisais",
+      "faisaient",
+      "feras"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "faire",
+    "tense": "passé composé",
+    "pronoun": "nous",
+    "prompt": "faire (passé composé) : nous ___",
+    "answer": "avons fait",
+    "fullAnswer": "nous avons fait",
+    "choices": [
+      "faisons",
+      "avons fait",
+      "faites",
+      "feras"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "faire",
+    "tense": "passé composé",
+    "pronoun": "ils / elles",
+    "prompt": "faire (passé composé) : ils / elles ___",
+    "answer": "ont fait",
+    "fullAnswer": "ils / elles ont fait",
+    "choices": [
+      "ferai",
+      "ferons",
+      "faisais",
+      "ont fait"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "dire",
+    "tense": "présent",
+    "pronoun": "je",
+    "prompt": "dire (présent) : je ___",
+    "answer": "dis",
+    "fullAnswer": "je dis",
+    "choices": [
+      "ai dit",
+      "disions",
+      "dis",
+      "dirai"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "dire",
+    "tense": "présent",
+    "pronoun": "il / elle",
+    "prompt": "dire (présent) : il / elle ___",
+    "answer": "dit",
+    "fullAnswer": "il / elle dit",
+    "choices": [
+      "dirai",
+      "disent",
+      "dit",
+      "dis"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "dire",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "dire (présent) : nous ___",
+    "answer": "disons",
+    "fullAnswer": "nous disons",
+    "choices": [
+      "dit",
+      "dis",
+      "ont dit",
+      "disons"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "dire",
+    "tense": "présent",
+    "pronoun": "vous",
+    "prompt": "dire (présent) : vous ___",
+    "answer": "dites",
+    "fullAnswer": "vous dites",
+    "choices": [
+      "dites",
+      "disions",
+      "dirai",
+      "ont dit"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "dire",
+    "tense": "présent",
+    "pronoun": "ils / elles",
+    "prompt": "dire (présent) : ils / elles ___",
+    "answer": "disent",
+    "fullAnswer": "ils / elles disent",
+    "choices": [
+      "ont dit",
+      "disons",
+      "disent",
+      "dis"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "dire",
+    "tense": "imparfait",
+    "pronoun": "je",
+    "prompt": "dire (imparfait) : je ___",
+    "answer": "disais",
+    "fullAnswer": "je disais",
+    "choices": [
+      "disent",
+      "disais",
+      "dit",
+      "ont dit"
+    ],
+    "hint": "3e groupe — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "dire",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "dire (imparfait) : nous ___",
+    "answer": "disions",
+    "fullAnswer": "nous disions",
+    "choices": [
+      "dirons",
+      "disions",
+      "dit",
+      "ai dit"
+    ],
+    "hint": "3e groupe — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "dire",
+    "tense": "futur simple",
+    "pronoun": "je",
+    "prompt": "dire (futur simple) : je ___",
+    "answer": "dirai",
+    "fullAnswer": "je dirai",
+    "choices": [
+      "ont dit",
+      "dirons",
+      "dites",
+      "dirai"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "dire",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "dire (futur simple) : nous ___",
+    "answer": "dirons",
+    "fullAnswer": "nous dirons",
+    "choices": [
+      "ont dit",
+      "disions",
+      "dites",
+      "dirons"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "dire",
+    "tense": "passé composé",
+    "pronoun": "j'",
+    "prompt": "dire (passé composé) : j'___",
+    "answer": "ai dit",
+    "fullAnswer": "j'ai dit",
+    "choices": [
+      "disais",
+      "ai dit",
+      "dis",
+      "dirons"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "dire",
+    "tense": "passé composé",
+    "pronoun": "ils / elles",
+    "prompt": "dire (passé composé) : ils / elles ___",
+    "answer": "ont dit",
+    "fullAnswer": "ils / elles ont dit",
+    "choices": [
+      "dirai",
+      "disais",
+      "ont dit",
+      "dites"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "pouvoir",
+    "tense": "présent",
+    "pronoun": "je",
+    "prompt": "pouvoir (présent) : je ___",
+    "answer": "peux",
+    "fullAnswer": "je peux",
+    "choices": [
+      "ai pu",
+      "peux",
+      "pourrons",
+      "pouvez"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "pouvoir",
+    "tense": "présent",
+    "pronoun": "tu",
+    "prompt": "pouvoir (présent) : tu ___",
+    "answer": "peux",
+    "fullAnswer": "tu peux",
+    "choices": [
+      "peut",
+      "peux",
+      "pourront",
+      "pouvons"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "pouvoir",
+    "tense": "présent",
+    "pronoun": "il / elle",
+    "prompt": "pouvoir (présent) : il / elle ___",
+    "answer": "peut",
+    "fullAnswer": "il / elle peut",
+    "choices": [
+      "peuvent",
+      "pouvions",
+      "pouvez",
+      "peut"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "pouvoir",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "pouvoir (présent) : nous ___",
+    "answer": "pouvons",
+    "fullAnswer": "nous pouvons",
+    "choices": [
+      "pouvons",
+      "pouvez",
+      "pourrons",
+      "pourrai"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "pouvoir",
+    "tense": "présent",
+    "pronoun": "vous",
+    "prompt": "pouvoir (présent) : vous ___",
+    "answer": "pouvez",
+    "fullAnswer": "vous pouvez",
+    "choices": [
+      "avons pu",
+      "peuvent",
+      "pouvez",
+      "pouvions"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "pouvoir",
+    "tense": "présent",
+    "pronoun": "ils / elles",
+    "prompt": "pouvoir (présent) : ils / elles ___",
+    "answer": "peuvent",
+    "fullAnswer": "ils / elles peuvent",
+    "choices": [
+      "peut",
+      "peuvent",
+      "pouvez",
+      "ai pu"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "pouvoir",
+    "tense": "imparfait",
+    "pronoun": "je",
+    "prompt": "pouvoir (imparfait) : je ___",
+    "answer": "pouvais",
+    "fullAnswer": "je pouvais",
+    "choices": [
+      "peuvent",
+      "pouvais",
+      "ai pu",
+      "pourrons"
+    ],
+    "hint": "3e groupe — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "pouvoir",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "pouvoir (imparfait) : nous ___",
+    "answer": "pouvions",
+    "fullAnswer": "nous pouvions",
+    "choices": [
+      "avons pu",
+      "pouvions",
+      "peux",
+      "pourront"
+    ],
+    "hint": "3e groupe — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "pouvoir",
+    "tense": "futur simple",
+    "pronoun": "je",
+    "prompt": "pouvoir (futur simple) : je ___",
+    "answer": "pourrai",
+    "fullAnswer": "je pourrai",
+    "choices": [
+      "pouvez",
+      "peut",
+      "pourrai",
+      "ai pu"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "pouvoir",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "pouvoir (futur simple) : nous ___",
+    "answer": "pourrons",
+    "fullAnswer": "nous pourrons",
+    "choices": [
+      "pouvez",
+      "ai pu",
+      "pourrons",
+      "peux"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "pouvoir",
+    "tense": "futur simple",
+    "pronoun": "ils / elles",
+    "prompt": "pouvoir (futur simple) : ils / elles ___",
+    "answer": "pourront",
+    "fullAnswer": "ils / elles pourront",
+    "choices": [
+      "peux",
+      "peuvent",
+      "pourront",
+      "ai pu"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "pouvoir",
+    "tense": "passé composé",
+    "pronoun": "j'",
+    "prompt": "pouvoir (passé composé) : j'___",
+    "answer": "ai pu",
+    "fullAnswer": "j'ai pu",
+    "choices": [
+      "pourront",
+      "pouvez",
+      "pourrons",
+      "ai pu"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "pouvoir",
+    "tense": "passé composé",
+    "pronoun": "nous",
+    "prompt": "pouvoir (passé composé) : nous ___",
+    "answer": "avons pu",
+    "fullAnswer": "nous avons pu",
+    "choices": [
+      "pourrons",
+      "avons pu",
+      "peux",
+      "pourrai"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "vouloir",
+    "tense": "présent",
+    "pronoun": "je",
+    "prompt": "vouloir (présent) : je ___",
+    "answer": "veux",
+    "fullAnswer": "je veux",
+    "choices": [
+      "voulons",
+      "voulions",
+      "veux",
+      "voulez"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "vouloir",
+    "tense": "présent",
+    "pronoun": "tu",
+    "prompt": "vouloir (présent) : tu ___",
+    "answer": "veux",
+    "fullAnswer": "tu veux",
+    "choices": [
+      "veux",
+      "ai voulu",
+      "voulions",
+      "veulent"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "vouloir",
+    "tense": "présent",
+    "pronoun": "il / elle",
+    "prompt": "vouloir (présent) : il / elle ___",
+    "answer": "veut",
+    "fullAnswer": "il / elle veut",
+    "choices": [
+      "voulez",
+      "ont voulu",
+      "veut",
+      "voulais"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "vouloir",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "vouloir (présent) : nous ___",
+    "answer": "voulons",
+    "fullAnswer": "nous voulons",
+    "choices": [
+      "voulions",
+      "ont voulu",
+      "voudrons",
+      "voulons"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "vouloir",
+    "tense": "présent",
+    "pronoun": "vous",
+    "prompt": "vouloir (présent) : vous ___",
+    "answer": "voulez",
+    "fullAnswer": "vous voulez",
+    "choices": [
+      "ai voulu",
+      "voudrons",
+      "voulons",
+      "voulez"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "vouloir",
+    "tense": "présent",
+    "pronoun": "ils / elles",
+    "prompt": "vouloir (présent) : ils / elles ___",
+    "answer": "veulent",
+    "fullAnswer": "ils / elles veulent",
+    "choices": [
+      "voulais",
+      "voulons",
+      "voulez",
+      "veulent"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "vouloir",
+    "tense": "imparfait",
+    "pronoun": "je",
+    "prompt": "vouloir (imparfait) : je ___",
+    "answer": "voulais",
+    "fullAnswer": "je voulais",
+    "choices": [
+      "voulions",
+      "veux",
+      "voulez",
+      "voulais"
+    ],
+    "hint": "3e groupe — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "vouloir",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "vouloir (imparfait) : nous ___",
+    "answer": "voulions",
+    "fullAnswer": "nous voulions",
+    "choices": [
+      "voudrons",
+      "voulions",
+      "voudrai",
+      "voulez"
+    ],
+    "hint": "3e groupe — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "vouloir",
+    "tense": "futur simple",
+    "pronoun": "je",
+    "prompt": "vouloir (futur simple) : je ___",
+    "answer": "voudrai",
+    "fullAnswer": "je voudrai",
+    "choices": [
+      "voudrai",
+      "veut",
+      "voulons",
+      "ai voulu"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "vouloir",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "vouloir (futur simple) : nous ___",
+    "answer": "voudrons",
+    "fullAnswer": "nous voudrons",
+    "choices": [
+      "ont voulu",
+      "voulez",
+      "ai voulu",
+      "voudrons"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "vouloir",
+    "tense": "passé composé",
+    "pronoun": "j'",
+    "prompt": "vouloir (passé composé) : j'___",
+    "answer": "ai voulu",
+    "fullAnswer": "j'ai voulu",
+    "choices": [
+      "voudrai",
+      "voudrons",
+      "ont voulu",
+      "ai voulu"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "vouloir",
+    "tense": "passé composé",
+    "pronoun": "ils / elles",
+    "prompt": "vouloir (passé composé) : ils / elles ___",
+    "answer": "ont voulu",
+    "fullAnswer": "ils / elles ont voulu",
+    "choices": [
+      "voulais",
+      "ont voulu",
+      "voulons",
+      "voulez"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "savoir",
+    "tense": "présent",
+    "pronoun": "je",
+    "prompt": "savoir (présent) : je ___",
+    "answer": "sais",
+    "fullAnswer": "je sais",
+    "choices": [
+      "sait",
+      "sais",
+      "savais",
+      "savons"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "savoir",
+    "tense": "présent",
+    "pronoun": "tu",
+    "prompt": "savoir (présent) : tu ___",
+    "answer": "sais",
+    "fullAnswer": "tu sais",
+    "choices": [
+      "avons su",
+      "ai su",
+      "savais",
+      "sais"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "savoir",
+    "tense": "présent",
+    "pronoun": "il / elle",
+    "prompt": "savoir (présent) : il / elle ___",
+    "answer": "sait",
+    "fullAnswer": "il / elle sait",
+    "choices": [
+      "savent",
+      "avons su",
+      "sait",
+      "savons"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "savoir",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "savoir (présent) : nous ___",
+    "answer": "savons",
+    "fullAnswer": "nous savons",
+    "choices": [
+      "savons",
+      "savez",
+      "saurons",
+      "sais"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "savoir",
+    "tense": "présent",
+    "pronoun": "vous",
+    "prompt": "savoir (présent) : vous ___",
+    "answer": "savez",
+    "fullAnswer": "vous savez",
+    "choices": [
+      "avons su",
+      "savent",
+      "savions",
+      "savez"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "savoir",
+    "tense": "présent",
+    "pronoun": "ils / elles",
+    "prompt": "savoir (présent) : ils / elles ___",
+    "answer": "savent",
+    "fullAnswer": "ils / elles savent",
+    "choices": [
+      "savent",
+      "savons",
+      "saurai",
+      "saurons"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "savoir",
+    "tense": "imparfait",
+    "pronoun": "je",
+    "prompt": "savoir (imparfait) : je ___",
+    "answer": "savais",
+    "fullAnswer": "je savais",
+    "choices": [
+      "saurons",
+      "savez",
+      "sait",
+      "savais"
+    ],
+    "hint": "3e groupe — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "savoir",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "savoir (imparfait) : nous ___",
+    "answer": "savions",
+    "fullAnswer": "nous savions",
+    "choices": [
+      "saurons",
+      "avons su",
+      "savais",
+      "savions"
+    ],
+    "hint": "3e groupe — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "savoir",
+    "tense": "futur simple",
+    "pronoun": "je",
+    "prompt": "savoir (futur simple) : je ___",
+    "answer": "saurai",
+    "fullAnswer": "je saurai",
+    "choices": [
+      "saurai",
+      "sais",
+      "ai su",
+      "savais"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "savoir",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "savoir (futur simple) : nous ___",
+    "answer": "saurons",
+    "fullAnswer": "nous saurons",
+    "choices": [
+      "sais",
+      "saurons",
+      "saurai",
+      "savons"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "savoir",
+    "tense": "passé composé",
+    "pronoun": "j'",
+    "prompt": "savoir (passé composé) : j'___",
+    "answer": "ai su",
+    "fullAnswer": "j'ai su",
+    "choices": [
+      "sait",
+      "ai su",
+      "savons",
+      "sais"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "savoir",
+    "tense": "passé composé",
+    "pronoun": "nous",
+    "prompt": "savoir (passé composé) : nous ___",
+    "answer": "avons su",
+    "fullAnswer": "nous avons su",
+    "choices": [
+      "savons",
+      "avons su",
+      "ai su",
+      "savions"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "voir",
+    "tense": "présent",
+    "pronoun": "je",
+    "prompt": "voir (présent) : je ___",
+    "answer": "vois",
+    "fullAnswer": "je vois",
+    "choices": [
+      "voyez",
+      "vois",
+      "voient",
+      "voyions"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "voir",
+    "tense": "présent",
+    "pronoun": "il / elle",
+    "prompt": "voir (présent) : il / elle ___",
+    "answer": "voit",
+    "fullAnswer": "il / elle voit",
+    "choices": [
+      "voit",
+      "voient",
+      "voyais",
+      "vois"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "voir",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "voir (présent) : nous ___",
+    "answer": "voyons",
+    "fullAnswer": "nous voyons",
+    "choices": [
+      "voit",
+      "voyons",
+      "voyions",
+      "verrons"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "voir",
+    "tense": "présent",
+    "pronoun": "vous",
+    "prompt": "voir (présent) : vous ___",
+    "answer": "voyez",
+    "fullAnswer": "vous voyez",
+    "choices": [
+      "voyez",
+      "voyais",
+      "verrai",
+      "voient"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "voir",
+    "tense": "présent",
+    "pronoun": "ils / elles",
+    "prompt": "voir (présent) : ils / elles ___",
+    "answer": "voient",
+    "fullAnswer": "ils / elles voient",
+    "choices": [
+      "voient",
+      "voyons",
+      "avons vu",
+      "vois"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "voir",
+    "tense": "imparfait",
+    "pronoun": "je",
+    "prompt": "voir (imparfait) : je ___",
+    "answer": "voyais",
+    "fullAnswer": "je voyais",
+    "choices": [
+      "voit",
+      "vois",
+      "verrai",
+      "voyais"
+    ],
+    "hint": "3e groupe — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "voir",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "voir (imparfait) : nous ___",
+    "answer": "voyions",
+    "fullAnswer": "nous voyions",
+    "choices": [
+      "voyais",
+      "voyions",
+      "ai vu",
+      "verrons"
+    ],
+    "hint": "3e groupe — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "voir",
+    "tense": "futur simple",
+    "pronoun": "je",
+    "prompt": "voir (futur simple) : je ___",
+    "answer": "verrai",
+    "fullAnswer": "je verrai",
+    "choices": [
+      "verrons",
+      "avons vu",
+      "verront",
+      "verrai"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "voir",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "voir (futur simple) : nous ___",
+    "answer": "verrons",
+    "fullAnswer": "nous verrons",
+    "choices": [
+      "voit",
+      "voyons",
+      "verrons",
+      "avons vu"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "voir",
+    "tense": "futur simple",
+    "pronoun": "ils / elles",
+    "prompt": "voir (futur simple) : ils / elles ___",
+    "answer": "verront",
+    "fullAnswer": "ils / elles verront",
+    "choices": [
+      "ai vu",
+      "voit",
+      "verront",
+      "voyez"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "voir",
+    "tense": "passé composé",
+    "pronoun": "j'",
+    "prompt": "voir (passé composé) : j'___",
+    "answer": "ai vu",
+    "fullAnswer": "j'ai vu",
+    "choices": [
+      "ai vu",
+      "voyez",
+      "verront",
+      "voyais"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "voir",
+    "tense": "passé composé",
+    "pronoun": "nous",
+    "prompt": "voir (passé composé) : nous ___",
+    "answer": "avons vu",
+    "fullAnswer": "nous avons vu",
+    "choices": [
+      "avons vu",
+      "verrons",
+      "voient",
+      "voit"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "venir",
+    "tense": "présent",
+    "pronoun": "je",
+    "prompt": "venir (présent) : je ___",
+    "answer": "viens",
+    "fullAnswer": "je viens",
+    "choices": [
+      "viendront",
+      "venez",
+      "viens",
+      "sont venus"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "venir",
+    "tense": "présent",
+    "pronoun": "il / elle",
+    "prompt": "venir (présent) : il / elle ___",
+    "answer": "vient",
+    "fullAnswer": "il / elle vient",
+    "choices": [
+      "venons",
+      "viendrai",
+      "vient",
+      "sommes venus"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "venir",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "venir (présent) : nous ___",
+    "answer": "venons",
+    "fullAnswer": "nous venons",
+    "choices": [
+      "venons",
+      "suis venu",
+      "venez",
+      "sont venus"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "venir",
+    "tense": "présent",
+    "pronoun": "vous",
+    "prompt": "venir (présent) : vous ___",
+    "answer": "venez",
+    "fullAnswer": "vous venez",
+    "choices": [
+      "viendront",
+      "viennent",
+      "venez",
+      "venions"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "venir",
+    "tense": "présent",
+    "pronoun": "ils / elles",
+    "prompt": "venir (présent) : ils / elles ___",
+    "answer": "viennent",
+    "fullAnswer": "ils / elles viennent",
+    "choices": [
+      "viennent",
+      "viendrons",
+      "vient",
+      "venons"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "venir",
+    "tense": "imparfait",
+    "pronoun": "je",
+    "prompt": "venir (imparfait) : je ___",
+    "answer": "venais",
+    "fullAnswer": "je venais",
+    "choices": [
+      "venais",
+      "suis venu",
+      "vient",
+      "viendrons"
+    ],
+    "hint": "3e groupe — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "venir",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "venir (imparfait) : nous ___",
+    "answer": "venions",
+    "fullAnswer": "nous venions",
+    "choices": [
+      "venons",
+      "venez",
+      "vient",
+      "venions"
+    ],
+    "hint": "3e groupe — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "venir",
+    "tense": "futur simple",
+    "pronoun": "je",
+    "prompt": "venir (futur simple) : je ___",
+    "answer": "viendrai",
+    "fullAnswer": "je viendrai",
+    "choices": [
+      "viendrai",
+      "venais",
+      "venons",
+      "sommes venus"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "venir",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "venir (futur simple) : nous ___",
+    "answer": "viendrons",
+    "fullAnswer": "nous viendrons",
+    "choices": [
+      "sont venus",
+      "sommes venus",
+      "viendrons",
+      "venez"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "venir",
+    "tense": "futur simple",
+    "pronoun": "ils / elles",
+    "prompt": "venir (futur simple) : ils / elles ___",
+    "answer": "viendront",
+    "fullAnswer": "ils / elles viendront",
+    "choices": [
+      "vient",
+      "sommes venus",
+      "viennent",
+      "viendront"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "venir",
+    "tense": "passé composé",
+    "pronoun": "je",
+    "prompt": "venir (passé composé) : je ___",
+    "answer": "suis venu",
+    "fullAnswer": "je suis venu",
+    "choices": [
+      "viens",
+      "venions",
+      "suis venu",
+      "sont venus"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "venir",
+    "tense": "passé composé",
+    "pronoun": "nous",
+    "prompt": "venir (passé composé) : nous ___",
+    "answer": "sommes venus",
+    "fullAnswer": "nous sommes venus",
+    "choices": [
+      "vient",
+      "sommes venus",
+      "viennent",
+      "viendrai"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "venir",
+    "tense": "passé composé",
+    "pronoun": "ils / elles",
+    "prompt": "venir (passé composé) : ils / elles ___",
+    "answer": "sont venus",
+    "fullAnswer": "ils / elles sont venus",
+    "choices": [
+      "viendront",
+      "viendrons",
+      "viendrai",
+      "sont venus"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "prendre",
+    "tense": "présent",
+    "pronoun": "je",
+    "prompt": "prendre (présent) : je ___",
+    "answer": "prends",
+    "fullAnswer": "je prends",
+    "choices": [
+      "avons pris",
+      "prenons",
+      "prends",
+      "prennent"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "prendre",
+    "tense": "présent",
+    "pronoun": "il / elle",
+    "prompt": "prendre (présent) : il / elle ___",
+    "answer": "prend",
+    "fullAnswer": "il / elle prend",
+    "choices": [
+      "prend",
+      "prends",
+      "ai pris",
+      "prendrai"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "prendre",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "prendre (présent) : nous ___",
+    "answer": "prenons",
+    "fullAnswer": "nous prenons",
+    "choices": [
+      "prendrai",
+      "ai pris",
+      "prend",
+      "prenons"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "prendre",
+    "tense": "présent",
+    "pronoun": "vous",
+    "prompt": "prendre (présent) : vous ___",
+    "answer": "prenez",
+    "fullAnswer": "vous prenez",
+    "choices": [
+      "ont pris",
+      "prendrai",
+      "prennent",
+      "prenez"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "prendre",
+    "tense": "présent",
+    "pronoun": "ils / elles",
+    "prompt": "prendre (présent) : ils / elles ___",
+    "answer": "prennent",
+    "fullAnswer": "ils / elles prennent",
+    "choices": [
+      "ai pris",
+      "prendrai",
+      "prends",
+      "prennent"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "prendre",
+    "tense": "imparfait",
+    "pronoun": "je",
+    "prompt": "prendre (imparfait) : je ___",
+    "answer": "prenais",
+    "fullAnswer": "je prenais",
+    "choices": [
+      "prendrai",
+      "prenez",
+      "prend",
+      "prenais"
+    ],
+    "hint": "3e groupe — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "prendre",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "prendre (imparfait) : nous ___",
+    "answer": "prenions",
+    "fullAnswer": "nous prenions",
+    "choices": [
+      "prenions",
+      "prendrai",
+      "prends",
+      "prendrons"
+    ],
+    "hint": "3e groupe — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "prendre",
+    "tense": "futur simple",
+    "pronoun": "je",
+    "prompt": "prendre (futur simple) : je ___",
+    "answer": "prendrai",
+    "fullAnswer": "je prendrai",
+    "choices": [
+      "ont pris",
+      "prends",
+      "prendrai",
+      "prennent"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "prendre",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "prendre (futur simple) : nous ___",
+    "answer": "prendrons",
+    "fullAnswer": "nous prendrons",
+    "choices": [
+      "prendrons",
+      "prend",
+      "prends",
+      "prenez"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "prendre",
+    "tense": "passé composé",
+    "pronoun": "j'",
+    "prompt": "prendre (passé composé) : j'___",
+    "answer": "ai pris",
+    "fullAnswer": "j'ai pris",
+    "choices": [
+      "prendrons",
+      "prenons",
+      "prennent",
+      "ai pris"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "prendre",
+    "tense": "passé composé",
+    "pronoun": "nous",
+    "prompt": "prendre (passé composé) : nous ___",
+    "answer": "avons pris",
+    "fullAnswer": "nous avons pris",
+    "choices": [
+      "avons pris",
+      "prenions",
+      "prendrai",
+      "prend"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "prendre",
+    "tense": "passé composé",
+    "pronoun": "ils / elles",
+    "prompt": "prendre (passé composé) : ils / elles ___",
+    "answer": "ont pris",
+    "fullAnswer": "ils / elles ont pris",
+    "choices": [
+      "prenais",
+      "ont pris",
+      "prenez",
+      "prenions"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "partir",
+    "tense": "présent",
+    "pronoun": "je",
+    "prompt": "partir (présent) : je ___",
+    "answer": "pars",
+    "fullAnswer": "je pars",
+    "choices": [
+      "sommes partis",
+      "partirons",
+      "pars",
+      "partais"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "partir",
+    "tense": "présent",
+    "pronoun": "il / elle",
+    "prompt": "partir (présent) : il / elle ___",
+    "answer": "part",
+    "fullAnswer": "il / elle part",
+    "choices": [
+      "partirai",
+      "partais",
+      "part",
+      "partons"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "partir",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "partir (présent) : nous ___",
+    "answer": "partons",
+    "fullAnswer": "nous partons",
+    "choices": [
+      "partions",
+      "partons",
+      "pars",
+      "partent"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "partir",
+    "tense": "présent",
+    "pronoun": "vous",
+    "prompt": "partir (présent) : vous ___",
+    "answer": "partez",
+    "fullAnswer": "vous partez",
+    "choices": [
+      "partent",
+      "sont partis",
+      "partez",
+      "part"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "partir",
+    "tense": "présent",
+    "pronoun": "ils / elles",
+    "prompt": "partir (présent) : ils / elles ___",
+    "answer": "partent",
+    "fullAnswer": "ils / elles partent",
+    "choices": [
+      "partions",
+      "partent",
+      "partez",
+      "pars"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "partir",
+    "tense": "imparfait",
+    "pronoun": "je",
+    "prompt": "partir (imparfait) : je ___",
+    "answer": "partais",
+    "fullAnswer": "je partais",
+    "choices": [
+      "partions",
+      "partais",
+      "sont partis",
+      "suis parti"
+    ],
+    "hint": "3e groupe — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "partir",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "partir (imparfait) : nous ___",
+    "answer": "partions",
+    "fullAnswer": "nous partions",
+    "choices": [
+      "partez",
+      "partons",
+      "partais",
+      "partions"
+    ],
+    "hint": "3e groupe — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "partir",
+    "tense": "futur simple",
+    "pronoun": "je",
+    "prompt": "partir (futur simple) : je ___",
+    "answer": "partirai",
+    "fullAnswer": "je partirai",
+    "choices": [
+      "sommes partis",
+      "partions",
+      "partais",
+      "partirai"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "partir",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "partir (futur simple) : nous ___",
+    "answer": "partirons",
+    "fullAnswer": "nous partirons",
+    "choices": [
+      "partent",
+      "partez",
+      "sont partis",
+      "partirons"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "partir",
+    "tense": "passé composé",
+    "pronoun": "je",
+    "prompt": "partir (passé composé) : je ___",
+    "answer": "suis parti",
+    "fullAnswer": "je suis parti",
+    "choices": [
+      "partions",
+      "suis parti",
+      "sommes partis",
+      "partons"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "partir",
+    "tense": "passé composé",
+    "pronoun": "nous",
+    "prompt": "partir (passé composé) : nous ___",
+    "answer": "sommes partis",
+    "fullAnswer": "nous sommes partis",
+    "choices": [
+      "sommes partis",
+      "partirons",
+      "partons",
+      "sont partis"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "partir",
+    "tense": "passé composé",
+    "pronoun": "ils / elles",
+    "prompt": "partir (passé composé) : ils / elles ___",
+    "answer": "sont partis",
+    "fullAnswer": "ils / elles sont partis",
+    "choices": [
+      "partons",
+      "sont partis",
+      "suis parti",
+      "pars"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "mettre",
+    "tense": "présent",
+    "pronoun": "je",
+    "prompt": "mettre (présent) : je ___",
+    "answer": "mets",
+    "fullAnswer": "je mets",
+    "choices": [
+      "mettons",
+      "mettez",
+      "mettais",
+      "mets"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "mettre",
+    "tense": "présent",
+    "pronoun": "il / elle",
+    "prompt": "mettre (présent) : il / elle ___",
+    "answer": "met",
+    "fullAnswer": "il / elle met",
+    "choices": [
+      "mettent",
+      "mets",
+      "ai mis",
+      "met"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "mettre",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "mettre (présent) : nous ___",
+    "answer": "mettons",
+    "fullAnswer": "nous mettons",
+    "choices": [
+      "mettais",
+      "mettrai",
+      "avons mis",
+      "mettons"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "mettre",
+    "tense": "présent",
+    "pronoun": "vous",
+    "prompt": "mettre (présent) : vous ___",
+    "answer": "mettez",
+    "fullAnswer": "vous mettez",
+    "choices": [
+      "mettrai",
+      "mettez",
+      "mettions",
+      "ai mis"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "mettre",
+    "tense": "présent",
+    "pronoun": "ils / elles",
+    "prompt": "mettre (présent) : ils / elles ___",
+    "answer": "mettent",
+    "fullAnswer": "ils / elles mettent",
+    "choices": [
+      "mettais",
+      "ai mis",
+      "mettent",
+      "mettrons"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "mettre",
+    "tense": "imparfait",
+    "pronoun": "je",
+    "prompt": "mettre (imparfait) : je ___",
+    "answer": "mettais",
+    "fullAnswer": "je mettais",
+    "choices": [
+      "mettons",
+      "met",
+      "mettais",
+      "mettrai"
+    ],
+    "hint": "3e groupe — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "mettre",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "mettre (imparfait) : nous ___",
+    "answer": "mettions",
+    "fullAnswer": "nous mettions",
+    "choices": [
+      "mettions",
+      "mets",
+      "mettez",
+      "avons mis"
+    ],
+    "hint": "3e groupe — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "mettre",
+    "tense": "futur simple",
+    "pronoun": "je",
+    "prompt": "mettre (futur simple) : je ___",
+    "answer": "mettrai",
+    "fullAnswer": "je mettrai",
+    "choices": [
+      "mettrons",
+      "mettrai",
+      "mettent",
+      "mettais"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "mettre",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "mettre (futur simple) : nous ___",
+    "answer": "mettrons",
+    "fullAnswer": "nous mettrons",
+    "choices": [
+      "mettions",
+      "mets",
+      "mettons",
+      "mettrons"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "mettre",
+    "tense": "passé composé",
+    "pronoun": "j'",
+    "prompt": "mettre (passé composé) : j'___",
+    "answer": "ai mis",
+    "fullAnswer": "j'ai mis",
+    "choices": [
+      "mettez",
+      "mettrai",
+      "ai mis",
+      "mettais"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "mettre",
+    "tense": "passé composé",
+    "pronoun": "nous",
+    "prompt": "mettre (passé composé) : nous ___",
+    "answer": "avons mis",
+    "fullAnswer": "nous avons mis",
+    "choices": [
+      "avons mis",
+      "mettais",
+      "met",
+      "mettons"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "lire",
+    "tense": "présent",
+    "pronoun": "je",
+    "prompt": "lire (présent) : je ___",
+    "answer": "lis",
+    "fullAnswer": "je lis",
+    "choices": [
+      "avons lu",
+      "lisez",
+      "lit",
+      "lis"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "lire",
+    "tense": "présent",
+    "pronoun": "il / elle",
+    "prompt": "lire (présent) : il / elle ___",
+    "answer": "lit",
+    "fullAnswer": "il / elle lit",
+    "choices": [
+      "lit",
+      "lirons",
+      "lisons",
+      "lisez"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "lire",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "lire (présent) : nous ___",
+    "answer": "lisons",
+    "fullAnswer": "nous lisons",
+    "choices": [
+      "lisons",
+      "lisais",
+      "lirai",
+      "lisent"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "lire",
+    "tense": "présent",
+    "pronoun": "vous",
+    "prompt": "lire (présent) : vous ___",
+    "answer": "lisez",
+    "fullAnswer": "vous lisez",
+    "choices": [
+      "lit",
+      "lisez",
+      "lisent",
+      "lis"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "lire",
+    "tense": "présent",
+    "pronoun": "ils / elles",
+    "prompt": "lire (présent) : ils / elles ___",
+    "answer": "lisent",
+    "fullAnswer": "ils / elles lisent",
+    "choices": [
+      "lisent",
+      "lis",
+      "ai lu",
+      "avons lu"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "lire",
+    "tense": "imparfait",
+    "pronoun": "je",
+    "prompt": "lire (imparfait) : je ___",
+    "answer": "lisais",
+    "fullAnswer": "je lisais",
+    "choices": [
+      "lit",
+      "lirai",
+      "lis",
+      "lisais"
+    ],
+    "hint": "3e groupe — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "lire",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "lire (imparfait) : nous ___",
+    "answer": "lisions",
+    "fullAnswer": "nous lisions",
+    "choices": [
+      "lit",
+      "lisions",
+      "lisais",
+      "lirai"
+    ],
+    "hint": "3e groupe — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "lire",
+    "tense": "futur simple",
+    "pronoun": "je",
+    "prompt": "lire (futur simple) : je ___",
+    "answer": "lirai",
+    "fullAnswer": "je lirai",
+    "choices": [
+      "lirai",
+      "lirons",
+      "ai lu",
+      "lisons"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "lire",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "lire (futur simple) : nous ___",
+    "answer": "lirons",
+    "fullAnswer": "nous lirons",
+    "choices": [
+      "lisions",
+      "lirons",
+      "lit",
+      "lisez"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "lire",
+    "tense": "passé composé",
+    "pronoun": "j'",
+    "prompt": "lire (passé composé) : j'___",
+    "answer": "ai lu",
+    "fullAnswer": "j'ai lu",
+    "choices": [
+      "ai lu",
+      "lisent",
+      "avons lu",
+      "lit"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "lire",
+    "tense": "passé composé",
+    "pronoun": "nous",
+    "prompt": "lire (passé composé) : nous ___",
+    "answer": "avons lu",
+    "fullAnswer": "nous avons lu",
+    "choices": [
+      "lisions",
+      "lisez",
+      "lirai",
+      "avons lu"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "écrire",
+    "tense": "présent",
+    "pronoun": "j'",
+    "prompt": "écrire (présent) : j'___",
+    "answer": "écris",
+    "fullAnswer": "j'écris",
+    "choices": [
+      "écrivais",
+      "écrivions",
+      "écrivent",
+      "écris"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "écrire",
+    "tense": "présent",
+    "pronoun": "il / elle",
+    "prompt": "écrire (présent) : il / elle ___",
+    "answer": "écrit",
+    "fullAnswer": "il / elle écrit",
+    "choices": [
+      "écris",
+      "écrirons",
+      "écrivons",
+      "écrit"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "écrire",
+    "tense": "présent",
+    "pronoun": "nous",
+    "prompt": "écrire (présent) : nous ___",
+    "answer": "écrivons",
+    "fullAnswer": "nous écrivons",
+    "choices": [
+      "écrit",
+      "écrivons",
+      "écrivions",
+      "écris"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "écrire",
+    "tense": "présent",
+    "pronoun": "vous",
+    "prompt": "écrire (présent) : vous ___",
+    "answer": "écrivez",
+    "fullAnswer": "vous écrivez",
+    "choices": [
+      "écrivez",
+      "écrirai",
+      "écrivais",
+      "écrit"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "écrire",
+    "tense": "présent",
+    "pronoun": "ils / elles",
+    "prompt": "écrire (présent) : ils / elles ___",
+    "answer": "écrivent",
+    "fullAnswer": "ils / elles écrivent",
+    "choices": [
+      "écrit",
+      "ai écrit",
+      "écrivent",
+      "écrivez"
+    ],
+    "hint": "3e groupe — temps : présent",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "écrire",
+    "tense": "imparfait",
+    "pronoun": "j'",
+    "prompt": "écrire (imparfait) : j'___",
+    "answer": "écrivais",
+    "fullAnswer": "j'écrivais",
+    "choices": [
+      "écrivions",
+      "écrit",
+      "ont écrit",
+      "écrivais"
+    ],
+    "hint": "3e groupe — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "écrire",
+    "tense": "imparfait",
+    "pronoun": "nous",
+    "prompt": "écrire (imparfait) : nous ___",
+    "answer": "écrivions",
+    "fullAnswer": "nous écrivions",
+    "choices": [
+      "écrit",
+      "écrivons",
+      "écrivions",
+      "ai écrit"
+    ],
+    "hint": "3e groupe — temps : imparfait",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "écrire",
+    "tense": "futur simple",
+    "pronoun": "j'",
+    "prompt": "écrire (futur simple) : j'___",
+    "answer": "écrirai",
+    "fullAnswer": "j'écrirai",
+    "choices": [
+      "écrivais",
+      "écris",
+      "écrivent",
+      "écrirai"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "écrire",
+    "tense": "futur simple",
+    "pronoun": "nous",
+    "prompt": "écrire (futur simple) : nous ___",
+    "answer": "écrirons",
+    "fullAnswer": "nous écrirons",
+    "choices": [
+      "écrivez",
+      "écrivons",
+      "écrirai",
+      "écrirons"
+    ],
+    "hint": "3e groupe — temps : futur simple",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "écrire",
+    "tense": "passé composé",
+    "pronoun": "j'",
+    "prompt": "écrire (passé composé) : j'___",
+    "answer": "ai écrit",
+    "fullAnswer": "j'ai écrit",
+    "choices": [
+      "ont écrit",
+      "écrivez",
+      "écrivons",
+      "ai écrit"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  },
+  {
+    "type": "verb",
+    "infinitive": "écrire",
+    "tense": "passé composé",
+    "pronoun": "ils / elles",
+    "prompt": "écrire (passé composé) : ils / elles ___",
+    "answer": "ont écrit",
+    "fullAnswer": "ils / elles ont écrit",
+    "choices": [
+      "ont écrit",
+      "écrit",
+      "écrirons",
+      "ai écrit"
+    ],
+    "hint": "3e groupe — temps : passé composé",
+    "langCode": "fr-FR"
+  }
+]
