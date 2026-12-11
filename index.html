@@ -272,7 +272,6 @@
       color: #1e3a8a;
     }
 
-    /* Surlignage pédagogique verbes français */
     .hl-sujet {
       background: #fde047;
       color: #1e293b;
@@ -298,7 +297,6 @@
       text-decoration: underline;
     }
 
-    /* Jeu de l'alphabet */
     .alpha-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
@@ -317,7 +315,6 @@
     }
     .alpha-tile:hover { border-color: var(--primary); background: #eff6ff; }
 
-    /* Memory */
     .memory-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -357,7 +354,6 @@
       cursor: default;
     }
 
-    /* Modales */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -418,7 +414,7 @@
     <h1>Famille Weibel</h1>
     <span>Langues & Conjugaison • 5P / 7P</span>
   </div>
-  <button class="status-pill" id="cloudStatus" onclick="openCloudSetupModal()" title="État de synchronisation Cloud">
+  <button type="button" class="status-pill" id="cloudStatus" onclick="openCloudSetupModal()">
     <span class="dot local" id="cloudDot"></span>
     <span id="cloudText">Local</span>
   </button>
@@ -432,9 +428,9 @@
     <p class="text-muted">Choisis ton profil et entre ton code PIN pour démarrer.</p>
     <div class="grid-profiles" id="profilesGrid"></div>
     <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-      <button class="btn btn-outline btn-sm" onclick="openDuelSetup('duel')">⚔️ Duel 2 Joueurs</button>
-      <button class="btn btn-outline btn-sm" onclick="openDuelSetup('memory')">🧠 Memory (Solo / Duel)</button>
-      <button class="btn btn-outline btn-sm" onclick="openAdminAuth()">⚙️ Admin</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="openDuelSetup('duel')">⚔️ Duel 2 Joueurs</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="openDuelSetup('memory')">🧠 Memory (Solo / Duel)</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="openAdminAuth()">⚙️ Admin</button>
     </div>
   </section>
 
@@ -448,7 +444,7 @@
         </div>
         <div style="display:flex; gap:8px; align-items:center;">
           <span class="profile-score" id="dashUserPoints">0 pts</span>
-          <button class="btn btn-outline btn-sm" onclick="logoutUser()">Changer de profil</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="logoutUser()">Changer de profil</button>
         </div>
       </div>
 
@@ -487,17 +483,16 @@
       </div>
     </div>
 
-    <!-- SÉLECTEUR DE LEÇONS VOCABULAIRE -->
     <div class="card" id="vocabLessonSelector">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
         <h3 style="margin:0;">2. Choisis tes leçons (une même langue)</h3>
-        <button class="btn btn-outline btn-sm" onclick="clearLessonSelection()">Tout décocher</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="clearLessonSelection()">Tout décocher</button>
       </div>
       <p class="text-muted" id="lessonRuleHint">Tu peux combiner plusieurs années dans une même langue (ex. 5P + 7P Allemand), mais pas mélanger deux langues différentes.</p>
       <div class="lesson-list" id="dashboardLessonList"></div>
       <div class="row-actions">
-        <button class="btn btn-primary" onclick="startVocabGame('flashcards')">Lancer Cartes</button>
-        <button class="btn btn-success" onclick="startVocabGame('writing')">Lancer Écriture</button>
+        <button type="button" class="btn btn-primary" onclick="startVocabGame('flashcards')">Lancer Cartes</button>
+        <button type="button" class="btn btn-success" onclick="startVocabGame('writing')">Lancer Écriture</button>
       </div>
     </div>
   </section>
@@ -506,13 +501,13 @@
   <section id="screenVerbsSetup" class="card hidden">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <h2 style="margin:0;">🇫🇷 Verbes Français — Paramètres</h2>
-      <button class="btn btn-outline btn-sm" onclick="backToDashboard()">Retour</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="backToDashboard()">Retour</button>
     </div>
 
     <h3>1. Choisis les verbes de la semaine (1 à plusieurs)</h3>
     <div style="display:flex; gap:8px; margin-bottom:8px;">
-      <button class="btn btn-outline btn-sm" onclick="toggleAllVerbs(false)">Tout décocher</button>
-      <button class="btn btn-outline btn-sm" onclick="toggleAllVerbs(true)">Tout cocher</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllVerbs(false)">Tout décocher</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllVerbs(true)">Tout cocher</button>
     </div>
     <div class="chip-row" id="verbSelectorChips"></div>
 
@@ -527,7 +522,7 @@
     </div>
 
     <div class="row-actions">
-      <button class="btn btn-primary btn-block" onclick="startVerbsExercise()">Démarrer l'exercice</button>
+      <button type="button" class="btn btn-primary btn-block" onclick="startVerbsExercise()">Démarrer l'exercice</button>
     </div>
   </section>
 
@@ -535,7 +530,7 @@
   <section id="screenDuelSetup" class="card hidden">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <h2 id="duelSetupTitle" style="margin:0;">⚔️ Configuration Duel</h2>
-      <button class="btn btn-outline btn-sm" onclick="cancelDuelSetup()">Annuler</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="cancelDuelSetup()">Annuler</button>
     </div>
 
     <div id="duelModeTypeRow" class="hidden" style="margin-bottom:12px;">
@@ -562,28 +557,26 @@
     <div class="lesson-list" id="duelLessonList"></div>
 
     <div class="row-actions">
-      <button class="btn btn-primary btn-block" onclick="validateAndLaunchDuel()">Valider les PIN et commencer</button>
+      <button type="button" class="btn btn-primary btn-block" onclick="validateAndLaunchDuel()">Valider les PIN et commencer</button>
     </div>
   </section>
 
-  <!-- ÉCRAN 5 : ZONE DE JEU (CARTES, ÉCRITURE, VERBES, DUEL) -->
+  <!-- ÉCRAN 5 : ZONE DE JEU -->
   <section id="screenGame" class="card hidden">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
       <div>
         <span class="badge" id="gameLangBadge">Langue</span>
         <span class="text-muted" id="gameProgressText" style="margin-left:6px;">Question 1/10</span>
       </div>
-      <button class="btn btn-outline btn-sm" onclick="exitGame()">Quitter</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="exitGame()">Quitter</button>
     </div>
 
-    <!-- Barre Duel -->
     <div id="duelScoreBar" class="hidden" style="display:flex; justify-content:space-between; background:#f1f5f9; padding:10px 14px; border-radius:12px; margin-bottom:12px; font-weight:700;">
       <span id="duelP1ScoreLabel">J1 : 0</span>
       <span id="duelTurnBadge" style="color:var(--primary);">Tour de J1</span>
       <span id="duelP2ScoreLabel">J2 : 0</span>
     </div>
 
-    <!-- Mode Flashcard -->
     <div id="playFlashcardArea" class="hidden">
       <div class="flashcard" onclick="flipFlashcard()">
         <div class="word-sub" id="fcPromptHint">Clique pour retourner & écouter</div>
@@ -591,17 +584,16 @@
         <div class="word-sub" id="fcExtraText"></div>
       </div>
       <div class="row-actions">
-        <button class="btn btn-outline" onclick="speakCurrentWord()">🔊 Réécouter</button>
-        <button class="btn btn-danger" id="btnFcWrong" onclick="answerFlashcard(false)">❌ À revoir</button>
-        <button class="btn btn-success" id="btnFcRight" onclick="answerFlashcard(true)">✅ Je savais</button>
+        <button type="button" class="btn btn-outline" onclick="speakCurrentWord()">🔊 Réécouter</button>
+        <button type="button" class="btn btn-danger" id="btnFcWrong" onclick="answerFlashcard(false)">❌ À revoir</button>
+        <button type="button" class="btn btn-success" id="btnFcRight" onclick="answerFlashcard(true)">✅ Je savais</button>
       </div>
       <div id="fcFeedback" class="feedback-box hidden"></div>
       <div class="row-actions hidden" id="fcNextRow">
-        <button class="btn btn-primary btn-block" onclick="nextQuestion()">Question suivante ➡️</button>
+        <button type="button" class="btn btn-primary btn-block" onclick="nextQuestion()">Question suivante ➡️</button>
       </div>
     </div>
 
-    <!-- Mode Écriture & Verbes -->
     <div id="playInputArea" class="hidden">
       <div style="background:#f8fafc; border:1.5px solid var(--border); border-radius:14px; padding:16px; margin-bottom:12px;">
         <div class="text-muted" id="inputInstruction">Traduis ce mot :</div>
@@ -622,24 +614,24 @@
       />
 
       <div class="row-actions" id="inputActionRow">
-        <button class="btn btn-outline" id="btnHint" onclick="useHint()">💡 Indice (-1 pt)</button>
-        <button class="btn btn-outline" id="btnSpeakInput" onclick="speakCurrentWord()">🔊 Écouter</button>
-        <button class="btn btn-primary" id="btnValidateInput" onclick="checkTextAnswer()">Valider</button>
+        <button type="button" class="btn btn-outline" id="btnHint" onclick="useHint()">💡 Indice (-1 pt)</button>
+        <button type="button" class="btn btn-outline" id="btnSpeakInput" onclick="speakCurrentWord()">🔊 Écouter</button>
+        <button type="button" class="btn btn-primary" id="btnValidateInput" onclick="checkTextAnswer()">Valider</button>
       </div>
 
       <div id="inputFeedback" class="feedback-box hidden"></div>
 
       <div class="row-actions hidden" id="inputNextRow">
-        <button class="btn btn-primary btn-block" onclick="nextQuestion()">Question suivante ➡️</button>
+        <button type="button" class="btn btn-primary btn-block" onclick="nextQuestion()">Question suivante ➡️</button>
       </div>
     </div>
   </section>
 
-  <!-- ÉCRAN 6 : JEU DE L'ALPHABET -->
+  <!-- ÉCRAN 6 : ALPHABET -->
   <section id="screenAlphabet" class="card hidden">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <h2 style="margin:0;">🔤 Alphabet Audio</h2>
-      <button class="btn btn-outline btn-sm" onclick="backToDashboard()">Retour</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="backToDashboard()">Retour</button>
     </div>
 
     <div class="chip-row">
@@ -648,11 +640,10 @@
     </div>
 
     <div class="row-actions">
-      <button class="btn btn-primary" onclick="playAlphaTarget()">🔊 Écouter la lettre</button>
-      <button class="btn btn-outline hidden" id="btnNextAlpha" onclick="nextAlphaRound()">Lettre suivante ➡️</button>
+      <button type="button" class="btn btn-primary" onclick="playAlphaTarget()">🔊 Écouter la lettre</button>
+      <button type="button" class="btn btn-outline hidden" id="btnNextAlpha" onclick="nextAlphaRound()">Lettre suivante ➡️</button>
     </div>
 
-    <!-- Bulle de retour toujours visible -->
     <div id="alphaFeedbackBubble" class="feedback-box feedback-info">
       Écoute la lettre prononcée puis clique sur la bonne lettre ci-dessous.
     </div>
@@ -660,11 +651,11 @@
     <div class="alpha-grid" id="alphaGrid"></div>
   </section>
 
-  <!-- ÉCRAN 7 : JEU MEMORY -->
+  <!-- ÉCRAN 7 : MEMORY -->
   <section id="screenMemory" class="card hidden">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <h2 style="margin:0;">🧠 Memory</h2>
-      <button class="btn btn-outline btn-sm" onclick="exitGame()">Quitter</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="exitGame()">Quitter</button>
     </div>
 
     <div id="memScoreBar" style="display:flex; justify-content:space-between; background:#f1f5f9; padding:10px 14px; border-radius:12px; font-weight:700;">
@@ -678,7 +669,7 @@
     </div>
 
     <div class="row-actions hidden" id="memContinueRow">
-      <button class="btn btn-primary btn-block" onclick="acknowledgeMemoryMismatch()">Continuer (retourner les cartes) ➡️</button>
+      <button type="button" class="btn btn-primary btn-block" onclick="acknowledgeMemoryMismatch()">Continuer (retourner les cartes) ➡️</button>
     </div>
 
     <div class="memory-grid" id="memoryGrid"></div>
@@ -688,7 +679,7 @@
   <section id="screenAdmin" class="card hidden">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
       <h2 style="margin:0;">⚙️ Panneau Administration</h2>
-      <button class="btn btn-outline btn-sm" onclick="closeAdmin()">Fermer</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeAdmin()">Fermer</button>
     </div>
 
     <h3>Utilisateurs, Codes PIN & Coefficients</h3>
@@ -702,10 +693,10 @@
         <input type="text" id="newPlayerPin" placeholder="Code PIN (4 chiffres)" maxlength="6" autocomplete="off" />
         <input type="text" id="newPlayerMult" placeholder="Coeff (ex: 1.0 ou 0.75)" autocomplete="off" />
       </div>
-      <button class="btn btn-success btn-sm" onclick="adminAddPlayer()">Ajouter le joueur</button>
+      <button type="button" class="btn btn-success btn-sm" onclick="adminAddPlayer()">Ajouter le joueur</button>
     </div>
 
-    <button class="btn btn-primary btn-block" onclick="saveAdminChanges()">💾 Enregistrer & Synchroniser</button>
+    <button type="button" class="btn btn-primary btn-block" onclick="saveAdminChanges()">💾 Enregistrer & Synchroniser</button>
   </section>
 
 </div>
@@ -726,34 +717,27 @@
     />
     <div id="pinErrorMsg" class="text-muted" style="color:var(--danger); margin-top:6px; min-height:18px;"></div>
     <div class="row-actions">
-      <button class="btn btn-outline" onclick="closePinModal()">Annuler</button>
-      <button class="btn btn-primary" onclick="submitPinModal()">Valider</button>
+      <button type="button" class="btn btn-outline" onclick="closePinModal()">Annuler</button>
+      <button type="button" class="btn btn-primary" onclick="submitPinModal()">Valider</button>
     </div>
   </div>
 </div>
 
-<!-- MODALE RAPIDE FIREBASE (OPTIONNELLE SI CLÉS NON COLLÉES DANS LE CODE) -->
+<!-- MODALE CLOUD FIREBASE -->
 <div class="modal-backdrop" id="cloudModal">
   <div class="modal">
     <h3>☁️ Synchronisation Cloud</h3>
-    <p class="text-muted">Document Firestore : <strong>famille-weibel-2026</strong><br>Colle ci-dessous ton objet <code>firebaseConfig</code> (JSON ou extrait JS Firebase) pour activer la synchronisation sur cet appareil :</p>
+    <p class="text-muted">Document Firestore : <strong>famille-weibel-2026</strong><br>Colle ton objet <code>firebaseConfig</code> ci-dessous pour activer la sauvegarde partagée :</p>
     <textarea id="cloudConfigInput" rows="6" placeholder='{ "apiKey": "...", "authDomain": "...", "projectId": "...", "storageBucket": "...", "messagingSenderId": "...", "appId": "..." }' style="font-size:0.85rem;"></textarea>
     <div id="cloudModalMsg" class="text-muted" style="margin-top:6px;"></div>
     <div class="row-actions">
-      <button class="btn btn-outline" onclick="closeCloudSetupModal()">Fermer</button>
-      <button class="btn btn-primary" onclick="saveCloudConfigFromModal()">Connecter</button>
+      <button type="button" class="btn btn-outline" onclick="closeCloudSetupModal()">Fermer</button>
+      <button type="button" class="btn btn-primary" onclick="saveCloudConfigFromModal()">Connecter</button>
     </div>
   </div>
 </div>
 
-<!-- Firebase SDK -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
 <script>
-  // =========================================================================
-  // 1. CONFIGURATION CLOUD FIREBASE (FAMILLE WEIBEL)
-  // =========================================================================
   const FAMILY_DOC_ID = "famille-weibel-2026";
   const DEFAULT_FIREBASE_CONFIG = {
     apiKey: "VOTRE_API_KEY_FIREBASE",
@@ -767,84 +751,6 @@
   let db = null;
   let cloudConnected = false;
 
-  function getActiveFirebaseConfig() {
-    try {
-      const stored = localStorage.getItem("weibel_firebase_cfg");
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        if (parsed && parsed.apiKey && parsed.projectId) return parsed;
-      }
-    } catch (_) {}
-    return DEFAULT_FIREBASE_CONFIG;
-  }
-
-  function initFirebaseAuto() {
-    try {
-      const cfg = getActiveFirebaseConfig();
-      if (cfg.apiKey && !cfg.apiKey.startsWith("VOTRE_")) {
-        if (!firebase.apps.length) {
-          firebase.initializeApp(cfg);
-        }
-        db = firebase.firestore();
-        cloudConnected = true;
-        updateCloudBadge(true);
-        listenCloudState();
-      } else {
-        updateCloudBadge(false);
-      }
-    } catch (e) {
-      console.warn("Mode local actif :", e);
-      updateCloudBadge(false);
-    }
-  }
-
-  function updateCloudBadge(isOnline) {
-    const dot = document.getElementById("cloudDot");
-    const txt = document.getElementById("cloudText");
-    if (isOnline) {
-      dot.classList.remove("local");
-      txt.textContent = "Cloud OK";
-    } else {
-      dot.classList.add("local");
-      txt.textContent = "Local";
-    }
-  }
-
-  function openCloudSetupModal() {
-    document.getElementById("cloudModalMsg").textContent = cloudConnected
-      ? "✅ Synchronisation active sur famille-weibel-2026."
-      : "Mode local uniquement (clique sur Connecter après avoir collé ta configuration).";
-    document.getElementById("cloudModal").classList.add("open");
-  }
-
-  function closeCloudSetupModal() {
-    document.getElementById("cloudModal").classList.remove("open");
-  }
-
-  function saveCloudConfigFromModal() {
-    const raw = document.getElementById("cloudConfigInput").value.trim();
-    if (!raw) return;
-    try {
-      // Extraction tolérante (JSON pur ou copier-coller JS depuis la console Firebase)
-      const cleaned = raw
-        .replace(/^[^{]*\{/, "{")
-        .replace(/\}[^}]*$/, "}")
-        .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
-        .replace(/'/g, '"');
-      const parsed = JSON.parse(cleaned);
-      if (!parsed.apiKey || !parsed.projectId) throw new Error("Clés manquantes");
-      localStorage.setItem("weibel_firebase_cfg", JSON.stringify(parsed));
-      initFirebaseAuto();
-      closeCloudSetupModal();
-    } catch (e) {
-      document.getElementById("cloudModalMsg").style.color = "var(--danger)";
-      document.getElementById("cloudModalMsg").textContent = "Format non reconnu. Colle l'objet { apiKey: ..., projectId: ... }.";
-    }
-  }
-
-  // =========================================================================
-  // 2. DONNÉES DE SECOURS (INCLUANT LES 5 VERBES & TEMPS 5P/7P)
-  // =========================================================================
   const FALLBACK_CATALOG = {
     lessons: [
       { id: "de-5p-u1", lang: "de", langLabel: "Allemand", grade: "5P", levelRank: 5, title: "Der Grüne Max — Unité 1 (École & Salutations)", file: "data/de-5p.json" },
@@ -896,6 +802,7 @@
             { tense: "Présent", pronoun: "nous", answer: "sommes", subjectText: "nous", timeClueText: "Aujourd'hui", beforeBlank: "Aujourd'hui, nous ", afterBlank: " très contents de jouer au hockey." },
             { tense: "Présent", pronoun: "ils", answer: "sont", subjectText: "les joueurs", timeClueText: "Maintenant", beforeBlank: "Maintenant, les joueurs ", afterBlank: " prêts sur la glace." },
             { tense: "Futur simple", pronoun: "tu", answer: "seras", subjectText: "tu", timeClueText: "Demain", beforeBlank: "Demain, tu ", afterBlank: " le gardien de l'équipe." },
+            { tense: "Futur simple", pronoun: "nous", answer: "serons", subjectText: "nous", timeClueText: "partirons", beforeBlank: "Dès que nous ", afterBlank: " prêts, nous partirons pour la patinoire." },
             { tense: "Passé composé", pronoun: "il", answer: "a été", subjectText: "il", timeClueText: "Hier", beforeBlank: "Hier, il ", afterBlank: " malade toute la journée." },
             { tense: "Indicatif imparfait", pronoun: "nous", answer: "étions", subjectText: "nous", timeClueText: "L'année dernière", beforeBlank: "L'année dernière, nous ", afterBlank: " dans la même classe." },
             { tense: "Conditionnel présent", pronoun: "je", answer: "serais", subjectText: "je", timeClueText: "gagnais", beforeBlank: "Si je gagnais ce match, je ", afterBlank: " vraiment heureux." },
@@ -906,4 +813,141 @@
           infinitive: "avoir",
           grades: ["5P", "7P"],
           items: [
-            { tense: "Présent", pronoun: "vous", answer: "avez", subjectText: "vous", timeClueText: "En ce moment", beforeBlank: "En ce moment, vous ", afterBlank
+            { tense: "Présent", pronoun: "vous", answer: "avez", subjectText: "vous", timeClueText: "En ce moment", beforeBlank: "En ce moment, vous ", afterBlank: " beaucoup de devoirs." },
+            { tense: "Présent", pronoun: "elle", answer: "a", subjectText: "elle", timeClueText: "Chaque matin", beforeBlank: "Chaque matin, elle ", afterBlank: " un grand sourire." },
+            { tense: "Futur simple", pronoun: "nous", answer: "aurons", subjectText: "nous", timeClueText: "La semaine prochaine", beforeBlank: "La semaine prochaine, nous ", afterBlank: " un tournoi à Thônex." },
+            { tense: "Futur simple", pronoun: "tu", answer: "auras", subjectText: "tu", timeClueText: "pourras", beforeBlank: "Quand tu ", afterBlank: " ton équipement complet, tu pourras monter sur la glace." },
+            { tense: "Passé composé", pronoun: "tu", answer: "as eu", subjectText: "tu", timeClueText: "Hier soir", beforeBlank: "Hier soir, tu ", afterBlank: " une excellente note." },
+            { tense: "Indicatif imparfait", pronoun: "ils", answer: "avaient", subjectText: "ils", timeClueText: "Autrefois", beforeBlank: "Autrefois, ils ", afterBlank: " un petit chien noir." },
+            { tense: "Conditionnel présent", pronoun: "nous", answer: "aurions", subjectText: "nous", timeClueText: "partions", beforeBlank: "Si nous partions plus tôt, nous ", afterBlank: " le temps de goûter." },
+            { tense: "Impératif présent", pronoun: "vous (impératif)", answer: "ayez", subjectText: "impératif (vous)", timeClueText: "Toujours", beforeBlank: "Toujours, ", afterBlank: " confiance en vos capacités !" }
+          ]
+        },
+        {
+          infinitive: "chanter",
+          grades: ["5P", "7P"],
+          items: [
+            { tense: "Présent", pronoun: "tu", answer: "chantes", subjectText: "tu", timeClueText: "Maintenant", beforeBlank: "Maintenant, tu ", afterBlank: " une chanson très connue." },
+            { tense: "Présent", pronoun: "nous", answer: "chantons", subjectText: "nous", timeClueText: "Chaque vendredi", beforeBlank: "Chaque vendredi, nous ", afterBlank: " en cours de musique." },
+            { tense: "Futur simple", pronoun: "elle", answer: "chantera", subjectText: "elle", timeClueText: "Demain soir", beforeBlank: "Demain soir, elle ", afterBlank: " devant toute l'école." },
+            { tense: "Futur simple", pronoun: "ils", answer: "chanteront", subjectText: "ils", timeClueText: "applaudirons", beforeBlank: "Ils ", afterBlank: " sur scène, et nous applaudirons très fort." },
+            { tense: "Passé composé", pronoun: "ils", answer: "ont chanté", subjectText: "ils", timeClueText: "Hier", beforeBlank: "Hier, ils ", afterBlank: " pour l'anniversaire de leur ami." },
+            { tense: "Indicatif imparfait", pronoun: "je", answer: "chantais", subjectText: "je", timeClueText: "Quand j'étais petit", beforeBlank: "Quand j'étais petit, je ", afterBlank: " sous la douche." },
+            { tense: "Conditionnel présent", pronoun: "vous", answer: "chanteriez", subjectText: "vous", timeClueText: "connaissiez", beforeBlank: "Si vous connaissiez les paroles, vous ", afterBlank: " avec nous." },
+            { tense: "Impératif présent", pronoun: "nous (impératif)", answer: "chantons", subjectText: "impératif (nous)", timeClueText: "Ensemble", beforeBlank: "Ensemble, ", afterBlank: " plus fort pour encourager l'équipe !" }
+          ]
+        },
+        {
+          infinitive: "aller",
+          grades: ["5P", "7P"],
+          items: [
+            { tense: "Présent", pronoun: "je", answer: "vais", subjectText: "je", timeClueText: "Aujourd'hui", beforeBlank: "Aujourd'hui, je ", afterBlank: " à l'entraînement en vélo." },
+            { tense: "Présent", pronoun: "ils", answer: "vont", subjectText: "ils", timeClueText: "Chaque mercredi", beforeBlank: "Chaque mercredi, ils ", afterBlank: " à la piscine." },
+            { tense: "Futur simple", pronoun: "tu", answer: "iras", subjectText: "tu", timeClueText: "mangerons", beforeBlank: "Quand tu ", afterBlank: " mieux, nous mangerons tous ensemble." },
+            { tense: "Futur simple", pronoun: "nous", answer: "irons", subjectText: "nous", timeClueText: "Demain", beforeBlank: "Demain, nous ", afterBlank: " à la montagne avec nos skis." },
+            { tense: "Passé composé", pronoun: "nous", answer: "sommes allés", subjectText: "nous", timeClueText: "Dimanche passé", beforeBlank: "Dimanche passé, nous ", afterBlank: " voir un match à Genève." },
+            { tense: "Indicatif imparfait", pronoun: "il", answer: "allait", subjectText: "il", timeClueText: "Autrefois", beforeBlank: "Autrefois, il ", afterBlank: " souvent chez ses grands-parents." },
+            { tense: "Conditionnel présent", pronoun: "elle", answer: "irait", subjectText: "elle", timeClueText: "faisait", beforeBlank: "S'il faisait beau, elle ", afterBlank: " se promener en forêt." },
+            { tense: "Impératif présent", pronoun: "tu (impératif)", answer: "va", subjectText: "impératif (tu)", timeClueText: "Vite", beforeBlank: "Vite, ", afterBlank: " chercher tes patins dans le sac !" }
+          ]
+        },
+        {
+          infinitive: "finir",
+          grades: ["5P", "7P"],
+          items: [
+            { tense: "Présent", pronoun: "ils", answer: "finissent", subjectText: "ils", timeClueText: "Chaque soir", beforeBlank: "Chaque soir, ils ", afterBlank: " leurs devoirs avant le souper." },
+            { tense: "Présent", pronoun: "tu", answer: "finis", subjectText: "tu", timeClueText: "Maintenant", beforeBlank: "Maintenant, tu ", afterBlank: " ton bol de céréales." },
+            { tense: "Futur simple", pronoun: "il", answer: "finira", subjectText: "Il", timeClueText: "irons", beforeBlank: "Il ", afterBlank: " son exercice, puis nous irons jouer dehors." },
+            { tense: "Futur simple", pronoun: "vous", answer: "finirez", subjectText: "vous", timeClueText: "pourrez", beforeBlank: "Lorsque vous ", afterBlank: " votre lecture, vous pourrez fermer le livre." },
+            { tense: "Passé composé", pronoun: "j'", answer: "ai fini", subjectText: "j'", timeClueText: "Il y a cinq minutes", beforeBlank: "Il y a cinq minutes, j'", afterBlank: " de ranger ma chambre." },
+            { tense: "Indicatif imparfait", pronoun: "vous", answer: "finissiez", subjectText: "vous", timeClueText: "À l'époque", beforeBlank: "À l'époque, vous ", afterBlank: " toujours l'école à seize heures." },
+            { tense: "Conditionnel présent", pronoun: "ils", answer: "finiraient", subjectText: "ils", timeClueText: "travaillaient", beforeBlank: "S'ils travaillaient ensemble, ils ", afterBlank: " beaucoup plus vite." },
+            { tense: "Impératif présent", pronoun: "vous (impératif)", answer: "finissez", subjectText: "impératif (vous)", timeClueText: "D'abord", beforeBlank: "D'abord, ", afterBlank: " votre assiette avant le dessert !" }
+          ]
+        }
+      ]
+    }
+  };
+
+  const DEFAULT_USERS = [
+    { id: "deven", name: "Deven", avatar: "🏒", grade: "5P", levelRank: 5, pin: "1707", points: 0, multiplierCurrentYear: 1.0, multiplierOther: 1.0, allowedLessons: ["de-5p-u1", "fr-verbes"] },
+    { id: "ethan", name: "Ethan", avatar: "⚡", grade: "7P", levelRank: 7, pin: "1409", points: 0, multiplierCurrentYear: 1.0, multiplierOther: 0.75, allowedLessons: ["de-5p-u1", "de-7p-u1", "en-7p-u1", "fr-verbes"] },
+    { id: "marie", name: "Marie", avatar: "🌟", grade: "Parent", levelRank: 99, pin: "0486", points: 0, multiplierCurrentYear: 0.55, multiplierOther: 0.55, allowedLessons: ["de-5p-u1", "de-7p-u1", "en-7p-u1", "fr-verbes"] },
+    { id: "cedric", name: "Cédric", avatar: "🏔️", grade: "Parent", levelRank: 99, pin: "2183", points: 0, multiplierCurrentYear: 0.55, multiplierOther: 0.55, allowedLessons: ["de-5p-u1", "de-7p-u1", "en-7p-u1", "fr-verbes"] }
+  ];
+
+  let appData = {
+    users: JSON.parse(JSON.stringify(DEFAULT_USERS)),
+    catalog: FALLBACK_CATALOG,
+    loadedFiles: JSON.parse(JSON.stringify(FALLBACK_DATA))
+  };
+
+  let state = {
+    currentUser: null,
+    selectedLessons: [],
+    gameMode: null,
+    questions: [],
+    qIndex: 0,
+    answered: false,
+    hintUsed: false,
+    fcFlipped: false,
+    selectedVerbs: [],
+    selectedTenses: ["Présent"],
+    verbDifficulty: "easy",
+    duelSetupMode: "duel",
+    memoryPlayersCount: 1,
+    duelP1: null,
+    duelP2: null,
+    duelScores: [0, 0],
+    duelTurn: 0,
+    alphaLang: "de-DE",
+    alphaTarget: "A",
+    alphaAnswered: false,
+    memCards: [],
+    memFlippedIndices: [],
+    memLocked: false,
+    memScores: [0, 0],
+    memTurn: 0
+  };
+
+  function getActiveFirebaseConfig() {
+    try {
+      const stored = localStorage.getItem("weibel_firebase_cfg");
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+      }
+    } catch (_) {}
+    return DEFAULT_FIREBASE_CONFIG;
+  }
+
+  function loadFirebaseSdkAndConnect() {
+    const cfg = getActiveFirebaseConfig();
+    if (!cfg.apiKey || cfg.apiKey.startsWith("VOTRE_")) {
+      updateCloudBadge(false);
+      return;
+    }
+    if (window.firebase) {
+      connectFirestore(cfg);
+      return;
+    }
+    const s1 = document.createElement("script");
+    s1.src = "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js";
+    s1.onload = () => {
+      const s2 = document.createElement("script");
+      s2.src = "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js";
+      s2.onload = () => connectFirestore(cfg);
+      s2.onerror = () => updateCloudBadge(false);
+      document.head.appendChild(s2);
+    };
+    s1.onerror = () => updateCloudBadge(false);
+    document.head.appendChild(s1);
+  }
+
+  function connectFirestore(cfg) {
+    try {
+      if (!firebase.apps.length) {
+        firebase.initializeApp(cfg);
+      }
+      db = firebase.firestore();
+      cloudConnected = true
